@@ -193,6 +193,10 @@ details p,details li{color:var(--soft)}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .people div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-weight:600}
 .people small{display:block;font-weight:400;color:var(--soft)}
+.solo{grid-template-columns:minmax(0,1fr)!important}
+.solo .card{padding:28px}
+.solo .list{columns:2 220px;font-size:17px;margin:0}
+.solo .list li{break-inside:avoid;margin:0 0 6px}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
 
@@ -224,13 +228,13 @@ details p,details li{color:var(--soft)}
     <ol class="steps" id="plan" style="margin-top:20px"></ol>
   </div></div>
   <div class="band alt" id="policies"><div class="wrap split">
-    <div><h2>Policies</h2><div id="policyList"></div></div>
+    <div><h2>Policies</h2><div id="policyList" style="display:grid;gap:12px"></div></div>
     <div><h2>Reports and publications</h2><div style="display:grid;gap:12px" id="pubs"></div><p class="note" style="margin-top:14px">Copies are available from the school office or by email.</p></div>
   </div></div>
 </section>
 
 <!-- ADMISSIONS -->
-<section class="page" id="admissions" aria-label="Admissions">
+<section class="page" id="admissions" aria-label="Admissions" data-ov="all">
   <div class="ph"><div class="wrap"><h1>Admissions</h1><p>Admission is open to all learners who meet the age and academic requirements set by the Ministry of Primary and Secondary Education, without discrimination.</p></div></div>
   <div class="band" id="application-form"><div class="wrap split">
     <div>
@@ -258,7 +262,7 @@ details p,details li{color:var(--soft)}
 </section>
 
 <!-- ACADEMICS -->
-<section class="page" id="academics" aria-label="Academic Departments">
+<section class="page" id="academics" aria-label="Academic Departments" data-ov="all">
   <div class="ph"><div class="wrap"><h1>Academic departments</h1><p>Six departments deliver the national curriculum from ECD to Form 6, with ZIMSEC, Cambridge International and HEXCO pathways and a strong focus on STEM.</p></div></div>
   <div class="band"><div class="wrap"><div class="grid3" id="depts" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))"></div><p class="note" style="margin-top:14px">Subjects are offered as staffing and learner demand allow.</p></div></div>
   <div class="band alt"><div class="wrap split">
@@ -286,7 +290,7 @@ details p,details li{color:var(--soft)}
 </section>
 
 <!-- EDUCATION 5.0 -->
-<section class="page" id="education-5" aria-label="Education 5.0">
+<section class="page" id="education-5" aria-label="Education 5.0" data-ov="all">
   <div class="ph"><div class="wrap"><h1>Heritage-Based Education 5.0</h1><p>Learning that values indigenous knowledge, local languages and cultural identity, and equips learners with practical, entrepreneurial and problem-solving skills.</p></div></div>
   <div class="band" id="research-innovation"><div class="wrap split">
     <div><span class="pillh">Research and Innovation</span><h2>Learners who ask questions and test answers</h2></div>
@@ -310,10 +314,9 @@ details p,details li{color:var(--soft)}
 <section class="page" id="news" aria-label="News and Events">
   <div class="ph"><div class="wrap"><h1>News and events</h1><p>Notices, vacancies and stories from the Academy.</p></div></div>
   <div class="band"><div class="wrap"><div class="grid3" id="newsFull"></div></div></div>
-  <div class="band alt"><div class="wrap grid3">
+  <div class="band alt"><div class="wrap grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
     <div class="card"><h3>School calendar</h3><p>Term dates, assessments, sports days and parents' meetings are published at the start of each term.</p></div>
     <div class="card"><h3>Annual General Meeting</h3><p>Parents elect the Parent Advisory Committee at the AGM and review the proposed budget at a general meeting called on 14 days' notice.</p></div>
-    <div class="card"><h3>Vacancies</h3><p>Teaching and support posts are advertised on the vacancies page.</p><a class="btn teal" style="margin-top:14px" href="#vacancies">View vacancies</a></div>
   </div></div>
 </section>
 
@@ -522,7 +525,7 @@ const newsCard=n=>`<div class="card"><span class="tag${n.closed?" closed":""}">$
 $("homeNews").innerHTML=news.map(newsCard).join("");
 $("newsFull").innerHTML=news.map(newsCard).join("");
 $("gov").innerHTML=gov.map(o=>`<div class="card"><h3>${esc(o[0])}</h3><p>${esc(o[1])}</p></div>`).join("");
-$("policyList").innerHTML=policies.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
+$("policyList").innerHTML=policies.map(f=>`<div class="card"><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></div>`).join("");
 $("faqs").innerHTML=faqs.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
 $("ideal").innerHTML=ideal.map(x=>`<li>${esc(x)}</li>`).join("");
 const two=(id,arr)=>{$(id).innerHTML=arr.map(o=>`<div class="card"><h3>${esc(o[0])}</h3><p>${esc(o[1])}</p></div>`).join("")};
@@ -550,13 +553,23 @@ const parent={governance:"about","strategic-plan":"about",policies:"about","appl
 depts.forEach(d=>parent[d.id]="academics");
 const show=()=>{const h=location.hash.slice(1);const id=pages.includes(h)?h:(parent[h]||"home");
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===id));
- const cur=id==="vacancies"?"news":id;
+ const cur=id;
  menu.querySelectorAll(":scope>li>a").forEach(a=>{if(a.getAttribute("href")==="#"+cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  const top=[...menu.querySelectorAll(":scope>li")].find(li=>li.firstElementChild.getAttribute("href")==="#"+cur);
  const subs=top?[...top.querySelectorAll(":scope>ul a")]:[];
  const sn=$("subnav"),si=$("subnavIn");
  if(subs.length){si.innerHTML="";const all=document.createElement("a");all.href="#"+cur;all.textContent="Overview";if(h===cur||!h)all.className="on";si.append(all);subs.forEach(x=>{const a=document.createElement("a");a.href=x.getAttribute("href");a.textContent=x.textContent;if(a.getAttribute("href")==="#"+h)a.className="on";si.append(a)});sn.hidden=false}else sn.hidden=true;
- const go=()=>{const t=parent[h]?$(h):null;if(t)t.scrollIntoView();else window.scrollTo(0,0)};go();setTimeout(go,60)};
+ const page=$(id),sub=parent[h]?h:null,isDept=!!sub&&sub.startsWith("dept-");
+ const bands=[...page.querySelectorAll(":scope>.band")];
+ const tabOf=b=>parent[b.id]?b.id:"";
+ const asTab=sub&&(isDept||bands.some(b=>tabOf(b)===sub));
+ bands.forEach(b=>{const t=tabOf(b);b.hidden=asTab?(isDept?!b.querySelector("#depts"):t!==sub):(page.dataset.ov==="all"?false:!!t)});
+ document.querySelectorAll("#depts>.card").forEach(c=>c.hidden=isDept&&c.id!==sub);
+ $("depts").classList.toggle("solo",isDept);
+ page.querySelectorAll(".band h2").forEach(x=>x.hidden=false);
+ const h1=page.querySelector(".ph h1"),pp=page.querySelector(".ph p");
+ if(h1){if(!h1.dataset.t)h1.dataset.t=h1.textContent;const lk=menu.querySelector(`ul a[href="#${sub}"]`);h1.textContent=asTab&&lk?lk.textContent:h1.dataset.t;if(pp)pp.hidden=!!(asTab&&lk);if(asTab&&lk)page.querySelectorAll(".band:not([hidden]) h2").forEach(x=>{if(x.textContent.trim().toLowerCase()===lk.textContent.trim().toLowerCase())x.hidden=true})}
+ const go=()=>{const t=sub&&!asTab?$(sub):null;if(t)t.scrollIntoView();else window.scrollTo(0,0)};go();setTimeout(go,60)};
 window.addEventListener("load",()=>setTimeout(show,0));
 window.addEventListener("hashchange",show);show();
 }
