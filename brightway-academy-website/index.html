@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brightway Academy Website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE a proud private school in Binga: confident, warm, orderly
+   IDEA the school's own vacancy flyer and crest: cream paper, navy band, maroon disc, teal rings and pill headings
+   PICTURE the crest inside a teal ring on a maroon disc, breaking out of a navy band
+   COLOUR cream #ecebdf ground, navy #1f3550 dominant, maroon #8e1b2e support, teal #1a96ae accent
+   TYPE Poppins 800 for headings, Poppins for text, as on the flyer
+   LAYOUT utility bar, header with crest and menu; each page a hash view; home opens with the crest band */
+:root{color-scheme:light dark;--bg:light-dark(#ecebdf,#0d1724);--paper:light-dark(#f7f6ee,#132033);--ink:light-dark(#16243a,#ebeef3);--soft:light-dark(#4d5b6e,#a9b6c6);--navy:#1f3550;--maroon:light-dark(#8e1b2e,#c23a52);--teal:light-dark(#137f95,#3cb8d0);--line:light-dark(#cfcdbd,#28394f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:18px;letter-spacing:-.01em;line-height:1.25}
+p{margin:0 0 1em}a{color:inherit}img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(36px,5vw,72px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px Poppins,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.red{background:var(--maroon);color:#fff}.btn.line{border-color:currentColor;background:transparent;color:inherit}.btn.navy{background:var(--navy);color:#fff}.btn.teal{background:var(--teal);color:#fff}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.note{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.util{background:var(--navy);color:#fff;font-size:13.5px}
+.util .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;min-height:40px;padding-block:6px}
+.util span{display:flex;flex-wrap:wrap;gap:2px 16px}
+.util nav{display:flex;flex-wrap:wrap;gap:4px 16px}
+.util a{text-decoration:none}.util a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;min-height:78px}
+.logo{display:flex;flex:none;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo img{width:54px;height:54px}
+.logo b{display:block;white-space:nowrap;font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1.1}
+.logo i{display:block;font-size:12.5px;color:var(--soft);letter-spacing:.02em}
+.menu{display:flex;flex-wrap:nowrap;gap:0;list-style:none;margin:0;padding:0}
+.menu>li{position:relative;flex:none}
+header nav{flex:none}
+.menu a{display:block;padding:10px 7px;border-radius:8px;text-decoration:none;font-weight:500;font-size:13.5px;white-space:nowrap}
+.menu a:hover{background:var(--paper)}.menu a[aria-current=page]{color:var(--maroon);font-weight:600}
+.menu ul{display:none;position:absolute;top:100%;left:0;z-index:5;list-style:none;margin:0;padding:8px;min-width:240px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.menu li:hover>ul,.menu li:focus-within>ul{display:block}
+.menu ul a{font-size:14.5px;padding:9px 12px}
+.burger{display:none;width:46px;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:20px;cursor:pointer}
+@media(max-width:1580px){header .apply{display:none}.logo i{display:none}}
+@media(max-width:1460px){.burger{display:block}.menu{display:none;position:absolute;left:0;right:0;top:100%;max-height:75vh;overflow-y:auto;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:8px max(4vw,16px) 16px}.menu.open{display:flex}.menu a{padding:11px 8px;font-size:17px}.menu ul{display:block;position:static;min-width:0;border:0;box-shadow:none;background:none;padding:0 0 6px 16px}.menu ul a{font-size:15px;color:var(--soft)}header .apply{display:none}}
+</style>
+<div class="util"><div class="wrap">
+  <span><a href="tel:+263713664159">+263 713 664 159 (calls)</a><a href="https://wa.me/263775048650">+263 775 048 650 (calls and WhatsApp)</a><a href="mailto:info@brightwayacademy.co.zw">info@brightwayacademy.co.zw</a></span>
+  <nav aria-label="Support"><a href="#parent-portal">Parent portal</a><a href="#student-login">Student login</a><a href="#fees">Fees and payments</a><a href="#student-life">Student life and clubs</a><a href="#vacancies">Vacancies</a></nav>
+</div></div>
+<header><div class="wrap">
+  <a class="logo" href="#home"><img src="logo-sm.png" alt="Brightway Academy crest"><span><b>Brightway Academy</b><i>Lighting into Brighter Futures</i></span></a>
+  <nav aria-label="Main"><ul class="menu" id="menu">
+    <li><a href="#about">About</a><ul><li><a href="#governance">Governance</a></li><li><a href="#strategic-plan">Strategic Plan</a></li><li><a href="#policies">Policies and Reports</a></li></ul></li>
+    <li><a href="#admissions">Admissions</a><ul><li><a href="#application-form">Application Form</a></li><li><a href="#apply-online">Apply Online</a></li></ul></li>
+    <li><a href="#academics">Academic Departments</a><ul><li><a href="#dept-arts">Arts</a></li><li><a href="#dept-social-sciences">Social Sciences</a></li><li><a href="#dept-natural-sciences">Natural Sciences</a></li><li><a href="#dept-commercials">Commercials</a></li><li><a href="#dept-creative">Creative Art and Design</a></li><li><a href="#dept-languages">Languages</a></li></ul></li>
+    <li><a href="#e-learning">E-Learning Portal</a></li>
+    <li><a href="#education-5">Education 5.0</a><ul><li><a href="#research-innovation">Research and Innovation</a></li><li><a href="#community-service">Community Service</a></li><li><a href="#production-unit">Industrialisation / Production Unit</a></li><li><a href="#technovation-hub">Technovation Hub</a></li></ul></li>
+    <li><a href="#news">News and Events</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#staff">Staff / Leadership</a></li>
+    <li><a href="#contact">Contact Us</a></li>
+  </ul></nav>
+  <a class="btn red apply" href="#admissions">Apply now</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">☰</button>
+</div></header>
+
+<main>
+<!-- HOME -->
+<style>
+.hero{position:relative;overflow:hidden;background:var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:clamp(28px,4vw,56px) 0}
+.hero .stripe{position:absolute;left:58%;right:0;top:50%;height:110px;background:var(--navy)}
+.hero .copy{position:relative;z-index:1;padding-bottom:clamp(28px,4vw,56px)}
+.hero h1{color:var(--navy)}
+:root[data-theme=dark] .hero h1{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h1{color:#fff}}
+.hero .motto{font-size:clamp(18px,2vw,22px);font-style:italic;letter-spacing:.04em;margin-top:-6px;color:var(--maroon)}
+.hero .lead{max-width:540px;font-size:17px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.disc{position:relative;z-index:1;aspect-ratio:1;width:min(100%,460px);justify-self:end;border-radius:50%;background:var(--maroon);display:grid;place-items:center;margin-bottom:-60px}
+.disc .ring{width:78%;aspect-ratio:1;border-radius:50%;border:14px solid var(--teal);background:#f7f6ee;display:grid;place-items:center;box-shadow:0 0 0 10px #f7f6ee inset}
+.disc img{width:80%}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.disc{justify-self:center;width:min(78vw,340px);order:-1;margin-bottom:0}.hero .stripe{left:0;top:22%;height:80px}}
+.facts{background:var(--navy);color:#fff;position:relative}
+.facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.fact{padding:22px 18px;border-left:1px solid rgba(255,255,255,.16);font-size:14.5px}
+.fact b{display:block;font-size:26px;font-weight:800;color:#7fd6e6;white-space:nowrap}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card p{color:var(--soft);margin:0}
+.pillh{display:inline-block;border:3px solid var(--teal);border-radius:999px;padding:6px 22px;font-weight:800;font-size:17px;color:var(--navy);margin-bottom:14px;background:var(--paper)}
+:root[data-theme=dark] .pillh{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pillh{color:#fff}}
+.alt{background:var(--paper)}
+.alt .card{background:var(--bg)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:800px){.split{grid-template-columns:minmax(0,1fr)}}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.ticks li{padding-left:32px;position:relative}.ticks li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:var(--maroon)}
+.ticks b{display:block}
+.cta{background:var(--maroon);color:#fff}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.cta h2{margin:0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:24px}
+.head h2{margin:0}
+.phase b{display:block;font-size:13px;color:var(--teal);font-weight:600;margin-bottom:6px}
+</style>
+<section class="page" id="home" aria-label="Home">
+  <div class="hero">
+    <div class="stripe"></div>
+    <div class="wrap">
+      <div class="copy">
+        <h1>Brightway Academy</h1>
+        <p class="motto">Integrity · Imagination · Purpose</p>
+        <p class="lead">A private Christian school in Binga offering Early Childhood Development, Primary and Secondary education, preparing learners for ZIMSEC, Cambridge International and HEXCO examinations.</p>
+        <div class="acts"><a class="btn red" href="#admissions">Apply now</a><a class="btn navy" href="#academics">Academic departments</a></div>
+      </div>
+      <div class="disc"><div class="ring"><img src="logo.png" alt="Brightway Academy crest: Lighting into Brighter Futures"></div></div>
+    </div>
+  </div>
+  <div class="facts"><div class="wrap">
+    <div class="fact"><b>ECD to Form 6</b>Nursery, Grades 1–7 and Forms 1–6</div>
+    <div class="fact"><b>1 : 20</b>preferred class ratio, never above 1 : 25</div>
+    <div class="fact"><b>3 exam boards</b>ZIMSEC, Cambridge and HEXCO</div>
+    <div class="fact"><b>Sign language</b>taught to every learner</div>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="head"><h2>Three phases of learning</h2><a class="btn line" href="#academics">Departments</a></div>
+    <div class="grid3">
+      <div class="card phase"><b>Ages 0 to 5</b><h3>Nursery and ECD</h3><p>A safe, playful start that builds language, numbers and social skills.</p></div>
+      <div class="card phase"><b>Grades 1 to 7</b><h3>Primary</h3><p>Foundational and intermediate education with strong literacy, numeracy and STEM.</p></div>
+      <div class="card phase"><b>Forms 1 to 6</b><h3>Secondary and High School</h3><p>O and A Level preparation across sciences, commercials, humanities and technical-vocational subjects.</p></div>
+    </div>
+  </div></div>
+  <div class="band alt"><div class="wrap split">
+    <div><h2>Why families choose Brightway</h2><p>Our aim is to be a hub of academic excellence, promoting entrepreneurship and innovation among learners for community development.</p><a class="btn navy" href="#about">About the school</a></div>
+    <ul class="ticks">
+      <li><b>Small classes</b>A preferred ratio of one teacher to twenty learners, so every child is known and supported.</li>
+      <li><b>Science, technology, engineering and maths</b>STEM is a priority at every level, alongside robotics and coding.</li>
+      <li><b>Many languages, one community</b>English is the main medium, with Tonga, Ndebele, Shona and Sign Language taught, and French, German, Swahili or Mandarin offered as demand allows.</li>
+      <li><b>Christian values and a safe school</b>Zero tolerance of abuse, mandatory safeguarding training for staff, and respect for every learner's dignity.</li>
+    </ul>
+  </div></div>
+  <div class="band"><div class="wrap">
+    <div class="head"><h2>News and notices</h2><a class="btn line" href="#news">All news and events</a></div>
+    <div class="grid3" id="homeNews"></div>
+  </div></div>
+  <div class="cta band"><div class="wrap"><h2>Enrolment is open for the next academic year</h2><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn navy" href="#admissions">Apply now</a><a class="btn line" href="https://wa.me/263775048650">Chat on WhatsApp</a></div></div></div>
+</section>
+
+<!-- SHARED PAGE STYLES -->
+<style>
+.page{display:none}.page.on{display:block}
+.ph{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.ph::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:#8e1b2e;box-shadow:0 0 0 14px #1a96ae}
+.ph .wrap{padding-block:clamp(36px,5vw,60px);position:relative;z-index:1}
+.ph h1{max-width:760px}
+.ph p{max-width:640px;color:#d4dde8;font-size:17px;margin:0}
+@media(max-width:600px){.ph::after{width:160px;height:160px;right:-70px;top:-70px}}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:s;padding:16px 18px 16px 64px;position:relative;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:grid;place-items:center}
+form.f{display:grid;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px}
+.f label{display:grid;gap:6px;font-weight:600;font-size:14.5px}
+.f input,.f select,.f textarea{font:16px Poppins,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+.f .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.ok{display:none;padding:14px 16px;border-radius:12px;background:var(--bg)}.ok.on{display:block}
+details{border:1px solid var(--line);border-radius:12px;padding:0 16px;background:var(--paper);margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;padding:13px 0;min-height:44px}
+details p,details li{color:var(--soft)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 12px;border-radius:99px;background:var(--maroon);color:#fff;margin-bottom:10px}
+.tag.closed{background:var(--soft)}
+.list{margin:0;padding-left:20px;color:var(--soft)}.list li{margin:3px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{font-size:14px;padding:6px 14px;border-radius:99px;border:2px solid var(--teal);font-weight:500}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.people div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-weight:600}
+.people small{display:block;font-weight:400;color:var(--soft)}
+.banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
+</style>
+
+<!-- ABOUT -->
+<section class="page" id="about" aria-label="About">
+  <div class="ph"><div class="wrap"><h1>About Brightway Academy</h1><p>A private educational institution in Binga, operating under the Education Act and the Private Schools Regulations of Zimbabwe.</p></div></div>
+  <div class="band"><div class="wrap split">
+    <div>
+      <h2>Our aim</h2>
+      <p>To be a hub of academic excellence in delivering lifelong achievements through robust, impactful contributions and result-oriented education, promoting entrepreneurship and innovation among learners for community development.</p>
+      <p><b>Motto:</b> Lighting into brighter futures. Integrity. Imagination. Purpose.</p>
+      <div class="chips"><span>Integrity</span><span>Discipline</span><span>Innovation</span><span>Excellence</span><span>Teamwork</span><span>Community Partnership</span><span>Service</span></div>
+    </div>
+    <div class="grid3">
+      <div class="card"><h3>Vision</h3><p>To be a centre of excellence in education producing responsible, innovative and globally competitive citizens.</p></div>
+      <div class="card"><h3>Mission</h3><p>To provide high-quality education through effective teaching, sound moral values and a supportive learning environment that promotes intellectual, social, innovation and personal development.</p></div>
+    </div>
+  </div></div>
+  <div class="band alt" id="governance"><div class="wrap">
+    <h2>Governance</h2>
+    <p style="max-width:760px">Brightway Academy is owned by Brightway Academy (Private) Limited and governed under its Constitution. The Board of Directors sets strategy, approves policies, budgets and fees, and appoints senior officials. Every bank withdrawal needs two signatories, one of them the Executive Director, and the accounts are audited each year by an independent registered auditor.</p>
+    <div class="grid4" style="margin-top:20px" id="gov"></div>
+    <h3 style="margin-top:32px">Committees</h3>
+    <div class="grid4" id="committees"></div>
+  </div></div>
+  <div class="band" id="strategic-plan"><div class="wrap">
+    <h2>Strategic plan</h2>
+    <p style="max-width:760px">Our priorities flow from the Academy's aim and Constitution. The full strategic plan will be published here once the Board approves it.</p>
+    <ol class="steps" id="plan" style="margin-top:20px"></ol>
+  </div></div>
+  <div class="band alt" id="policies"><div class="wrap split">
+    <div><h2>Policies</h2><div id="policyList"></div></div>
+    <div><h2>Reports and publications</h2><div style="display:grid;gap:12px" id="pubs"></div><p class="note" style="margin-top:14px">Copies are available from the school office or by email.</p></div>
+  </div></div>
+</section>
+
+<!-- ADMISSIONS -->
+<section class="page" id="admissions" aria-label="Admissions">
+  <div class="ph"><div class="wrap"><h1>Admissions</h1><p>Admission is open to all learners who meet the age and academic requirements set by the Ministry of Primary and Secondary Education, without discrimination.</p></div></div>
+  <div class="band" id="application-form"><div class="wrap split">
+    <div>
+      <h2>Application form</h2>
+      <ol class="steps">
+        <li><b>Get the admission form.</b> Collect a paper form at the school office, ask for one by email or WhatsApp, or apply online below.</li>
+        <li><b>Attach supporting documents.</b> Proof of identity such as a birth certificate, previous academic records, and the learner's medical information.</li>
+        <li><b>Assessment or interview.</b> Every applicant sits an assessment or interview, subject to places available.</li>
+        <li><b>Confirm your place.</b> Pay the registration fee, which is non-refundable, and receive the requirements list.</li>
+      </ol>
+    </div>
+    <div><h2>Questions parents ask</h2><div id="faqs"></div></div>
+  </div></div>
+  <div class="band alt" id="apply-online"><div class="wrap split">
+    <div><h2>Apply online</h2><p>Fill in the form and send it to the admissions office by WhatsApp or email. We will contact you to arrange the assessment and collect documents.</p><p>Applying for a learner with special educational needs? Tell us on the form so we can prepare.</p></div>
+    <form class="f" id="applyForm" novalidate>
+      <div class="two"><label for="aName">Learner's full name<input id="aName" required></label><label for="aAge">Age<input id="aAge" inputmode="numeric"></label></div>
+      <div class="two"><label for="aPhase">Applying for<select id="aPhase"><option>Nursery or ECD</option><option>Primary, Grades 1–7</option><option>Secondary, Forms 1–4</option><option>A Level, Forms 5–6</option></select></label><label for="aGrade">Grade or form<input id="aGrade" placeholder="For example Form 1"></label></div>
+      <div class="two"><label for="aParent">Parent or guardian<input id="aParent"></label><label for="aPhone">Phone or WhatsApp<input id="aPhone" inputmode="tel" required></label></div>
+      <label for="aMsg">Special needs or anything else we should know<textarea id="aMsg" rows="3"></textarea></label>
+      <button class="btn red" type="submit">Prepare my application</button>
+      <div class="ok" id="applyOk" role="status"></div>
+    </form>
+  </div></div>
+</section>
+
+<!-- ACADEMICS -->
+<section class="page" id="academics" aria-label="Academic Departments">
+  <div class="ph"><div class="wrap"><h1>Academic departments</h1><p>Six departments deliver the national curriculum from ECD to Form 6, with ZIMSEC, Cambridge International and HEXCO pathways and a strong focus on STEM.</p></div></div>
+  <div class="band"><div class="wrap"><div class="grid3" id="depts" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))"></div><p class="note" style="margin-top:14px">Subjects are offered as staffing and learner demand allow.</p></div></div>
+  <div class="band alt"><div class="wrap split">
+    <div><h2>Language policy</h2><p>English is the primary medium of instruction. Tonga, Ndebele and Shona are taught and used to support learning, and Sign Language is compulsory for every learner, whatever their hearing. A third language such as Swahili, French, German, Mandarin, Portuguese or Russian may be introduced when there is enough demand.</p></div>
+    <div><h2>Standards</h2><ul class="ticks">
+      <li><b>Recognised examinations</b>ZIMSEC, Cambridge International or HEXCO, in line with the Zimbabwe National Qualifications Framework.</li>
+      <li><b>Small classes</b>No more than 25 learners per teacher, with 20 preferred, and a target of one textbook per learner.</li>
+      <li><b>Qualified, vetted teachers</b>Every educator is professionally registered, police cleared, and teaches at least two subjects.</li>
+    </ul></div>
+  </div></div>
+</section>
+
+<!-- E-LEARNING -->
+<section class="page" id="e-learning" aria-label="Students E-Learning Portal">
+  <div class="ph"><div class="wrap"><h1>Students e-learning portal</h1><p>Notes, assignments, timetables and results, available at school and at home.</p></div></div>
+  <div class="band"><div class="wrap split">
+    <div><h2>What learners find here</h2><ul class="ticks">
+      <li><b>Lesson notes and resources</b>Materials posted by teachers for every subject.</li>
+      <li><b>Assignments</b>Homework and projects with due dates, submitted online.</li>
+      <li><b>Timetables and notices</b>Class, test and examination timetables.</li>
+      <li><b>Results</b>Test marks and term reports.</li>
+    </ul></div>
+    <form class="f" data-portal id="student-login"><h3>Student login</h3><label for="sId">Learner number<input id="sId" autocomplete="username"></label><label for="sPw">Password<input id="sPw" type="password" autocomplete="current-password"></label><button class="btn navy" type="submit">Log in</button><p class="note" style="margin:0">Login details are issued at registration. Forgotten your password? WhatsApp +263 775 048 650.</p><div class="ok" role="status"></div></form>
+  </div></div>
+</section>
+
+<!-- EDUCATION 5.0 -->
+<section class="page" id="education-5" aria-label="Education 5.0">
+  <div class="ph"><div class="wrap"><h1>Heritage-Based Education 5.0</h1><p>Learning that values indigenous knowledge, local languages and cultural identity, and equips learners with practical, entrepreneurial and problem-solving skills.</p></div></div>
+  <div class="band" id="research-innovation"><div class="wrap split">
+    <div><span class="pillh">Research and Innovation</span><h2>Learners who ask questions and test answers</h2></div>
+    <div><p>Learners investigate real problems in Binga, from water and farming to energy and language, and present what they find. Teachers model research and innovation as part of their own professional development.</p></div>
+  </div></div>
+  <div class="band alt" id="community-service"><div class="wrap split">
+    <div><span class="pillh">Community Service</span><h2>Serving the community we belong to</h2></div>
+    <div><p>The Academy supports community development initiatives and social responsibility programmes, and opens its academic, sporting and cultural facilities to the wider community.</p><a class="btn navy" href="#contact">Propose a community project</a></div>
+  </div></div>
+  <div class="band" id="production-unit"><div class="wrap split">
+    <div><span class="pillh">Industrialisation / Production Unit</span><h2>Skills that make products and businesses</h2></div>
+    <div><p>Food, textile and building technology, art and design, and business and enterprise skills give learners practice in making and selling real products, with a focus on entrepreneurship.</p><a class="btn red" href="https://wa.me/263775048650">Ask about our products</a></div>
+  </div></div>
+  <div class="band alt" id="technovation-hub"><div class="wrap split">
+    <div><span class="pillh">Technovation Hub</span><h2>Where science meets making</h2></div>
+    <div><p>Robotics, coding, computer science and technical graphics come together in the hub, where learners design and build solutions and prepare for competitions.</p></div>
+  </div></div>
+</section>
+
+<!-- NEWS -->
+<section class="page" id="news" aria-label="News and Events">
+  <div class="ph"><div class="wrap"><h1>News and events</h1><p>Notices, vacancies and stories from the Academy.</p></div></div>
+  <div class="band"><div class="wrap"><div class="grid3" id="newsFull"></div></div></div>
+  <div class="band alt"><div class="wrap grid3">
+    <div class="card"><h3>School calendar</h3><p>Term dates, assessments, sports days and parents' meetings are published at the start of each term.</p></div>
+    <div class="card"><h3>Annual General Meeting</h3><p>Parents elect the Parent Advisory Committee at the AGM and review the proposed budget at a general meeting called on 14 days' notice.</p></div>
+    <div class="card"><h3>Vacancies</h3><p>Teaching and support posts are advertised on the vacancies page.</p><a class="btn teal" style="margin-top:14px" href="#vacancies">View vacancies</a></div>
+  </div></div>
+</section>
+
+<!-- GALLERY -->
+<style>
+.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.album{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.album .cover{aspect-ratio:4/3;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;text-align:center;padding:12px}
+.album p{margin:0;padding:12px 16px;color:var(--soft);font-size:14.5px}
+</style>
+<section class="page" id="gallery" aria-label="Gallery">
+  <div class="ph"><div class="wrap"><h1>Gallery</h1><p>Moments from classrooms, sports fields, the stage and the community.</p></div></div>
+  <div class="band"><div class="wrap"><div class="albums" id="albums"></div><p class="note" style="margin-top:14px">Album covers are placeholders. Add photos, published only with parents' consent.</p></div></div>
+</section>
+
+<!-- STAFF -->
+<section class="page" id="staff" aria-label="Staff and Leadership">
+  <div class="ph"><div class="wrap"><h1>Staff and leadership</h1><p>Qualified, vetted educators led by a Board of Directors and a dedicated school management team.</p></div></div>
+  <div class="band"><div class="wrap">
+    <h2>Board of Directors</h2>
+    <div class="people">
+      <div>Mike Mutale<small>Director</small></div><div>Quegas Mutale<small>Director</small></div><div>Chitani Florence Munsaka<small>Director</small></div><div>Talent Mudenda<small>Director</small></div>
+    </div>
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <h2>School management</h2>
+    <div class="grid3" id="mgmt"></div>
+    <p class="note" style="margin-top:14px">Add names and photos of the Executive Director, Principal, Heads and Bursar when appointed.</p>
+  </div></div>
+</section>
+
+<!-- STUDENT LIFE -->
+<section class="page" id="student-life" aria-label="Student Life and Clubs">
+  <div class="ph"><div class="wrap"><h1>Student life and clubs</h1><p>A balanced education that brings together academics, sport and culture.</p></div></div>
+  <div class="band"><div class="wrap"><h2>Sport and culture</h2><div class="grid4" id="clubs"></div></div></div>
+  <div class="band alt"><div class="wrap grid3">
+    <div class="card"><h3>Learner leadership</h3><p>Prefects and class representatives give learners a voice and a chance to lead.</p></div>
+    <div class="card"><h3>Guidance and counselling</h3><p>Career guidance and counselling help learners plan their next step with confidence.</p></div>
+    <div class="card"><h3>Hostels, aftercare and transport</h3><p>The Academy aims to provide boarding, aftercare and transport as resources permit. Ask the office what is available this year.</p></div>
+  </div></div>
+</section>
+
+<!-- VACANCIES -->
+<section class="page" id="vacancies" aria-label="Vacancies">
+  <div class="ph"><div class="wrap"><h1>Call for qualified teachers</h1><p>Brightway Academy is an equal opportunity employer. Be part of a centre of excellence committed to academic achievement, innovation, entrepreneurship and holistic learner development.</p></div></div>
+  <div class="band"><div class="wrap">
+    <div class="banner"><b>This call closed on 30 October 2026.</b> Only shortlisted candidates will be contacted. New vacancies will be posted here.</div>
+    <h2>Subjects and areas of expertise</h2>
+    <div class="grid4" id="vacAreas"></div>
+  </div></div>
+  <div class="band alt"><div class="wrap split">
+    <div><h2>The ideal candidate</h2><ul class="list" id="ideal"></ul></div>
+    <div class="card" style="background:var(--bg)">
+      <h2>How to apply</h2>
+      <p>Send a cover letter with a reference line naming your subject or area of expertise, a detailed CV with three traceable referees, and certified copies of your academic and professional certificates and national ID.</p>
+      <p>Address your application to: <b>The Executive Director, Brightway Academy, Number 1024, Silyambembe Suburb, Binga.</b></p>
+      <a class="btn red" href="https://forms.gle/r8PNLFV5RjsDBTFL8">Online application form</a>
+      <p class="note" style="margin-top:12px">Application deadline: 30 October 2026</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- FEES -->
+<section class="page" id="fees" aria-label="Fees and Payments">
+  <div class="ph"><div class="wrap"><h1>Fees and payments</h1><p>The Board of Directors sets tuition fees and levies and publishes the fee structure before each academic year begins.</p></div></div>
+  <div class="band"><div class="wrap split">
+    <div><h2>How to pay</h2>
+      <ul class="ticks">
+        <li><b>Bank transfer</b>Pay into the account of Brightway Academy (Private) Limited. Use the learner's full name as the reference.</li>
+        <li><b>Mobile money</b>Pay through EcoCash or other mobile money using the school's merchant code.</li>
+        <li><b>At the bursar's office</b>Weekdays 07:30 to 17:00. Always ask for an official receipt.</li>
+        <li><b>Send proof of payment</b>WhatsApp it to +263 775 048 650 or email info@brightwayacademy.co.zw with the learner's name.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card" style="border:2px solid var(--maroon)"><h3>Protect yourself from fraud</h3><p>Brightway Academy never changes its banking details by phone call or message. If anyone asks you to pay into a different account, call the school first.</p></div>
+      <div class="card" style="margin-top:16px"><h3>This year's fee structure</h3><p>Ask the bursar for the current tuition fees, levies and payment terms.</p><a class="btn navy" style="margin-top:14px" href="https://wa.me/263775048650">Ask about fees</a></div>
+      <div class="card" style="margin-top:16px"><h3>Refunds</h3><p>Registration fees are non-refundable. Tuition is refunded only if the school closes permanently; requests go in writing to the Principal.</p></div>
+      <p class="note" style="margin-top:14px">Add the bank details, merchant code and fee table before going live.</p>
+    </div>
+  </div></div>
+</section>
+
+<!-- PARENT PORTAL -->
+<section class="page" id="parent-portal" aria-label="Parent Portal">
+  <div class="ph"><div class="wrap"><h1>Parent portal</h1><p>Your child's attendance, results, fee balance and school notices in one place.</p></div></div>
+  <div class="band"><div class="wrap split">
+    <div><h2>What parents can see</h2><ul class="ticks"><li><b>Results and reports</b>Test marks and term reports for each child.</li><li><b>Attendance</b>Daily attendance and punctuality records.</li><li><b>Fees</b>Fee statements, balances and payment history.</li><li><b>Notices</b>Letters, meeting dates and AGM notices.</li></ul></div>
+    <form class="f" data-portal><h3>Parent login</h3><label for="pPh">Phone number<input id="pPh" inputmode="tel" autocomplete="username"></label><label for="pPw">Password<input id="pPw" type="password" autocomplete="current-password"></label><button class="btn navy" type="submit">Log in</button><p class="note" style="margin:0">Login details are issued when your child registers.</p><div class="ok" role="status"></div></form>
+  </div></div>
+</section>
+
+<!-- CONTACT -->
+<section class="page" id="contact" aria-label="Contact Us">
+  <div class="ph"><div class="wrap"><h1>Contact us</h1><p>Call, WhatsApp, email or visit the school office in Binga.</p></div></div>
+  <div class="band"><div class="wrap split">
+    <div style="display:grid;gap:16px">
+      <div class="card"><h3>Address</h3><p>Brightway Academy<br>Number 1024, Silyambembe Suburb<br>Binga, Zimbabwe</p></div>
+      <div class="card"><h3>Phone and email</h3><p>+263 713 664 159 (calls only)<br>+263 775 048 650 (calls and WhatsApp)<br>info@brightwayacademy.co.zw</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn red" href="https://wa.me/263775048650">WhatsApp us</a><a class="btn line" href="mailto:info@brightwayacademy.co.zw">Email</a></div></div>
+      <div class="card"><h3>Office hours</h3><p>Monday to Friday, 07:30 to 17:00</p></div>
+    </div>
+    <form class="f" id="enqForm" novalidate>
+      <h3>Send an enquiry</h3>
+      <label for="eName">Your name<input id="eName" required></label>
+      <label for="ePhone">Phone or WhatsApp<input id="ePhone" inputmode="tel"></label>
+      <label for="eMsg">Your message<textarea id="eMsg" rows="5" required></textarea></label>
+      <button class="btn red" type="submit">Prepare my message</button>
+      <div class="ok" id="enqOk" role="status"></div>
+    </form>
+  </div></div>
+</section>
+</main>
+
+<style>
+footer{background:var(--navy);color:#d4dde8;font-size:14.5px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:28px;padding-block:48px}
+footer h3{color:#fff;font-size:16px}
+footer a{display:block;text-decoration:none;padding:4px 0}footer a:hover{color:#7fd6e6}
+footer .crest{display:flex;gap:12px;align-items:flex-start}footer .crest img{width:64px;background:#f7f6ee;border-radius:50%;padding:4px}
+footer .base{border-top:1px solid rgba(255,255,255,.14);padding-block:16px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25a35a;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="crest"><img src="logo-sm.png" alt=""><div><h3>Brightway Academy</h3><p>Number 1024, Silyambembe Suburb<br>Binga, Zimbabwe</p></div></div>
+    <div><h3>Contact</h3><p>+263 713 664 159 (calls)<br>+263 775 048 650 (calls and WhatsApp)<br>info@brightwayacademy.co.zw<br>Weekdays 07:30–17:00</p></div>
+    <div><h3>Quick links</h3><a href="#admissions">Admissions</a><a href="#fees">Fees and payments</a><a href="#parent-portal">Parent portal</a><a href="#student-login">Student login</a><a href="#vacancies">Vacancies</a></div>
+    <div><h3>Explore</h3><a href="#academics">Academic departments</a><a href="#student-life">Student life and clubs</a><a href="#education-5">Education 5.0</a><a href="#gallery">Gallery</a><a href="#staff">Staff and leadership</a><a href="#policies">Policies and reports</a></div>
+  </div>
+  <div class="wrap base"><span>© <span id="yr"></span> Brightway Academy (Private) Limited</span><span>Integrity · Imagination · Purpose</span></div>
+</footer>
+<a class="wa" href="https://wa.me/263775048650" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.5z"/></svg></a>
+
+<script>
+{
+const areas=[
+ {h:"Sciences",s:["Mathematics","Physics","Chemistry","Biology","Combined Science","Computer Science","Geography","Sports Science","Agriculture"]},
+ {h:"Commercials",s:["Business and Enterprise Skills","Economics","Accounting","Computer Science","Geography","Sports Management / PESMD"]},
+ {h:"Humanities and Languages",s:["Heritage Studies","History","Family and Religious Studies","Sociology","Guidance and Counselling","Tonga","English Language","Literature in English","Shona","Ndebele","Swahili","French","German","Mandarin (Chinese)","Sign Language"]},
+ {h:"Technical and Vocational",s:["Robotics and Coding","Food Technology and Design","Textile Technology and Design","Art and Design","Technical Graphics","Building Studies","Hairdressing and Management","Graphic Design"]}
+];
+const depts=[
+ {id:"dept-arts",h:"Arts",d:"Reading, writing and performance that build expression and critical thinking.",s:["Literature in English","Music","Drama and theatre","Public speaking and debate"]},
+ {id:"dept-social-sciences",h:"Social Sciences",d:"Understanding people, society, heritage and faith.",s:["Heritage Studies","History","Geography","Family and Religious Studies","Sociology","Guidance and Counselling"]},
+ {id:"dept-natural-sciences",h:"Natural Sciences",d:"The STEM core of the Academy, from early numeracy to A Level sciences.",s:["Mathematics","Physics","Chemistry","Biology","Combined Science","Computer Science","Agriculture","Sports Science","Robotics and Coding"]},
+ {id:"dept-commercials",h:"Commercials",d:"Business knowledge and enterprise skills for future entrepreneurs.",s:["Business and Enterprise Skills","Economics","Accounting","Sports Management / PESMD"]},
+ {id:"dept-creative",h:"Creative Art and Design",d:"Hands-on design and technical subjects that turn ideas into products.",s:["Art and Design","Graphic Design","Technical Graphics","Food Technology and Design","Textile Technology and Design","Building Studies","Hairdressing and Management"]},
+ {id:"dept-languages",h:"Languages",d:"English as the main medium, local languages valued, and Sign Language for all.",s:["English Language","Tonga","Ndebele","Shona","Sign Language","Swahili","French","German","Mandarin (Chinese)"]}
+];
+const committees=[["Academic Committee","Oversees curriculum delivery, teaching standards, accreditation and learner outcomes."],["Operational Committee","Runs daily administration, transport, hostels and safety audits."],["Finance Committee","Prepares the budget, monitors spending and oversees procurement and audits."],["Health and Safety Committee","Protects the physical and mental health of learners and staff."]];
+const plan=[["Academic excellence","Strong results in ZIMSEC, Cambridge and HEXCO examinations, with STEM as a priority at every level."],["Small classes and resources","Keep classes at 20 to 25 learners and work toward one textbook per learner."],["Inclusive languages","Teach Tonga, Ndebele, Shona and Sign Language alongside English, and add international languages as demand grows."],["Qualified, well-supported staff","Recruit vetted, registered teachers, invest in their development and keep staff turnover low."],["Permanent premises and facilities","Secure land for permanent school premises, with laboratories, library and sports facilities."],["Learner services","Provide hostels, aftercare and transport as resources allow."],["Community partnership","Work with parents through the PAC and support development in Binga."]];
+const pubs=[["Constitution of Brightway Academy","Governance, admissions, discipline, fees and safeguarding provisions."],["Annual report","Presented by the Executive Director to parents and stakeholders each year."],["Annual financial statements","Prepared within three months of the financial year end and independently audited."],["Fee structure","Approved by the Board and published before each academic year."]];
+const albums=[["Classrooms and labs","#1f3550"],["Sports","#137f95"],["Drama, music and debate","#8e1b2e"],["Technovation Hub","#1f3550"],["Community service","#137f95"],["Events and prize-giving","#8e1b2e"]];
+const mgmt=[["Executive Director","Chief administrative officer: represents the school, ensures compliance and reports to parents."],["Principal and Heads of Schools","Lead teaching and learning, learner welfare and discipline for each phase."],["Deputy Principal and Deputy Heads","Support daily operations, safeguarding and oversight of departments."],["Finance Officer (Bursar)","Manages accounts, fees and budgets under the Executive Director."],["Heads of Department","Lead each learning area and support its teachers."],["Teachers","Qualified, vetted and registered educators, each teaching at least two subjects."]];
+const activities=["Soccer","Volleyball","Athletics","Netball","Tennis","Handball","Swimming","Drama","Debate","Public Speaking","Quiz","Music"];
+const news=[
+ {tg:"Vacancies",closed:true,h:"Call for qualified teachers",p:"Teachers were invited to apply across sciences, commercials, humanities and languages, and technical-vocational subjects. The call closed on 30 October 2026.",l:"#vacancies",lt:"Read the advert"},
+ {tg:"Admissions",h:"Applications open for ECD, Primary and Secondary",p:"Parents can apply online, on WhatsApp or at the school office. Every applicant sits an assessment or interview.",l:"#admissions",lt:"How to apply"},
+ {tg:"Parents",h:"Join the Parent Advisory Committee",p:"Ten to twelve parents are elected at each Annual General Meeting to represent parents' views to the Board.",l:"#governance",lt:"Governance"}
+];
+const objectives=[
+ ["Quality education","Grounded in Christian values while respecting the rights of all learners."],
+ ["Inclusive languages","Teaching in English, Tonga, Ndebele, Shona and Sign, with selected international languages."],
+ ["The whole learner","Intellectual, physical, moral and social growth in a safe, disciplined environment."],
+ ["Facilities","Academic, sporting and cultural facilities that serve learners and the wider community."],
+ ["Great teachers","Recruiting, developing and keeping qualified staff through fair employment."],
+ ["Community","Contributing to the social and educational development of Binga."]
+];
+const gov=[
+ ["Board of Directors","Highest governing body: strategy, policies, budgets, fees and senior appointments."],
+ ["Executive Director","Chief administrative officer: represents the school, ensures compliance and reports to parents."],
+ ["Principal and Heads","Lead teaching, learner welfare and discipline, and report quarterly to the Board."],
+ ["Parent Advisory Committee","Ten to twelve parents elected at the AGM who advise the Board and support school events."]
+];
+const policies=[
+ ["Safeguarding","The Academy has zero tolerance of abuse, exploitation, neglect or harassment. Staff and learners must report concerns within 24 hours to the Principal or safeguarding officer, and every case is investigated confidentially. All staff receive safeguarding training."],
+ ["Learner rights","Every learner is entitled to a safe, rights-respecting environment, as protected by Section 81 of the Constitution of Zimbabwe. Learners with disabilities are accommodated as resources allow."],
+ ["Discipline","Discipline follows the Education Act and the school's Code of Conduct, with fair hearings and proportionate sanctions. Suspension is limited to one week, and an expelled learner may appeal to the Board."],
+ ["Complaints and grievances","Raise a complaint in writing with the Principal or Executive Director. Unresolved matters go to the Board, then to mediation or arbitration if needed."],
+ ["Admissions","Admission is non-discriminatory and open to all who meet Ministry age and academic requirements, including learners with special educational needs."],
+ ["Privacy","Learner records and personal data are kept confidential and protected from unauthorised access."]
+];
+const faqs=[
+ ["What curriculum do you follow?","The national curriculum set by the Ministry of Primary and Secondary Education, with ZIMSEC, Cambridge International and HEXCO examinations."],
+ ["What are the class sizes?","No more than 25 learners per teacher, and we aim for 20."],
+ ["Which languages will my child learn?","English is the main medium. Tonga, Ndebele and Shona are offered, Sign Language is compulsory for all, and a third international language may be added when demand allows."],
+ ["Do you accept learners with special needs?","Yes. Admission is inclusive, and the school accommodates learners with disabilities as resources allow. Tell us about your child's needs on the form."],
+ ["Is the registration fee refundable?","No. Registration fees are non-refundable."],
+ ["Do you offer boarding and transport?","Hostels, aftercare and transport are provided where resources permit. Ask the office what is available this year."]
+];
+const ideal=["Hold at least a Diploma in Education (Secondary) and any requisite teaching qualification from a recognised institution.","Have at least two years' teaching experience; Cambridge International syllabus experience is an added advantage.","Be able to teach at least two subjects and contribute fully to academic, co-curricular and practical learning.","Show strong classroom management and learner-centred teaching that promotes learner dignity.","Be proficient in ICT integration, digital pedagogy, and blended and e-learning approaches.","Show passion for academic excellence, creativity, entrepreneurship and holistic learner development.","Integrate Heritage-Based Education 5.0, valuing indigenous knowledge, local languages and cultural identity.","Embody the Academy's values of Integrity, Discipline, Innovation, Excellence, Teamwork, Community Partnership and Service.","Communicate, collaborate and mentor with emotional intelligence and professionalism.","Commit to continuous professional development, research and innovation.","Uphold the highest standards of safeguarding and ethical conduct."];
+const e5=[
+ ["Teaching","Learner-centred lessons that connect classroom knowledge to life in Binga and beyond."],
+ ["Research","Learners investigate real problems in their community and present their findings."],
+ ["Community service","Social responsibility programmes and support for community development initiatives."],
+ ["Innovation","STEM, robotics and coding give learners the tools to design and build solutions."],
+ ["Industrialisation","Technical-vocational subjects and enterprise skills prepare learners to create products and businesses."]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const areaCard=a=>`<div class="card"><span class="pillh">${esc(a.h)}</span><ul class="list">${a.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+$("depts").innerHTML=depts.map(d=>`<div class="card" id="${d.id}"><span class="pillh">${esc(d.h)}</span><p style="margin-bottom:12px">${esc(d.d)}</p><ul class="list">${d.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+$("vacAreas").innerHTML=areas.map(areaCard).join("");
+$("clubs").innerHTML=activities.map(c=>`<div class="card"><h3>${esc(c)}</h3></div>`).join("");
+const newsCard=n=>`<div class="card"><span class="tag${n.closed?" closed":""}">${esc(n.tg)}${n.closed?" · closed":""}</span><h3>${esc(n.h)}</h3><p>${esc(n.p)}</p><a class="btn line" style="margin-top:14px" href="${n.l}">${esc(n.lt)}</a></div>`;
+$("homeNews").innerHTML=news.map(newsCard).join("");
+$("newsFull").innerHTML=news.map(newsCard).join("");
+$("gov").innerHTML=gov.map(o=>`<div class="card"><h3>${esc(o[0])}</h3><p>${esc(o[1])}</p></div>`).join("");
+$("policyList").innerHTML=policies.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
+$("faqs").innerHTML=faqs.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
+$("ideal").innerHTML=ideal.map(x=>`<li>${esc(x)}</li>`).join("");
+const two=(id,arr)=>{$(id).innerHTML=arr.map(o=>`<div class="card"><h3>${esc(o[0])}</h3><p>${esc(o[1])}</p></div>`).join("")};
+two("committees",committees);two("pubs",pubs);two("mgmt",mgmt);
+$("plan").innerHTML=plan.map(o=>`<li><b>${esc(o[0])}.</b> ${esc(o[1])}</li>`).join("");
+$("albums").innerHTML=albums.map(a=>`<div class="album"><div class="cover" style="background:${a[1]}">${esc(a[0])}</div></div>`).join("");
+$("yr").textContent=new Date().getFullYear();
+
+const wa=t=>"https://wa.me/263775048650?text="+encodeURIComponent(t);
+const mail=(s,t)=>"mailto:info@brightwayacademy.co.zw?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent(t);
+const val=id=>$(id).value.trim();
+const done=(box,subj,text,msg)=>{box.innerHTML="";const p=document.createElement("p");p.textContent=msg;const r=document.createElement("div");r.style.cssText="display:flex;gap:10px;flex-wrap:wrap";const a=document.createElement("a");a.className="btn red";a.href=wa(text);a.textContent="Send on WhatsApp";const m=document.createElement("a");m.className="btn line";m.href=mail(subj,text);m.textContent="Send by email";r.append(a,m);box.append(p,r);box.classList.add("on")};
+$("applyForm").addEventListener("submit",e=>{e.preventDefault();const box=$("applyOk");
+ if(!val("aName")||!val("aPhone")){box.textContent="Please enter the learner's name and a phone number.";box.classList.add("on");return}
+ const t=`Application to Brightway Academy\nLearner: ${val("aName")}\nAge: ${val("aAge")}\nApplying for: ${val("aPhase")} ${val("aGrade")}\nParent/guardian: ${val("aParent")}\nPhone: ${val("aPhone")}\nNotes: ${val("aMsg")}`;
+ done(box,"Admission application: "+val("aName"),t,"Your application is ready. Send it to the admissions office by WhatsApp or email, or call +263 713 664 159.")});
+$("enqForm").addEventListener("submit",e=>{e.preventDefault();const box=$("enqOk");
+ if(!val("eName")||!val("eMsg")){box.textContent="Please enter your name and a message.";box.classList.add("on");return}
+ done(box,"Enquiry from "+val("eName"),`Enquiry from ${val("eName")} (${val("ePhone")}):\n${val("eMsg")}`,"Your message is ready. Send it by WhatsApp or email.")});
+document.querySelectorAll("form[data-portal]").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();const b=f.querySelector(".ok");b.textContent="The online portal opens once the school's records system is connected. For now, contact the office on WhatsApp or by email.";b.classList.add("on")}));
+
+const menu=$("menu"),burger=$("burger");
+burger.addEventListener("click",()=>{const o=menu.classList.toggle("open");burger.setAttribute("aria-expanded",o)});
+const pages=[...document.querySelectorAll(".page")].map(p=>p.id);
+const parent={governance:"about","strategic-plan":"about",policies:"about","application-form":"admissions","apply-online":"admissions","research-innovation":"education-5","community-service":"education-5","production-unit":"education-5","technovation-hub":"education-5","student-login":"e-learning"};
+depts.forEach(d=>parent[d.id]="academics");
+const show=()=>{const h=location.hash.slice(1);const id=pages.includes(h)?h:(parent[h]||"home");
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===id));
+ const cur=id==="vacancies"?"news":id;
+ menu.querySelectorAll(":scope>li>a").forEach(a=>{if(a.getAttribute("href")==="#"+cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ menu.classList.remove("open");burger.setAttribute("aria-expanded","false");
+ const go=()=>{const t=parent[h]?$(h):null;if(t)t.scrollIntoView();else window.scrollTo(0,0)};go();setTimeout(go,60)};
+window.addEventListener("load",()=>setTimeout(show,0));
+window.addEventListener("hashchange",show);show();
+}
+</script>
+</body>
+</html>
