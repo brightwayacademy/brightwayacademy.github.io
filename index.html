@@ -44,11 +44,14 @@ header .top{display:flex;align-items:center;gap:14px;min-height:70px}
 .mainnav{background:var(--navy)}
 .menu{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0}
 .menu>li{position:relative;flex:none}
-.menu>li>a{display:block;padding:12px 12px;color:#fff;text-decoration:none;font-weight:500;font-size:14.5px;white-space:nowrap}
+.menu>li>a{display:block;padding:12px 9px;color:#fff;text-decoration:none;font-weight:500;font-size:14px;white-space:nowrap}
 .menu>li>a:hover{background:rgba(255,255,255,.12)}
 .menu>li>a[aria-current=page]{background:#8e1b2e;font-weight:600}
 .menu ul{display:none;position:absolute;top:100%;left:0;z-index:5;list-style:none;margin:0;padding:8px;min-width:240px;background:var(--paper);border:1px solid var(--line);border-radius:0 0 12px 12px;box-shadow:0 10px 24px rgba(0,0,0,.15)}
-.menu li:hover>ul,.menu li:focus-within>ul{display:block}
+@media(hover:hover) and (min-width:901px){.menu li:hover>ul,.menu li:focus-within>ul{display:block}}
+.menu li.open>ul{display:block}
+.menu>li:has(ul)>a::after{content:"";display:inline-block;margin-left:6px;border:4.5px solid transparent;border-top:5px solid currentColor;border-bottom:0;vertical-align:2px}
+.menu>li.open>a{background:rgba(255,255,255,.14)}
 .menu ul a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;font-size:14.5px;white-space:nowrap}
 .menu ul a:hover{background:var(--bg)}
 .subnav{background:var(--paper);border-bottom:1px solid var(--line)}
@@ -58,7 +61,7 @@ header .top{display:flex;align-items:center;gap:14px;min-height:70px}
 .subnav a:hover{background:var(--bg)}
 .subnav a.on{background:var(--teal);color:#fff}
 @media(max-width:1180px){.logo i{display:none}}
-@media(max-width:900px){.menu{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.menu ul{display:none!important}.menu>li>a{padding:12px 10px;font-size:14px}}
+@media(max-width:900px){.menu{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.menu ul{position:fixed;left:0;right:0;top:var(--navb,180px);border-radius:0 0 14px 14px;max-height:70vh;overflow-y:auto}.menu ul a{font-size:16px;padding:12px 16px}.menu>li>a{padding:12px 10px;font-size:14px}}
 @media(max-width:560px){header .apply{display:none}}
 </style>
 
@@ -68,11 +71,11 @@ header .top{display:flex;align-items:center;gap:14px;min-height:70px}
   <a class="btn red apply" href="#admissions">Apply now</a>
   </div>
   <nav class="mainnav" aria-label="Main"><div class="wrap"><ul class="menu" id="menu">
-    <li><a href="#about">About</a><ul><li><a href="#governance">Governance</a></li><li><a href="#strategic-plan">Strategic Plan</a></li><li><a href="#policies">Policies and Reports</a></li></ul></li>
-    <li><a href="#admissions">Admissions</a><ul><li><a href="#application-form">Application Form</a></li><li><a href="#apply-online">Apply Online</a></li></ul></li>
-    <li><a href="#academics">Academic Departments</a><ul><li><a href="#dept-arts">Arts</a></li><li><a href="#dept-social-sciences">Social Sciences</a></li><li><a href="#dept-natural-sciences">Natural Sciences</a></li><li><a href="#dept-commercials">Commercials</a></li><li><a href="#dept-creative">Creative Art and Design</a></li><li><a href="#dept-languages">Languages</a></li></ul></li>
+    <li><a href="#about">About</a><ul><li><a href="#about-glance">Brightway Academy at a glance</a></li><li><a href="#governance">Governance</a></li><li><a href="#strategic-plan">Strategic Plan</a></li><li><a href="#policies">Policies and Reports</a></li></ul></li>
+    <li><a href="#admissions">Admissions</a><ul><li><a href="#admissions">Admissions overview</a></li><li><a href="#application-form">Application Form</a></li><li><a href="#apply-online">Apply Online</a></li></ul></li>
+    <li><a href="#academics">Academic Departments</a><ul><li><a href="#academics">All departments</a></li><li><a href="#dept-arts">Arts</a></li><li><a href="#dept-social-sciences">Social Sciences</a></li><li><a href="#dept-natural-sciences">Natural Sciences</a></li><li><a href="#dept-commercials">Commercials</a></li><li><a href="#dept-creative">Creative Art and Design</a></li><li><a href="#dept-languages">Languages</a></li></ul></li>
     <li><a href="#e-learning">E-Learning Portal</a></li>
-    <li><a href="#education-5">Education 5.0</a><ul><li><a href="#research-innovation">Research and Innovation</a></li><li><a href="#community-service">Community Service</a></li><li><a href="#production-unit">Industrialisation / Production Unit</a></li><li><a href="#technovation-hub">Technovation Hub</a></li></ul></li>
+    <li><a href="#education-5">Education 5.0</a><ul><li><a href="#education-5">Education 5.0 overview</a></li><li><a href="#research-innovation">Research and Innovation</a></li><li><a href="#community-service">Community Service</a></li><li><a href="#production-unit">Industrialisation / Production Unit</a></li><li><a href="#technovation-hub">Technovation Hub</a></li></ul></li>
     <li><a href="#news">News and Events</a></li>
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#staff">Staff / Leadership</a></li>
@@ -209,39 +212,70 @@ details p,details li{color:var(--soft)}
 .f .up input[type=file]{padding:9px;background:var(--paper);border-style:dashed;border-width:2px;border-color:var(--teal);cursor:pointer;font-size:15px}
 .f .up small{font-weight:400;color:var(--soft);font-size:13px}
 .f .up small.bad{color:var(--maroon)}
+.ok.err{background:#fde8eb;color:#7a1023;border:2px solid #c23a52;font-weight:600}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
 
 <!-- ABOUT -->
+<style>
+.aboutband{padding-top:clamp(24px,3vw,40px)}
+.fhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.fhead h1{margin:0;font-size:clamp(28px,3.6vw,40px)}
+.fpills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:16px;padding-bottom:2px}
+.fpills::-webkit-scrollbar{display:none}
+.fpills button{flex:none;font:600 14.5px Poppins,sans-serif;padding:9px 18px;min-height:44px;border-radius:99px;border:2px solid var(--teal);background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+.fpills button.on{background:var(--teal);color:#fff}
+.farrows{display:flex;gap:8px}
+.farrows button{width:46px;height:46px;border-radius:50%;border:2px solid var(--navy);background:var(--paper);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.farrows button:disabled{opacity:.35;cursor:default}
+.flick{position:relative}
+.flick::-webkit-scrollbar{display:none}
+.slide{min-width:0;background:var(--paper);border:1px solid var(--line);border-top:8px solid var(--maroon);border-radius:20px;padding:clamp(20px,3vw,40px)}
+.slide .card{background:var(--bg)}
+.slide>h2{margin-bottom:18px}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:22px 0}
+.glance div{background:var(--navy);color:#fff;border-radius:14px;padding:16px 18px}
+.glance b{display:block;font-size:22px;font-weight:800;color:#7fd6e6;line-height:1.2}
+.fcount{font-size:14px;color:var(--soft);font-weight:500}
+</style>
 <section class="page" id="about" aria-label="About">
-  <div class="ph"><div class="wrap"><h1>About Brightway Academy</h1><p>A private educational institution in Binga, operating under the Education Act and the Private Schools Regulations of Zimbabwe.</p></div></div>
-  <div class="band"><div class="wrap split">
-    <div>
-      <h2>Our aim</h2>
-      <p>To be a hub of academic excellence in delivering lifelong achievements through robust, impactful contributions and result-oriented education, promoting entrepreneurship and innovation among learners for community development.</p>
-      <p><b>Motto:</b> Lighting into brighter futures. Integrity. Imagination. Purpose.</p>
-      <div class="chips"><span>Integrity</span><span>Discipline</span><span>Innovation</span><span>Excellence</span><span>Teamwork</span><span>Community Partnership</span><span>Service</span></div>
+  <div class="band aboutband"><div class="wrap">
+    <h1 style="font-size:clamp(28px,3.6vw,40px);margin-bottom:18px">About Brightway Academy</h1>
+    <div class="flick" id="flick">
+      <div class="slide" id="about-glance">
+        <h2>Brightway Academy at a glance</h2>
+        <p style="font-size:18px;max-width:820px"><b>Our aim:</b> to be a hub of academic excellence in delivering lifelong achievements through robust, impactful contributions and result-oriented education, promoting entrepreneurship and innovation among learners for community development.</p>
+        <div class="glance">
+          <div><b>ECD to Form 6</b>Nursery, Grades 1–7 and Forms 1–6</div>
+          <div><b>3 exam boards</b>ZIMSEC, Cambridge and HEXCO</div>
+          <div><b>1 : 20</b>Preferred class ratio, never above 1 : 25</div>
+          <div><b>5 languages</b>English, Tonga, Ndebele, Shona and Sign</div>
+        </div>
+        <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">
+          <div class="card"><h3>Vision</h3><p>To be a centre of excellence in education producing responsible, innovative and globally competitive citizens.</p></div>
+          <div class="card"><h3>Mission</h3><p>To provide high-quality education through effective teaching, sound moral values and a supportive learning environment that promotes intellectual, social, innovation and personal development.</p></div>
+          <div class="card"><h3>Motto</h3><p>Lighting into brighter futures: Integrity. Imagination. Purpose.</p></div>
+        </div>
+        <h3 style="margin-top:24px">Our values</h3>
+        <div class="chips"><span>Integrity</span><span>Discipline</span><span>Innovation</span><span>Excellence</span><span>Teamwork</span><span>Community Partnership</span><span>Service</span></div>
+      </div>
+      <div class="slide" id="governance">
+        <h2>Governance</h2>
+        <div class="grid4" id="gov"></div>
+        <h3 style="margin-top:28px">Committees</h3>
+        <div class="grid4" id="committees"></div>
+      </div>
+      <div class="slide" id="strategic-plan">
+        <h2>Strategic plan</h2>
+        <ol class="steps" id="plan"></ol>
+      </div>
+      <div class="slide" id="policies">
+        <div class="split">
+          <div><h2>Policies</h2><div id="policyList" style="display:grid;gap:12px"></div></div>
+          <div><h2>Reports and publications</h2><div style="display:grid;gap:12px" id="pubs"></div><p class="note" style="margin-top:14px">Copies are available from the school office or by email.</p></div>
+        </div>
+      </div>
     </div>
-    <div class="grid3">
-      <div class="card"><h3>Vision</h3><p>To be a centre of excellence in education producing responsible, innovative and globally competitive citizens.</p></div>
-      <div class="card"><h3>Mission</h3><p>To provide high-quality education through effective teaching, sound moral values and a supportive learning environment that promotes intellectual, social, innovation and personal development.</p></div>
-    </div>
-  </div></div>
-  <div class="band alt" id="governance"><div class="wrap">
-    <h2>Governance</h2>
-    <p style="max-width:760px">Brightway Academy is owned by Brightway Academy (Private) Limited and governed under its Constitution. The Board of Directors sets strategy, approves policies, budgets and fees, and appoints senior officials. Every bank withdrawal needs two signatories, one of them the Executive Director, and the accounts are audited each year by an independent registered auditor.</p>
-    <div class="grid4" style="margin-top:20px" id="gov"></div>
-    <h3 style="margin-top:32px">Committees</h3>
-    <div class="grid4" id="committees"></div>
-  </div></div>
-  <div class="band" id="strategic-plan"><div class="wrap">
-    <h2>Strategic plan</h2>
-    <p style="max-width:760px">Our priorities flow from the Academy's aim and Constitution. The full strategic plan will be published here once the Board approves it.</p>
-    <ol class="steps" id="plan" style="margin-top:20px"></ol>
-  </div></div>
-  <div class="band alt" id="policies"><div class="wrap split">
-    <div><h2>Policies</h2><div id="policyList" style="display:grid;gap:12px"></div></div>
-    <div><h2>Reports and publications</h2><div style="display:grid;gap:12px" id="pubs"></div><p class="note" style="margin-top:14px">Copies are available from the school office or by email.</p></div>
   </div></div>
 </section>
 
@@ -318,6 +352,7 @@ details p,details li{color:var(--soft)}
       <label for="aDecl" style="display:flex;gap:10px;align-items:flex-start;font-weight:500"><input id="aDecl" type="checkbox" style="min-height:0;width:22px;height:22px;margin-top:2px;flex:none"> I certify that the information provided is true and correct, and I consent to Brightway Academy processing this personal data for admission.</label>
       <button class="btn red" type="submit" id="aBtn">Submit application</button>
       <div class="ok" id="applyOk" role="status"></div>
+      <p class="note" style="margin:0">Having trouble submitting? Use the <a href="#application-form">paper application form</a> or contact the school office on the Contact Us page.</p>
     </form>
   </div></div>
 </section>
@@ -644,7 +679,11 @@ const done=(box,subj,text,msg)=>{box.innerHTML="";const p=document.createElement
  const mb=n=>(n/1048576).toFixed(1)+" MB";
  const shrink=async f=>{if(!f.type.startsWith("image/")||f.size<350000)return f;try{const bmp=await createImageBitmap(f);const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);const bl=await new Promise(r=>c.toBlob(r,"image/jpeg",0.75));return bl&&bl.size<f.size?new File([bl],f.name.replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"}):f}catch(e){return f}};
  form.querySelectorAll("input[type=file]").forEach(inp=>inp.addEventListener("change",async()=>{const sm=inp.nextElementSibling,f=inp.files[0];sm.className="";if(!f){sm.textContent="";return}pending++;sm.textContent="Preparing…";const nf=await shrink(f);if(nf!==f){try{const dt=new DataTransfer();dt.items.add(nf);inp.files=dt.files}catch(e){}}pending--;const cur=inp.files[0];sm.textContent=cur.name+" · "+mb(cur.size);if(cur.size>5*1048576){sm.textContent+=" (too large, please use a smaller file)";sm.className="bad"}}));
- form.addEventListener("submit",e=>{const err=m=>{e.preventDefault();box.textContent=m;box.classList.add("on");box.scrollIntoView({block:"center"})};
+ const mark=(el,bad)=>{el.style.borderColor=bad?"#c23a52":"";el.style.borderWidth=bad?"2px":""};
+ form.addEventListener("input",ev=>mark(ev.target,false));form.addEventListener("change",ev=>mark(ev.target,false));
+ form.addEventListener("submit",e=>{const err=m=>{e.preventDefault();box.textContent=m;box.className="ok on err";box.scrollIntoView({block:"center",behavior:"smooth"})};
+  ["aSur","aFirst","aPar","aPhone"].forEach(id=>mark($(id),!val(id)));
+  form.querySelectorAll("input[data-req]").forEach(i=>mark(i,!i.files.length));
   if(!val("aSur")||!val("aFirst")||!val("aPar")||!val("aPhone"))return err("Please enter the learner's surname and first name, and the parent or guardian's name and mobile number.");
   const miss=[...form.querySelectorAll("input[data-req]")].filter(i=>!i.files.length).map(i=>i.parentElement.firstChild.textContent.replace("*","").trim());
   if(miss.length)return err("Please upload: "+miss.join(", ")+".");
@@ -653,7 +692,7 @@ const done=(box,subj,text,msg)=>{box.innerHTML="";const p=document.createElement
   if(total>9.5*1048576)return err("Your documents add up to "+mb(total)+". The limit is 10 MB in total. Please use smaller photos or scans.");
   if(!$("aDecl").checked)return err("Please tick the declaration before submitting.");
   $("aSubj").value="Admission application: "+val("aFirst")+" "+val("aSur");
-  box.classList.remove("on");btn.textContent="Sending… please wait";btn.disabled=true;});
+  box.className="ok on";box.textContent="Sending your application and documents. This can take up to a minute on mobile data. Please keep this page open.";btn.textContent="Sending… please wait";btn.style.opacity=".7";btn.style.pointerEvents="none";});
 }
 $("enqForm").addEventListener("submit",e=>{e.preventDefault();const box=$("enqOk");
  if(!val("eName")||!val("eMsg")){box.textContent="Please enter your name and a message.";box.classList.add("on");return}
@@ -661,17 +700,28 @@ $("enqForm").addEventListener("submit",e=>{e.preventDefault();const box=$("enqOk
 document.querySelectorAll("form[data-portal]").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();const b=f.querySelector(".ok");b.textContent="The online portal opens once the school's records system is connected. For now, contact the office on WhatsApp or by email.";b.classList.add("on")}));
 
 const menu=$("menu");
+const flick=$("flick"),slides=[...flick.children];
+const sub0=h=>slides.some(s=>s.id===h)?h:"";
+const flickTo=id=>{slides.forEach(x=>x.hidden=x.id!==id)};
+const closeDrops=()=>menu.querySelectorAll(".open").forEach(li=>li.classList.remove("open"));
+menu.querySelectorAll(":scope>li").forEach(li=>{const ul=li.querySelector("ul");if(!ul)return;const a=li.firstElementChild;a.setAttribute("aria-haspopup","true");
+ a.addEventListener("click",e=>{e.preventDefault();const was=li.classList.contains("open");closeDrops();if(!was){li.classList.add("open");document.documentElement.style.setProperty("--navb",menu.getBoundingClientRect().bottom+"px")}})});
+document.addEventListener("click",e=>{if(!menu.contains(e.target))closeDrops()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrops()});
+window.addEventListener("scroll",()=>{if(menu.querySelector(".open"))document.documentElement.style.setProperty("--navb",menu.getBoundingClientRect().bottom+"px")},{passive:true});
 const pages=[...document.querySelectorAll(".page")].map(p=>p.id);
 const parent={governance:"about","strategic-plan":"about",policies:"about","application-form":"admissions","apply-online":"admissions","research-innovation":"education-5","community-service":"education-5","production-unit":"education-5","technovation-hub":"education-5","student-login":"e-learning"};
-depts.forEach(d=>parent[d.id]="academics");
+depts.forEach(d=>parent[d.id]="academics");parent["about-glance"]="about";
 const show=()=>{const h=location.hash.slice(1);const id=pages.includes(h)?h:(parent[h]||"home");
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===id));
  const cur=id;
  menu.querySelectorAll(":scope>li>a").forEach(a=>{if(a.getAttribute("href")==="#"+cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  const top=[...menu.querySelectorAll(":scope>li")].find(li=>li.firstElementChild.getAttribute("href")==="#"+cur);
- const subs=top?[...top.querySelectorAll(":scope>ul a")]:[];
+ const subs=top?[...top.querySelectorAll(":scope>ul a")].filter(x=>x.getAttribute("href")!=="#"+cur):[];
  const sn=$("subnav"),si=$("subnavIn");
- if(subs.length){si.innerHTML="";const all=document.createElement("a");all.href="#"+cur;all.textContent="Overview";if(h===cur||!h)all.className="on";si.append(all);subs.forEach(x=>{const a=document.createElement("a");a.href=x.getAttribute("href");a.textContent=x.textContent;if(a.getAttribute("href")==="#"+h)a.className="on";si.append(a)});sn.hidden=false}else sn.hidden=true;
+ if(subs.length&&cur!=="about"){si.innerHTML="";const all=document.createElement("a");all.href="#"+cur;all.textContent="Overview";if(h===cur||!h)all.className="on";si.append(all);subs.forEach(x=>{const a=document.createElement("a");a.href=x.getAttribute("href");a.textContent=x.textContent;if(a.getAttribute("href")==="#"+h)a.className="on";si.append(a)});sn.hidden=false}else sn.hidden=true;
+ if(id==="about"){closeDrops();window.scrollTo(0,0);flickTo(sub0(h)||"about-glance");return}
+closeDrops();
  const page=$(id),sub=parent[h]?h:null,isDept=!!sub&&sub.startsWith("dept-");
  const bands=[...page.querySelectorAll(":scope>.band")];
  const tabOf=b=>parent[b.id]?b.id:"";
