@@ -86,7 +86,7 @@ header .top{position:relative;z-index:1;display:flex;align-items:center;gap:14px
     <li><a href="#e-learning">E-Learning Portal</a></li>
     <li><a href="#education-5">Education 5.0</a><ul><li><a href="#education-5">Education 5.0 at a glance</a></li><li><a href="#research-innovation">Research and Innovation</a></li><li><a href="#community-service">Community Service</a></li><li><a href="#production-unit">Industrialisation / Production Unit</a></li><li><a href="#technovation-hub">Technovation Hub</a></li></ul></li>
     <li><a href="#news">News and Events</a></li>
-    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#library">Library</a><ul><li class="msub"><button type="button" class="msubbtn" data-sub aria-expanded="false">Library Website</button><ul><li><a href="#library-rules">Rules &amp; Regulations</a></li><li><a href="#library-access">Access &amp; Membership</a></li><li><a href="#library-papers">Past Examination Papers</a></li></ul></li><li><a href="#gallery">Gallery</a></li></ul></li>
     <li><a href="#staff">Staff / Leadership</a></li>
     <li><a href="#contact">Contact Us</a></li>
   </ul></div></nav>
@@ -365,6 +365,12 @@ header{z-index:20}
 .nbody{padding:18px 20px 20px}.npost .ldel{display:block}.nmore{display:block;margin-top:6px}.nmeta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.nmeta time{font-size:13.5px;color:var(--soft)}
 .ntext{white-space:pre-line}.ntext.clamp{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .nform{max-width:760px;margin:0 auto 28px;border-radius:16px}.nform select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.menu ul ul{position:static!important;display:none;box-shadow:none!important;border:0!important;border-left:2px solid var(--line)!important;border-radius:0!important;margin:2px 0 4px 14px;padding:0 0 0 6px!important;min-width:0;background:transparent!important;max-height:none!important}
+.menu li.msub.open2>ul{display:block}@media(hover:hover) and (min-width:901px){.menu li.msub:hover>ul{display:block}}
+.msubbtn{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:14.5px;color:inherit;cursor:pointer;text-align:left;white-space:nowrap}
+.msubbtn::after{content:"";border:4.5px solid transparent;border-left:5px solid currentColor;border-right:0}.msub.open2>.msubbtn::after{transform:rotate(90deg)}
+.msubbtn:hover{background:var(--bg)}@media(max-width:900px){.msubbtn{font-size:16px;padding:12px 16px}}
+.librules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:14px}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
 
@@ -687,6 +693,38 @@ header{z-index:20}
   <div class="band alt"><div class="wrap grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
     <div class="card"><h3>School calendar</h3><p>Term dates, assessments, sports days and parents' meetings are published at the start of each term.</p></div>
     <div class="card"><h3>Annual General Meeting</h3><p>Parents elect the Parent Advisory Committee at the AGM and review the proposed budget at a general meeting called on 14 days' notice.</p></div>
+  </div></div>
+</section>
+
+<!-- LIBRARY -->
+<section class="page" id="library" aria-label="Library" data-ov="all">
+  <div class="ph"><div class="wrap"><h1>Library</h1><p>Books, study space, digital resources and past examination papers for learners and staff.</p></div></div>
+  <div class="band" id="library-rules"><div class="wrap">
+    <h2>Rules &amp; Regulations</h2>
+    <div class="librules">
+      <div class="card"><h3>Conduct</h3><ul class="list"><li>Keep the library quiet. Speak softly and only when needed.</li><li>No food, drinks or chewing gum.</li><li>Switch phones to silent. Calls are made outside.</li><li>Leave bags at the entrance where asked.</li></ul></div>
+      <div class="card"><h3>Borrowing</h3><ul class="list"><li>Show your library card or learner number to borrow.</li><li>Return or renew books by the due date the librarian sets.</li><li>Reference books and past papers are used in the library only.</li><li>Do not lend library books to others.</li></ul></div>
+      <div class="card"><h3>Care of resources</h3><ul class="list"><li>Do not write in, mark or fold library books.</li><li>Report any damage to the librarian straight away.</li><li>Lost or damaged items must be replaced or paid for.</li><li>Use computers for schoolwork only and log out when you finish.</li></ul></div>
+    </div>
+  </div></div>
+  <div class="band alt" id="library-access"><div class="wrap">
+    <h2>Access &amp; Membership</h2>
+    <div class="librules">
+      <div class="card"><h3>Who can join</h3><p>Every learner and staff member is a library member automatically. Parents and community members may use the library by arrangement with the school.</p></div>
+      <div class="card"><h3>Library card</h3><p>Collect your library card from the librarian using your learner number or staff number. Bring it every time you borrow.</p></div>
+      <div class="card"><h3>Opening times</h3><p>Open on school days, including study periods and after classes. Exact times are posted at the library entrance each term.</p></div>
+      <div class="card"><h3>Digital access</h3><p>Use the library computers and the <a href="#e-learning">E-Learning Portal</a> for notes, assignments and online study resources.</p></div>
+    </div>
+  </div></div>
+  <div class="band" id="library-papers"><div class="wrap">
+    <h2>Past Examination Papers</h2>
+    <p style="max-width:780px">Past papers with marking schemes are kept in the library for revision. Learners can study them in the library or ask the librarian for copies.</p>
+    <div class="librules">
+      <div class="card"><span class="pillh">ZIMSEC</span><p>Grade 7, O Level and A Level papers.</p></div>
+      <div class="card"><span class="pillh">Cambridge</span><p>IGCSE, AS and A Level papers.</p></div>
+      <div class="card"><span class="pillh">HEXCO</span><p>Papers for technical and vocational courses.</p></div>
+    </div>
+    <p class="note" style="margin-top:16px">To request a specific paper, contact the library by <a href="mailto:brightwayacademy2026@gmail.com?subject=Past%20paper%20request">email</a> or <a href="https://wa.me/263713664159">WhatsApp</a> with the subject, level and year.</p>
   </div></div>
 </section>
 
@@ -1072,7 +1110,8 @@ const menu=$("menu");
 const flick=$("flick"),slides=[...flick.children];
 const sub0=h=>slides.some(s=>s.id===h)?h:"";
 const flickTo=id=>{slides.forEach(x=>x.hidden=x.id!==id)};
-const closeDrops=()=>menu.querySelectorAll(".open").forEach(li=>li.classList.remove("open"));
+const closeDrops=()=>{menu.querySelectorAll(".open,.open2").forEach(li=>li.classList.remove("open","open2"));menu.querySelectorAll("[data-sub]").forEach(b=>b.setAttribute("aria-expanded","false"))};
+menu.querySelectorAll("[data-sub]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const li=b.parentElement,on=!li.classList.contains("open2");li.classList.toggle("open2",on);b.setAttribute("aria-expanded",String(on))}));
 menu.querySelectorAll(":scope>li").forEach(li=>{const ul=li.querySelector("ul");if(!ul)return;const a=li.firstElementChild;a.setAttribute("aria-haspopup","true");
  a.addEventListener("click",e=>{e.preventDefault();const was=li.classList.contains("open");closeDrops();if(!was){li.classList.add("open");document.documentElement.style.setProperty("--navb",menu.getBoundingClientRect().bottom+"px")}})});
 document.addEventListener("click",e=>{if(!menu.contains(e.target))closeDrops()});
@@ -1080,12 +1119,13 @@ menu.querySelectorAll(":scope>li>ul a").forEach(a=>a.addEventListener("click",()
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrops()});
 window.addEventListener("scroll",()=>{if(menu.querySelector(".open"))document.documentElement.style.setProperty("--navb",menu.getBoundingClientRect().bottom+"px")},{passive:true});
 const pages=[...document.querySelectorAll(".page")].map(p=>p.id);
-const parent={governance:"about","strategic-plan":"about",policies:"about","application-form":"admissions","apply-online":"admissions","fees-payment":"admissions","research-innovation":"education-5","community-service":"education-5","production-unit":"education-5","technovation-hub":"education-5","student-login":"e-learning"};
+const parent={governance:"about","strategic-plan":"about",policies:"about","application-form":"admissions","apply-online":"admissions","fees-payment":"admissions","research-innovation":"education-5","community-service":"education-5","production-unit":"education-5","technovation-hub":"education-5","student-login":"e-learning","library-rules":"library","library-access":"library","library-papers":"library"};
 depts.forEach(d=>parent[d.id]="academics");parent["about-glance"]="about";
 const show=()=>{const h=location.hash.slice(1);const id=pages.includes(h)?h:(parent[h]||"about");
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===id));
  const cur=id;
  menu.querySelectorAll(":scope>li>a").forEach(a=>{if(a.getAttribute("href")==="#"+cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(cur==="gallery")menu.querySelector(':scope>li>a[href="#library"]').setAttribute("aria-current","page");
  const top=[...menu.querySelectorAll(":scope>li")].find(li=>li.firstElementChild.getAttribute("href")==="#"+cur);
  const subs=top?[...top.querySelectorAll(":scope>ul a")].filter(x=>x.getAttribute("href")!=="#"+cur):[];
  const sn=$("subnav"),si=$("subnavIn");
