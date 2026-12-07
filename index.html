@@ -559,11 +559,7 @@ form[hidden]{display:none!important}
 <!-- STAFF -->
 <section class="page" id="staff" aria-label="Staff and Leadership">
   <div class="ph"><div class="wrap"><h1>Staff and leadership</h1><p>Qualified, vetted educators led by a Board of Directors and a dedicated school management team.</p></div></div>
-  <div class="band"><div class="wrap">
-    <h2>Board of Directors</h2>
-    <div class="pgrid" id="directors"></div>
-  </div></div>
-  <div class="band alt"><div class="wrap">
+    <div class="band alt"><div class="wrap">
     <h2>School management</h2>
     <div class="pgrid" id="mgmt"></div>
   </div></div>
@@ -696,11 +692,6 @@ const plan=[["Academic excellence","Strong results in ZIMSEC, Cambridge and HEXC
 const pubs=[["Constitution of Brightway Academy","Governance, admissions, discipline, fees and safeguarding provisions."],["Annual report","Presented by the Executive Director to parents and stakeholders each year."],["Annual financial statements","Prepared within three months of the financial year end and independently audited."],["Fee structure","Approved by the Board and published before each academic year."]];
 const albums=[["Classrooms and labs","#1f3550"],["Sports","#137f95"],["Drama, music and debate","#8e1b2e"],["Technovation Hub","#1f3550"],["Community service","#137f95"],["Events and prize-giving","#8e1b2e"]];
 // STAFF PHOTOS: upload a photo to the website folder named exactly as in "photo" (jpg, jpeg or png all work). To add a name, type it between the quotes after name:
-const directors=[
- {name:"Mike Mutale",role:"Director",photo:"staff-mike-mutale"},
- {name:"Quegas Mutale",role:"Director",photo:"staff-quegas-mutale"},
- {name:"Chitani Florence Munsaka",role:"Director",photo:"staff-chitani-munsaka"}
-];
 const mgmt=[
  {name:"",role:"Executive Director",photo:"staff-executive-director",d:"Chief administrative officer: represents the school, ensures compliance and reports to parents."},
  {name:"",role:"Principal",photo:"staff-principal",d:"Leads teaching and learning, learner welfare and discipline."},
@@ -769,7 +760,6 @@ two("committees",committees);two("pubs",pubs);
 const initials0=t=>t.replace(/\(.*?\)/g,"").split(/\s+/).filter(w=>/^[A-Z]/.test(w));
 const initials=t=>{const w=initials0(t);return w.length>1?w[0][0]+w[w.length-1][0]:(w[0]||"")[0]||""};
 const pcard=p=>`<div class="pcard"><div class="pic"><span>${esc(initials(p.name||p.role))}</span><img alt="${esc(p.name||p.role)}" data-src="${esc(p.photo)}"></div><h3>${esc(p.name||p.role)}</h3>${p.name?`<small>${esc(p.role)}</small>`:""}${p.d?`<p>${esc(p.d)}</p>`:""}</div>`;
-$("directors").innerHTML=directors.map(pcard).join("");
 $("mgmt").innerHTML=mgmt.map(pcard).join("");
 document.querySelectorAll("img[data-logo]").forEach(img=>{img.dataset.src=img.dataset.logo});
 document.querySelectorAll(".pic img, img[data-logo]").forEach(img=>{const exts=img.dataset.logo?["png","svg","jpg","jpeg","webp","PNG","JPG"]:["jpg","jpeg","png","JPG","JPEG","PNG"];let i=0;img.addEventListener("error",()=>{i++;if(i<exts.length)img.src=img.dataset.src+"."+exts[i];else img.remove()});img.src=img.dataset.src+"."+exts[0]});
