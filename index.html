@@ -281,6 +281,7 @@ header{z-index:20}
 .vals4 span::before{content:"";position:absolute;left:0;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--maroon)}
 @media(max-width:480px){.vals4{gap:12px 14px}.vals4 span{font-size:14.5px;padding-left:16px}.vals4 span::before{width:7px;height:7px;margin-top:-3.5px}}
 .menu a,.menu button,.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(min-width:801px){.aointro{position:sticky;top:200px}}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
 
@@ -410,7 +411,7 @@ header{z-index:20}
     </div>
   </div></div>
   <div class="band alt" id="apply-online"><div class="wrap split">
-    <div style="position:sticky;top:200px"><h2>Apply online</h2><p>Complete the form and upload the supporting documents. When you press <b>Submit application</b>, everything is sent straight to the Brightway Academy admissions office.</p><p>Take a clear photo or scan of each document with your phone. Photos are reduced in size automatically before sending. PDF files are accepted too.</p><p>We will contact you on the mobile number you give to arrange the assessment or interview. Original documents may be requested for verification.</p></div>
+    <div class="aointro"><h2>Apply online</h2><p>Complete the form and upload the supporting documents. When you press <b>Submit application</b>, everything is sent straight to the Brightway Academy admissions office.</p><p>Take a clear photo or scan of each document with your phone. Photos are reduced in size automatically before sending. PDF files are accepted too.</p><p>We will contact you on the mobile number you give to arrange the assessment or interview. Original documents may be requested for verification.</p></div>
     <form class="f" id="applyForm" action="https://formsubmit.co/brightwayacademy2026@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
       <input type="hidden" name="_subject" id="aSubj" value="New admission application">
       <input type="hidden" name="_template" value="table">
