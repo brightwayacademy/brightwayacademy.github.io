@@ -282,6 +282,9 @@ header{z-index:20}
 @media(max-width:480px){.vals4{gap:12px 14px}.vals4 span{font-size:14.5px;padding-left:16px}.vals4 span::before{width:7px;height:7px;margin-top:-3.5px}}
 .menu a,.menu button,.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 @media(min-width:801px){.aointro{position:sticky;top:200px}}
+.gfcard{background:color-mix(in srgb,var(--paper) 78%,transparent);border:1px solid var(--line);border-top:6px solid var(--maroon);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.gfcard h3{font-size:20px;margin-bottom:16px}
+.gfbtn{margin-top:22px;width:100%;min-height:54px;font-size:16.5px}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
 
@@ -383,7 +386,7 @@ header{z-index:20}
   <div class="band" id="application-form"><div class="wrap split">
     <div>
       <h2>Application form</h2>
-      <p>Download the Learner Admission Application Form, print it and complete all sections. Return it with the required documents to the school office at Number 1024, Silyambembe Suburb, Binga, or email clear scans to brightwayacademy2026@gmail.com. You can also apply online and upload the documents directly.</p>
+      <p>Download the Learner Admission Application Form, print it and complete all sections. Return it with the required documents to the school office at Number 1024, Silyambembe Suburb, Binga, or email clear scans to brightwayacademy2026@gmail.com. You can also <a href="#apply-online">apply online</a> and upload the documents directly.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 26px"><a class="btn red" href="application-form.pdf" target="_blank" rel="noopener">Download application form (PDF)</a></div>
       <h3>What the form asks for</h3>
       <ol class="steps" style="margin-bottom:26px">
@@ -411,47 +414,18 @@ header{z-index:20}
     </div>
   </div></div>
   <div class="band alt" id="apply-online"><div class="wrap split">
-    <div class="aointro"><h2>Apply online</h2><p>Complete the form and upload the supporting documents. When you press <b>Submit application</b>, everything is sent straight to the Brightway Academy admissions office.</p><p>Take a clear photo or scan of each document with your phone. Photos are reduced in size automatically before sending. PDF files are accepted too.</p><p>We will contact you on the mobile number you give to arrange the assessment or interview. Original documents may be requested for verification.</p></div>
-    <form class="f" id="applyForm" action="https://formsubmit.co/brightwayacademy2026@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
-      <input type="hidden" name="_subject" id="aSubj" value="New admission application">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://brightwayacademy.github.io/#application-sent">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-      <h3>A. Learner's personal details</h3>
-      <div class="two"><label for="aSur">Surname<input id="aSur" required></label><label for="aFirst">First name(s)<input id="aFirst" required></label></div>
-      <div class="two"><label for="aDob">Date of birth<input id="aDob" type="date"></label><label for="aSex">Sex<select id="aSex"><option></option><option>Male</option><option>Female</option></select></label></div>
-      <div class="two"><label for="aBc">Birth certificate or passport no.<input id="aBc"></label><label for="aNat">Nationality<input id="aNat"></label></div>
-      <div class="two"><label for="aHome">Home language<input id="aHome"></label><label for="aOther">Other language(s)<input id="aOther"></label></div>
-      <label for="aAddr">Residential address<input id="aAddr"></label>
-      <h3>B. Previous school details</h3>
-      <div class="two"><label for="aPrev">Previous school<input id="aPrev"></label><label for="aDone">Class or form completed<input id="aDone"></label></div>
-      <label for="aWhy">Reason for leaving<input id="aWhy"></label>
-      <h3>C. Admission details</h3>
-      <div class="two"><label for="aFor">Class or form applied for<input id="aFor" placeholder="For example Form 1"></label><label for="aYear">Year of admission<input id="aYear" inputmode="numeric"></label></div>
-      <div class="two"><label for="aRep">Has the learner ever repeated?<select id="aRep"><option></option><option>No</option><option>Yes</option></select></label><label for="aRepD">If yes, level and reason<input id="aRepD"></label></div>
-      <h3>D. Health information</h3>
-      <div class="two"><label for="aMed">Medical conditions<input id="aMed"></label><label for="aAll">Allergies<input id="aAll"></label></div>
-      <div class="two"><label for="aMedn">Medication<input id="aMedn"></label><label for="aSen">Special educational needs<input id="aSen"></label></div>
-      <div class="two"><label for="aEmN">Emergency contact name<input id="aEmN"></label><label for="aEmP">Emergency contact number<input id="aEmP" inputmode="tel"></label></div>
-      <div class="two"><label for="aIns">Medical insurance provider<input id="aIns"></label><label for="aCons">Consent for first aid or medical treatment<select id="aCons"><option></option><option>Yes</option><option>No</option></select></label></div>
-      <h3>E. Parent or guardian information</h3>
-      <div class="two"><label for="aPar">Full name<input id="aPar" required></label><label for="aRel">Relationship to learner<input id="aRel"></label></div>
-      <label for="aOcc">Occupation and employer<input id="aOcc"></label>
-      <div class="two"><label for="aPhone">Mobile number<input id="aPhone" inputmode="tel" required></label><label for="aAlt">Alternative contact<input id="aAlt" inputmode="tel"></label></div>
-      <label for="aMail">Email address<input id="aMail" type="email"></label>
-      <h3>F. Upload documents</h3>
-      <p class="note" style="margin:-6px 0 0">Photo or PDF for each document. Items marked * are required.</p>
-      <label for="fBc" class="up">Certified copy of birth certificate *<input id="fBc" type="file" accept="image/*,application/pdf" data-req="1"><small></small></label>
-      <label for="fG7" class="up">Grade Seven (7) results<input id="fG7" type="file" accept="image/*,application/pdf"><small></small></label>
-      <label for="fRep" class="up">Previous school reports, if applicable<input id="fRep" type="file" accept="image/*,application/pdf"><small></small></label>
-      <label for="fTr" class="up">Transfer letter, if applicable<input id="fTr" type="file" accept="image/*,application/pdf"><small></small></label>
-      <label for="fMedR" class="up">Medical report or immunisation card copy *<input id="fMedR" type="file" accept="image/*,application/pdf" data-req="1"><small></small></label>
-      <div class="two"><label for="fP1" class="up">Passport photo 1 *<input id="fP1" type="file" accept="image/*" data-req="1"><small></small></label><label for="fP2" class="up">Passport photo 2 *<input id="fP2" type="file" accept="image/*" data-req="1"><small></small></label></div>
-      <label for="aDecl" style="display:flex;gap:10px;align-items:flex-start;font-weight:500"><input id="aDecl" type="checkbox" style="min-height:0;width:22px;height:22px;margin-top:2px;flex:none"> I certify that the information provided is true and correct, and I consent to Brightway Academy processing this personal data for admission.</label>
-      <button class="btn red" type="submit" id="aBtn">Submit application</button>
-      <div class="ok" id="applyOk" role="status"></div>
-      <p class="note" style="margin:0">Having trouble submitting? Use the <a href="#application-form">paper application form</a> or contact the school office on the Contact Us page.</p>
-    </form>
+    <div class="aointro"><h2>Apply online</h2><p>Apply for a place at Brightway Academy using our secure online application form. It follows the same sections as the paper form, and you can upload each supporting document as you go.</p><p>Uploading documents requires a free Google account. If you do not have one, use the <a href="#application-form">paper application form</a> instead.</p></div>
+    <div class="gfcard">
+      <h3>Online application form</h3>
+      <ol class="steps">
+        <li><b>Open the form.</b> Tap the button below. The form opens in a new tab.</li>
+        <li><b>Complete every section.</b> Learner details, previous school, admission, health and parent or guardian information.</li>
+        <li><b>Upload your documents.</b> Birth certificate, Grade 7 results, school reports, transfer letter, medical or immunisation card, and two passport photos. Clear phone photos or PDFs are fine.</li>
+        <li><b>Submit.</b> You will see a confirmation, and the admissions office will contact you to arrange the assessment or interview.</li>
+      </ol>
+      <a class="btn red gfbtn" href="https://forms.gle/iDXadgDUuv4WKVCZ9" target="_blank" rel="noopener">Open the online application form</a>
+      <p class="note" style="margin:12px 0 0">Having trouble? Download the <a href="#application-form">paper application form</a> or <a href="#contact">contact the school office</a>.</p>
+    </div>
   </div></div>
   <div class="band" id="fees-payment"><div class="wrap">
     <h2>Fee structure 2027</h2>
@@ -838,28 +812,6 @@ const wa=t=>"https://wa.me/263713664159?text="+encodeURIComponent(t);
 const mail=(s,t)=>"mailto:brightwayacademy2026@gmail.com?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent(t);
 const val=id=>$(id).value.trim();
 const done=(box,subj,text,msg)=>{box.innerHTML="";const p=document.createElement("p");p.textContent=msg;const r=document.createElement("div");r.style.cssText="display:flex;gap:10px;flex-wrap:wrap";const a=document.createElement("a");a.className="btn red";a.href=wa(text);a.textContent="Send on WhatsApp";const m=document.createElement("a");m.className="btn line";m.href=mail(subj,text);m.textContent="Send by email";r.append(a,m);box.append(p,r);box.classList.add("on")};
-{
- const form=$("applyForm"),box=$("applyOk"),btn=$("aBtn");let pending=0;
- form.querySelectorAll("label").forEach(l=>{const c=l.querySelector("input:not([type=checkbox]),select,textarea");if(c&&!c.name){const sec=l.closest("form")&&[...form.querySelectorAll("h3")].filter(h=>h.compareDocumentPosition(l)&4).pop();c.name=((sec?sec.textContent.slice(0,1)+". ":"")+l.firstChild.textContent.replace("*","").trim()).slice(0,60)}});
- $("aDecl").name="Declaration";$("aDecl").value="Agreed";
- const mb=n=>(n/1048576).toFixed(1)+" MB";
- const shrink=async f=>{if(!f.type.startsWith("image/")||f.size<350000)return f;try{const bmp=await createImageBitmap(f);const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);const bl=await new Promise(r=>c.toBlob(r,"image/jpeg",0.75));return bl&&bl.size<f.size?new File([bl],f.name.replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"}):f}catch(e){return f}};
- form.querySelectorAll("input[type=file]").forEach(inp=>inp.addEventListener("change",async()=>{const sm=inp.nextElementSibling,f=inp.files[0];sm.className="";if(!f){sm.textContent="";return}pending++;sm.textContent="Preparing…";const nf=await shrink(f);if(nf!==f){try{const dt=new DataTransfer();dt.items.add(nf);inp.files=dt.files}catch(e){}}pending--;const cur=inp.files[0];sm.textContent=cur.name+" · "+mb(cur.size);if(cur.size>5*1048576){sm.textContent+=" (too large, please use a smaller file)";sm.className="bad"}}));
- const mark=(el,bad)=>{el.style.borderColor=bad?"#c23a52":"";el.style.borderWidth=bad?"2px":""};
- form.addEventListener("input",ev=>mark(ev.target,false));form.addEventListener("change",ev=>mark(ev.target,false));
- form.addEventListener("submit",e=>{const err=m=>{e.preventDefault();box.textContent=m;box.className="ok on err";box.scrollIntoView({block:"center",behavior:"smooth"})};
-  ["aSur","aFirst","aPar","aPhone"].forEach(id=>mark($(id),!val(id)));
-  form.querySelectorAll("input[data-req]").forEach(i=>mark(i,!i.files.length));
-  if(!val("aSur")||!val("aFirst")||!val("aPar")||!val("aPhone"))return err("Please enter the learner's surname and first name, and the parent or guardian's name and mobile number.");
-  const miss=[...form.querySelectorAll("input[data-req]")].filter(i=>!i.files.length).map(i=>i.parentElement.firstChild.textContent.replace("*","").trim());
-  if(miss.length)return err("Please upload: "+miss.join(", ")+".");
-  if(pending)return err("Please wait a moment while your photos are prepared, then press Submit again.");
-  const total=[...form.querySelectorAll("input[type=file]")].reduce((t,i)=>t+(i.files[0]?i.files[0].size:0),0);
-  if(total>9.5*1048576)return err("Your documents add up to "+mb(total)+". The limit is 10 MB in total. Please use smaller photos or scans.");
-  if(!$("aDecl").checked)return err("Please tick the declaration before submitting.");
-  $("aSubj").value="Admission application: "+val("aFirst")+" "+val("aSur");
-  box.className="ok on";box.textContent="Sending your application and documents. This can take up to a minute on mobile data. Please keep this page open.";btn.textContent="Sending… please wait";btn.style.opacity=".7";btn.style.pointerEvents="none";});
-}
 $("enqForm").addEventListener("submit",async e=>{e.preventDefault();const box=$("enqOk"),btn=$("eBtn");
  const err=m=>{box.textContent=m;box.className="ok on err"};
  if(!val("eName")||!val("eMsg")||!val("eMail"))return err("Please enter your name, your email and a message.");
