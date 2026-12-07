@@ -251,6 +251,12 @@ header{z-index:20}
 .kf small{font-size:14px;color:#c9d4e2;margin-top:8px;line-height:1.45}
 @media(max-width:900px){.kf{grid-template-columns:repeat(2,minmax(0,1fr))}.kf div:nth-child(3){border-left:0}.kf div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}}
 @media(max-width:600px){.kf{grid-template-columns:minmax(0,1fr)}.kf div{border-left:0!important;border-top:1px solid rgba(255,255,255,.14);padding:16px 18px}.kf div:first-child{border-top:0}.kf span{min-height:0}.kf b{font-size:28px}}
+.vals{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.vals span{flex:1 1 auto;text-align:center;font-size:14.5px;font-weight:600;padding:9px 14px;border-radius:99px;border:2px solid var(--teal);white-space:nowrap}
+.mott{margin:0;display:flex;flex-direction:column;gap:4px}
+.mott b{font-size:clamp(20px,2.2vw,26px);font-weight:800;letter-spacing:-.01em;color:var(--navy)}
+:root[data-theme=dark] .mott b{color:#fff}
+.mott span{font-size:clamp(17px,1.8vw,21px);font-weight:600;color:var(--maroon);letter-spacing:.02em}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
 
@@ -318,9 +324,13 @@ header{z-index:20}
           </div>
         </div>
 
-        <div class="gsec gfoot">
-          <div><h3>Our values</h3><div class="chips"><span>Integrity</span><span>Discipline</span><span>Innovation</span><span>Excellence</span><span>Teamwork</span><span>Community Partnership</span><span>Service</span></div></div>
-          <div class="motto"><span>Motto</span><b>Lighting into brighter futures</b><i>Integrity · Imagination · Purpose</i></div>
+        <div class="gsec">
+          <h3>Our values</h3>
+          <div class="vals"><span>Integrity</span><span>Discipline</span><span>Innovation</span><span>Excellence</span><span>Teamwork</span><span>Community Partnership</span><span>Service</span></div>
+        </div>
+        <div class="gsec">
+          <h3>Motto</h3>
+          <p class="mott"><b>Lighting into brighter futures</b><span>Integrity · Imagination · Purpose</span></p>
         </div>
       </div>
       <div class="slide" id="governance">
