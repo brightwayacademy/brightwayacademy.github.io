@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=1280">
+<meta name="color-scheme" content="only light">
 <meta name="google-site-verification" content="GhH7wW_o_wvworo8Jifb0ZgKddGgXgs6PzmvTrZpHfs">
 <title>Brightway Academy | Lighting into Brighter Futures</title>
 <meta name="description" content="Brightway Academy, Binga, Zimbabwe: a private Christian school from ECD to Form 6 preparing learners for ZIMSEC, Cambridge and HEXCO examinations.">
@@ -16,8 +17,8 @@
    COLOUR cream #ecebdf ground, navy #1f3550 dominant, maroon #8e1b2e support, teal #1a96ae accent
    TYPE Poppins 800 for headings, Poppins for text, as on the flyer
    LAYOUT utility bar, header with crest and menu; each page a hash view; home opens with the crest band */
-:root{color-scheme:light dark;--bg:light-dark(#ecebdf,#0d1724);--paper:light-dark(#f7f6ee,#132033);--ink:light-dark(#16243a,#ebeef3);--soft:light-dark(#4d5b6e,#a9b6c6);--navy:#1f3550;--maroon:light-dark(#8e1b2e,#c23a52);--teal:light-dark(#137f95,#3cb8d0);--line:light-dark(#cfcdbd,#28394f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;--bg:light-dark(#ecebdf,#0d1724);--paper:light-dark(#f7f6ee,#132033);--ink:light-dark(#16243a,#ebeef3);--soft:light-dark(#4d5b6e,#a9b6c6);--navy:#1f3550;--maroon:light-dark(#8e1b2e,#c23a52);--teal:light-dark(#137f95,#3cb8d0);--line:light-dark(#cfcdbd,#28394f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:only light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:190px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
@@ -147,7 +148,7 @@ header .top{position:relative;z-index:1;display:flex;align-items:center;gap:14px
 .hero .copy{position:relative;z-index:1;padding-bottom:clamp(28px,4vw,56px)}
 .hero h1{color:var(--navy)}
 :root[data-theme=dark] .hero h1{color:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h1{color:#fff}}
+@media not all{:root:not([data-theme=light]) .hero h1{color:#fff}}
 .hero .motto{font-size:clamp(18px,2vw,22px);font-style:italic;letter-spacing:.04em;margin-top:-6px;color:var(--maroon)}
 .hero .lead{max-width:540px;font-size:17px}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
@@ -165,7 +166,7 @@ header .top{position:relative;z-index:1;display:flex;align-items:center;gap:14px
 .card p{color:var(--soft);margin:0}
 .pillh{display:inline-block;border:3px solid var(--teal);border-radius:999px;padding:6px 22px;font-weight:800;font-size:17px;color:var(--navy);margin-bottom:14px;background:var(--paper)}
 :root[data-theme=dark] .pillh{color:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pillh{color:#fff}}
+@media not all{:root:not([data-theme=light]) .pillh{color:#fff}}
 .alt{background:var(--paper)}
 .alt .card{background:var(--bg)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
