@@ -341,6 +341,9 @@ header{z-index:20}
 .art use.m{stroke:#8e1b2e;color:#8e1b2e;opacity:.22}
 @media(max-width:900px){.art use.t{opacity:.14}.art use.m{opacity:.1}}
 :root[data-theme=dark] .art use.t{stroke:#3cb8d0;opacity:.22}
+.admbar{background:#fff7d6;border-bottom:2px solid #c9a227}.admbar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px;font-size:14px}.admbar input{flex:1 1 220px;padding:8px 10px;border:1px solid #c9c5b0;border-radius:8px;font:inherit}
+.adm{display:grid;gap:8px;margin-top:12px}.admn{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;text-align:center}
+.admb{display:inline-block;cursor:pointer;padding:8px 14px;border-radius:99px;border:0;background:var(--navy);color:#fff;font:inherit;font-size:13.5px;font-weight:600;text-align:center}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
 
@@ -875,10 +878,34 @@ const two=(id,arr)=>{$(id).innerHTML=arr.map(o=>`<div class="card"><h3>${esc(o[0
 two("committees",committees);two("pubs",pubs);
 const initials0=t=>t.replace(/\(.*?\)/g,"").split(/\s+/).filter(w=>/^[A-Z]/.test(w));
 const initials=t=>{const w=initials0(t);return w.length>1?w[0][0]+w[w.length-1][0]:(w[0]||"")[0]||""};
-const pcard=p=>`<div class="pcard"><div class="pic"><span>${esc(p.name?initials(p.name):(p.ini||initials(p.role)))}</span><img alt="${esc(p.name||p.role)}" data-src="${esc(p.photo)}"></div><h3>${esc(p.name||p.role)}</h3>${p.name?`<small>${esc(p.role)}</small>`:""}${p.d?`<p>${esc(p.d)}</p>`:""}</div>`;
-$("mgmt").innerHTML=mgmt.map(pcard).join("");$("hods").innerHTML=hods.map(pcard).join("");$("facs").innerHTML=facilitators.map(pcard).join("");
+const SD={names:{},v:{}};const PREV={};const ADMIN=/[?&]admin\b/.test(location.search);const REPO="brightwayacademy/brightwayacademy.github.io";
+const pcard=p0=>{const p={...p0,name:SD.names[p0.photo]??p0.name};const v=SD.v[p.photo];
+return `<div class="pcard" data-k="${esc(p.photo)}"><div class="pic"><span>${esc(p.name?initials(p.name):(p.ini||initials(p.role)))}</span>${PREV[p.photo]?`<img alt="${esc(p.name||p.role)}" src="${PREV[p.photo]}">`:`<img alt="${esc(p.name||p.role)}" data-src="${esc(p.photo)}"${v?` data-v="${esc(v)}"`:""}>`}</div><h3>${esc(p.name||p.role)}</h3>${p.name?`<small>${esc(p.role)}</small>`:""}${p.d?`<p>${esc(p.d)}</p>`:""}${ADMIN?`<div class="adm"><label class="admb">Change photo<input type="file" accept="image/*" hidden data-photo="${esc(p.photo)}"></label><input class="admn" placeholder="Type full name" value="${esc(p.name||"")}" aria-label="Name for ${esc(p.role)}"><button type="button" class="admb" data-name="${esc(p.photo)}">Save name</button></div>`:""}</div>`};
+function loadImg(img){const exts=img.dataset.logo?["png","svg","jpg","jpeg","webp","PNG","JPG"]:["jpg","jpeg","png","JPG","JPEG","PNG"];const q=img.dataset.v?"?v="+img.dataset.v:"";let i=0;img.addEventListener("error",()=>{i++;if(i<exts.length)img.src=img.dataset.src+"."+exts[i]+q;else img.remove()});img.src=img.dataset.src+"."+exts[0]+q}
+function drawStaff(){$("mgmt").innerHTML=mgmt.map(pcard).join("");$("hods").innerHTML=hods.map(pcard).join("");$("facs").innerHTML=facilitators.map(pcard).join("");document.querySelectorAll("#staff .pic img[data-src]").forEach(loadImg)}
+drawStaff();
+fetch("staff.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){Object.assign(SD.names,d.names||{});Object.assign(SD.v,d.v||{});drawStaff()}}).catch(()=>{});
+if(ADMIN){
+ const bar=document.createElement("div");bar.className="admbar";
+ bar.innerHTML='<div class="wrap"><b>Staff photo editor</b><span id="admst">Paste your GitHub key once to start. It stays only on this device.</span><input id="admtok" type="password" placeholder="GitHub key (github_pat_...)" autocomplete="off"><button type="button" class="admb" id="admsave">Save key</button><button type="button" class="admb" id="admout">Forget key</button></div>';
+ $("staff").prepend(bar);
+ const st=m=>{$("admst").textContent=m};
+ const tok=()=>{try{return localStorage.getItem("bwTok")||""}catch(e){return ""}};
+ if(tok()){$("admtok").placeholder="Key saved on this device";st("Ready. Tap Change photo on any card.")}
+ $("admsave").onclick=()=>{const t=$("admtok").value.trim();if(!t){st("Paste the key first.");return}try{localStorage.setItem("bwTok",t)}catch(e){}$("admtok").value="";$("admtok").placeholder="Key saved on this device";st("Key saved. Tap Change photo on any card.")};
+ $("admout").onclick=()=>{try{localStorage.removeItem("bwTok")}catch(e){}$("admtok").placeholder="GitHub key (github_pat_...)";st("Key removed from this device.")};
+ const gh=(path,method,body)=>fetch("https://api.github.com/repos/"+REPO+"/contents/"+path,{method:method||"GET",cache:"no-store",headers:{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"},body:body?JSON.stringify(body):undefined});
+ async function putFile(path,b64,msg){let sha;const g=await gh(path+"?t="+Date.now());if(g.ok)sha=(await g.json()).sha;const r=await gh(path,"PUT",{message:msg,content:b64,sha});if(!r.ok){let m=r.status;try{m=(await r.json()).message}catch(e){}throw new Error(r.status==401?"The key is wrong or has expired.":r.status==403||r.status==404?"The key does not have permission to change this website.":m)}}
+ const saveData=msg=>putFile("staff.json",btoa(unescape(encodeURIComponent(JSON.stringify(SD,null,1)))),msg);
+ const shrink=f=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const m=600,sc=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);ok(c.toDataURL("image/jpeg",.85))};im.onerror=()=>no(new Error("That file is not a picture this browser can read."));im.src=URL.createObjectURL(f)});
+ $("staff").addEventListener("change",async e=>{const inp=e.target.closest("input[data-photo]");if(!inp||!inp.files[0])return;const k=inp.dataset.photo;if(!tok()){st("Save your GitHub key first (box at the top).");return}
+  try{st("Uploading photo...");const url=await shrink(inp.files[0]);await putFile(k+".jpg",url.split(",")[1],"Update staff photo "+k);SD.v[k]=String(Date.now());await saveData("Update staff photo version "+k);
+   PREV[k]=url;drawStaff();st("Photo saved. Visitors will see it within about two minutes.")}catch(err){st("Not saved: "+err.message)}inp.value=""});
+ $("staff").addEventListener("click",async e=>{const b=e.target.closest("button[data-name]");if(!b)return;if(!tok()){st("Save your GitHub key first (box at the top).");return}const k=b.dataset.name;const v=b.parentElement.querySelector(".admn").value.trim();
+  try{st("Saving name...");if(v)SD.names[k]=v;else delete SD.names[k];await saveData("Update staff name "+k);drawStaff();st("Name saved. Visitors will see it within about two minutes.")}catch(err){st("Not saved: "+err.message)}});
+}
 document.querySelectorAll("img[data-logo]").forEach(img=>{img.dataset.src=img.dataset.logo});
-document.querySelectorAll(".pic img, img[data-logo]").forEach(img=>{const exts=img.dataset.logo?["png","svg","jpg","jpeg","webp","PNG","JPG"]:["jpg","jpeg","png","JPG","JPEG","PNG"];let i=0;img.addEventListener("error",()=>{i++;if(i<exts.length)img.src=img.dataset.src+"."+exts[i];else img.remove()});img.src=img.dataset.src+"."+exts[0]});
+document.querySelectorAll("img[data-logo]").forEach(img=>{const exts=img.dataset.logo?["png","svg","jpg","jpeg","webp","PNG","JPG"]:["jpg","jpeg","png","JPG","JPEG","PNG"];let i=0;img.addEventListener("error",()=>{i++;if(i<exts.length)img.src=img.dataset.src+"."+exts[i];else img.remove()});img.src=img.dataset.src+"."+exts[0]});
 $("plan").innerHTML=plan.map(o=>`<li><b>${esc(o[0])}.</b> ${esc(o[1])}</li>`).join("");
 $("albums").innerHTML=albums.map(a=>`<div class="album"><div class="cover" style="background:${a[1]}">${esc(a[0])}</div></div>`).join("");
 $("yr").textContent=new Date().getFullYear();
