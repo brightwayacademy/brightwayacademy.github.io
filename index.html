@@ -50,6 +50,7 @@ header .top{display:flex;align-items:center;gap:14px;min-height:70px}
 .menu ul{display:none;position:absolute;top:100%;left:0;z-index:5;list-style:none;margin:0;padding:8px;min-width:240px;background:var(--paper);border:1px solid var(--line);border-radius:0 0 12px 12px;box-shadow:0 10px 24px rgba(0,0,0,.15)}
 @media(hover:hover) and (min-width:901px){.menu li:hover>ul,.menu li:focus-within>ul{display:block}}
 .menu li.open>ul{display:block}
+.menu li.shut>ul{display:none!important}
 .menu>li:has(ul)>a::after{content:"";display:inline-block;margin-left:6px;border:4.5px solid transparent;border-top:5px solid currentColor;border-bottom:0;vertical-align:2px}
 .menu>li.open>a{background:rgba(255,255,255,.14)}
 .menu ul a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;font-size:14.5px;white-space:nowrap}
@@ -707,6 +708,7 @@ const closeDrops=()=>menu.querySelectorAll(".open").forEach(li=>li.classList.rem
 menu.querySelectorAll(":scope>li").forEach(li=>{const ul=li.querySelector("ul");if(!ul)return;const a=li.firstElementChild;a.setAttribute("aria-haspopup","true");
  a.addEventListener("click",e=>{e.preventDefault();const was=li.classList.contains("open");closeDrops();if(!was){li.classList.add("open");document.documentElement.style.setProperty("--navb",menu.getBoundingClientRect().bottom+"px")}})});
 document.addEventListener("click",e=>{if(!menu.contains(e.target))closeDrops()});
+menu.querySelectorAll(":scope>li>ul a").forEach(a=>a.addEventListener("click",()=>{const li=a.closest(".menu>li");closeDrops();li.classList.add("shut");a.blur();if(document.activeElement)document.activeElement.blur();setTimeout(()=>li.addEventListener("mouseleave",()=>li.classList.remove("shut"),{once:true}),50);if(!matchMedia("(hover:hover)").matches)setTimeout(()=>li.classList.remove("shut"),400)}));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrops()});
 window.addEventListener("scroll",()=>{if(menu.querySelector(".open"))document.documentElement.style.setProperty("--navb",menu.getBoundingClientRect().bottom+"px")},{passive:true});
 const pages=[...document.querySelectorAll(".page")].map(p=>p.id);
