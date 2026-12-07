@@ -241,6 +241,16 @@ header{z-index:20}
 .motto span{color:#7fd6e6}
 .motto b{display:block;font-size:19px}
 .motto i{display:block;font-style:normal;opacity:.85;font-size:14.5px;margin-top:2px}
+.kf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--navy);color:#fff;border-radius:16px;overflow:hidden;border-bottom:5px solid #8e1b2e}
+.kf div{padding:22px 22px 20px;border-left:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column}
+.kf div:first-child{border-left:0}
+.kf span{font-size:13px;font-weight:600;color:#7fd6e6;margin-bottom:6px}
+.kf b{font-size:clamp(26px,2.5vw,34px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.kf span{min-height:2.6em}
+@media(min-width:901px){.kf span{min-height:0}}
+.kf small{font-size:14px;color:#c9d4e2;margin-top:8px;line-height:1.45}
+@media(max-width:900px){.kf{grid-template-columns:repeat(2,minmax(0,1fr))}.kf div:nth-child(3){border-left:0}.kf div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}}
+@media(max-width:600px){.kf{grid-template-columns:minmax(0,1fr)}.kf div{border-left:0!important;border-top:1px solid rgba(255,255,255,.14);padding:16px 18px}.kf div:first-child{border-top:0}.kf span{min-height:0}.kf b{font-size:28px}}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
 
@@ -273,11 +283,11 @@ header{z-index:20}
         <h2>Brightway Academy at a glance</h2>
         <p class="lead">A private Christian school in Binga offering Early Childhood Development, Primary and Secondary education, and preparing learners for ZIMSEC, Cambridge International and HEXCO examinations.</p>
 
-        <div class="glance">
-          <div><b>ECD to Form 6</b>Nursery, Grades 1–7 and Forms 1–6</div>
-          <div><b>3 exam boards</b>ZIMSEC, Cambridge and HEXCO</div>
-          <div><b>1 : 20</b>Preferred class ratio, never above 1 : 25</div>
-          <div><b>5 languages</b>English, Tonga, Ndebele, Shona and Sign</div>
+        <div class="kf">
+          <div><span>Levels of learning</span><b>ECD&nbsp;–&nbsp;Form&nbsp;6</b><small>Nursery, Grades&nbsp;1–7 and Forms&nbsp;1–6</small></div>
+          <div><span>Examination boards</span><b>3</b><small>ZIMSEC, Cambridge and HEXCO</small></div>
+          <div><span>Class size</span><b>1 : 20</b><small>Preferred ratio, never above 1&nbsp;:&nbsp;25</small></div>
+          <div><span>Languages taught</span><b>5</b><small>English, Tonga, Ndebele, Shona and Sign Language</small></div>
         </div>
 
         <div class="gsec">
