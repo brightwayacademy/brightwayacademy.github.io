@@ -240,6 +240,8 @@ details p,details li{color:var(--soft)}
 .fsum span{display:block;font-size:12.5px;color:var(--soft);line-height:1.3}
 .fsum b{font-size:18px;font-weight:800}
 .fnote{padding:12px 20px 16px;margin:0;font-size:14px;color:var(--soft)}
+.linkbtn{background:none;border:0;padding:6px 0;color:var(--teal);font:600 14.5px Poppins,sans-serif;text-decoration:underline;cursor:pointer;justify-self:start;min-height:44px}
+form[hidden]{display:none!important}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
 
@@ -481,14 +483,14 @@ details p,details li{color:var(--soft)}
 <!-- E-LEARNING -->
 <section class="page" id="e-learning" aria-label="Students E-Learning Portal">
   <div class="ph"><div class="wrap"><h1>Students e-learning portal</h1><p>Notes, assignments, timetables and results, available at school and at home.</p></div></div>
-  <div class="band"><div class="wrap split">
-    <div><h2>What learners find here</h2><ul class="ticks">
-      <li><b>Lesson notes and resources</b>Materials posted by teachers for every subject.</li>
-      <li><b>Assignments</b>Homework and projects with due dates, submitted online.</li>
-      <li><b>Timetables and notices</b>Class, test and examination timetables.</li>
-      <li><b>Results</b>Test marks and term reports.</li>
-    </ul></div>
-    <form class="f" data-portal id="student-login"><h3>Student login</h3><label for="sId">Learner number<input id="sId" autocomplete="username"></label><label for="sPw">Password<input id="sPw" type="password" autocomplete="current-password"></label><button class="btn navy" type="submit">Log in</button><p class="note" style="margin:0">Login details are issued at registration. Forgotten your password? <a href="#contact">Contact the school office</a>.</p><div class="ok" role="status"></div></form>
+  <div class="band"><div class="wrap">
+    
+    <div class="pwrap" style="max-width:560px;margin:0 auto"><form class="f" data-portal id="student-login"><h3>Student login</h3><label for="sId">Learner number<input id="sId" autocomplete="username"></label><label for="sPw">Password<input id="sPw" type="password" autocomplete="current-password"></label><button class="btn navy" type="submit">Log in</button><p class="note" style="margin:0">Login details are issued at registration.</p><div class="ok" role="status"></div><button type="button" class="linkbtn" data-reset="sReset">Forgot your password?</button></form>
+    <form class="f reset" id="sReset" hidden novalidate><h3>Reset your password</h3><p class="note" style="margin:0">Request a new password at any time, day or night. The school office emails you a new password, usually within one working day.</p>
+      <label for="sRId">Learner number<input id="sRId" autocomplete="username"></label>
+      <label for="sRName">Learner's full name<input id="sRName"></label>
+      <label for="sRTo">Email address for the new password<input id="sRTo" type="email" autocomplete="email"></label>
+      <button class="btn red" type="submit">Request password reset</button><button type="button" class="linkbtn" data-back="s">Back to login</button><div class="ok" role="status"></div></form></div>
   </div></div>
 </section>
 
@@ -593,7 +595,12 @@ details p,details li{color:var(--soft)}
   <div class="ph"><div class="wrap"><h1>Parent portal</h1><p>Your child's attendance, results, fee balance and school notices in one place.</p></div></div>
   <div class="band"><div class="wrap split">
     <div><h2>What parents can see</h2><ul class="ticks"><li><b>Results and reports</b>Test marks and term reports for each child.</li><li><b>Attendance</b>Daily attendance and punctuality records.</li><li><b>Fees</b>Fee statements, balances and payment history.</li><li><b>Notices</b>Letters, meeting dates and AGM notices.</li></ul></div>
-    <form class="f" data-portal><h3>Parent login</h3><label for="pPh">Phone number<input id="pPh" inputmode="tel" autocomplete="username"></label><label for="pPw">Password<input id="pPw" type="password" autocomplete="current-password"></label><button class="btn navy" type="submit">Log in</button><p class="note" style="margin:0">Login details are issued when your child registers.</p><div class="ok" role="status"></div></form>
+    <div class="pwrap"><form class="f" data-portal><h3>Parent login</h3><label for="pPh">Phone number<input id="pPh" inputmode="tel" autocomplete="username"></label><label for="pPw">Password<input id="pPw" type="password" autocomplete="current-password"></label><button class="btn navy" type="submit">Log in</button><p class="note" style="margin:0">Login details are issued when your child registers.</p><div class="ok" role="status"></div><button type="button" class="linkbtn" data-reset="pReset">Forgot your password?</button></form>
+    <form class="f reset" id="pReset" hidden novalidate><h3>Reset your password</h3><p class="note" style="margin:0">Request a new password at any time, day or night. The school office emails you a new password, usually within one working day.</p>
+      <label for="pRId">Phone number used to log in<input id="pRId" inputmode="tel"></label>
+      <label for="pRName">Parent's full name and learner's name<input id="pRName"></label>
+      <label for="pRTo">Email address for the new password<input id="pRTo" type="email" autocomplete="email"></label>
+      <button class="btn red" type="submit">Request password reset</button><button type="button" class="linkbtn" data-back="p">Back to login</button><div class="ok" role="status"></div></form></div>
   </div></div>
 </section>
 
@@ -785,6 +792,13 @@ const done=(box,subj,text,msg)=>{box.innerHTML="";const p=document.createElement
 $("enqForm").addEventListener("submit",e=>{e.preventDefault();const box=$("enqOk");
  if(!val("eName")||!val("eMsg")){box.textContent="Please enter your name and a message.";box.classList.add("on");return}
  done(box,"Enquiry from "+val("eName"),`Enquiry from ${val("eName")} (${val("ePhone")}):\n${val("eMsg")}`,"Your message is ready. Send it by WhatsApp or email.")});
+document.querySelectorAll("[data-reset]").forEach(b=>b.addEventListener("click",()=>{const r=$(b.dataset.reset),lf=b.closest("form");lf.hidden=true;r.hidden=false;r.querySelector("input").focus()}));
+document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>{const r=b.closest("form");r.hidden=true;r.previousElementSibling.hidden=false}));
+document.querySelectorAll("form.reset").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();const box=f.querySelector(".ok"),v=[...f.querySelectorAll("input")].map(i=>i.value.trim());
+ if(v.some(x=>!x)){box.textContent="Please fill in all three boxes.";box.className="ok on err";return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v[2])){box.textContent="Please enter a valid email address for your new password.";box.className="ok on err";return}
+ const who=f.id==="sReset"?"Learner":"Parent";const t=`PASSWORD RESET REQUEST (${who} portal)\n${f.querySelectorAll("label")[0].firstChild.textContent.trim()}: ${v[0]}\nName: ${v[1]}\nEmail the new password to: ${v[2]}`;
+ box.className="ok on";box.innerHTML="";const p=document.createElement("p");p.textContent="Your reset request is ready. Tap the button to send it by email. The school office will email your new password to "+v[2]+".";const m=document.createElement("a");m.className="btn red";m.href=mail("Password reset request: "+v[1],t);m.textContent="Send reset request by email";box.append(p,m)}));
 document.querySelectorAll("form[data-portal]").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();const b=f.querySelector(".ok");b.textContent="The online portal opens once the school's records system is connected. For now, contact the office on WhatsApp or by email.";b.classList.add("on")}));
 
 const menu=$("menu");
