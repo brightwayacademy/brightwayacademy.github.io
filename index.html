@@ -351,6 +351,10 @@ header{z-index:20}
 .orgtag{display:block;color:var(--teal);font-weight:600;font-size:12.5px;margin-bottom:4px}.orggap{min-width:14px}.orgarrow{display:grid;place-items:center;font-size:26px;font-weight:700;color:#8e1b2e}
 @media(max-width:900px){.orgflow{grid-template-columns:minmax(0,1fr)}.orgarrow{transform:rotate(90deg);height:24px}}
 .stem3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px}@media(max-width:760px){.stem3{grid-template-columns:minmax(0,1fr)}}
+.lhow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}@media(max-width:760px){.lhow{grid-template-columns:minmax(0,1fr)}}
+.lsteps{margin:12px 0 0;padding-left:20px;display:grid;gap:8px}
+.lgrp{margin:22px 0 10px;color:var(--maroon)}.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.lcls{display:grid;gap:8px;align-content:start;padding:16px!important}.lbtn{justify-self:start;padding:8px 14px!important;font-size:14px!important;min-height:0!important}.lsoon{font-size:13px;color:var(--soft)}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
 
@@ -596,21 +600,25 @@ header{z-index:20}
 
 <!-- E-LEARNING -->
 <section class="page" id="e-learning" aria-label="Students E-Learning Portal">
-  <div class="ph"><div class="wrap"><h1>Students e-learning portal</h1><p>Notes, assignments, timetables and results, available at school and at home.</p></div></div>
+  <div class="ph"><div class="wrap"><h1>Students e-learning portal</h1><p>Every subject has its own online classroom. Facilitators post notes and assignments, learners hand in their work, and facilitators mark it and return feedback, at school and at home.</p></div></div>
   <div class="band"><div class="wrap">
-    
-    <div class="pwrap" style="max-width:560px;margin:0 auto"><div class="ptabs" role="tablist"><button type="button" class="on" data-ptab="in">Sign in</button><button type="button" data-ptab="up">Sign up</button></div><form class="f" data-portal id="student-login" data-pf="in"><h3>Student sign in</h3><label for="sId">Learner number or email<input id="sId" autocomplete="username"></label><label for="sPw">Password<input id="sPw" type="password" autocomplete="current-password"></label><button class="btn navy" type="submit">Sign in</button><p class="note" style="margin:0">New here? Choose <b>Sign up</b> at the top to request your account.</p><div class="ok" role="status"></div><button type="button" class="linkbtn" data-reset="sReset">Forgot your password?</button></form>
-    <form class="f signup" data-pf="up" hidden novalidate><h3>Student sign up</h3><p class="note" style="margin:0">New learners: request your portal account here. The school office checks your details against the register and emails your sign-in details, usually within one working day. Your learner number is on your admission letter.</p>
-      <label for="sU1">Learner's full name<input id="sU1" autocomplete="name"></label>
-      <div class="two"><label for="sU2">Learner number<input id="sU2"></label><label for="sU3">Grade or form<input id="sU3" placeholder="For example Form 1"></label></div>
-      <label for="sU4">Email address<input id="sU4" type="email" autocomplete="email"></label>
-      <label for="sU5">Phone number<input id="sU5" inputmode="tel" autocomplete="tel"></label>
-      <button class="btn red" type="submit">Request my account</button><p class="note" style="margin:0">Already have an account? <button type="button" class="linkbtn" data-ptab="in" style="min-height:0;padding:0">Sign in</button></p><div class="ok" role="status"></div></form>
-    <form class="f reset" id="sReset" data-pf="reset" hidden novalidate><h3>Reset your password</h3><p class="note" style="margin:0">Request a new password at any time, day or night. The school office emails you a new password, usually within one working day.</p>
-      <label for="sRId">Learner number<input id="sRId" autocomplete="username"></label>
-      <label for="sRName">Learner's full name<input id="sRName"></label>
-      <label for="sRTo">Email address for the new password<input id="sRTo" type="email" autocomplete="email"></label>
-      <button class="btn red" type="submit">Request password reset</button><button type="button" class="linkbtn" data-back="s">Back to sign in</button><div class="ok" role="status"></div></form></div>
+    <div class="lhow">
+      <div class="card"><span class="pillh">For learners</span><ol class="lsteps">
+        <li>Sign in to Google with the email address the school gave you, or your own Gmail.</li>
+        <li>Find your subject below and tap <b>Open classroom</b>. The first time, enter the class code from your facilitator.</li>
+        <li>Open an assignment, read the instructions and download any notes.</li>
+        <li>Do the work, attach it (a document, or a photo of your exercise book) and tap <b>Turn in</b>.</li>
+        <li>Your mark and your facilitator's comments appear in the same place.</li></ol></div>
+      <div class="card"><span class="pillh">For facilitators</span><ol class="lsteps">
+        <li>Open <a href="https://classroom.google.com" target="_blank" rel="noopener">Google Classroom</a> and create one class for each subject and level you teach, for example "Biology – Form 3".</li>
+        <li>Share the class code with your learners.</li>
+        <li>Use <b>Classwork → Create → Assignment</b> to post work, attach notes and set a due date and marks.</li>
+        <li>Open the assignment to see every learner's work, mark it, add comments and tap <b>Return</b>.</li>
+        <li>Ask the administrator to add your class link to the subject below.</li></ol></div>
+    </div>
+    <p class="note" style="margin-top:14px">Forgot your password or need a class code? Ask your facilitator, or contact the office on <a href="https://wa.me/263713664159">WhatsApp</a> or by <a href="mailto:brightwayacademy2026@gmail.com">email</a>.</p>
+    <h2 style="margin-top:34px">Subject classrooms</h2>
+    <div id="classes"></div>
   </div></div>
 </section>
 
@@ -892,13 +900,16 @@ const two=(id,arr)=>{$(id).innerHTML=arr.map(o=>`<div class="card"><h3>${esc(o[0
 two("committees",committees);two("pubs",pubs);
 const initials0=t=>t.replace(/\(.*?\)/g,"").split(/\s+/).filter(w=>/^[A-Z]/.test(w));
 const initials=t=>{const w=initials0(t);return w.length>1?w[0][0]+w[w.length-1][0]:(w[0]||"")[0]||""};
-const SD={names:{},v:{},bios:{}};const PREV={};const ADMIN=/[?&]admin\b/.test(location.search);const REPO="brightwayacademy/brightwayacademy.github.io";
+const SD={names:{},v:{},bios:{},cls:{}};const PREV={};const ADMIN=/[?&]admin\b/.test(location.search);const REPO="brightwayacademy/brightwayacademy.github.io";
 const pcard=p0=>{const p={...p0,name:SD.names[p0.photo]??p0.name,d:SD.bios[p0.photo]??p0.d};const v=SD.v[p.photo];
 return `<div class="pcard" data-k="${esc(p.photo)}"><div class="pic"><span>${esc(p.name?initials(p.name):(p.ini||initials(p.role)))}</span>${PREV[p.photo]?`<img alt="${esc(p.name||p.role)}" src="${PREV[p.photo]}">`:`<img alt="${esc(p.name||p.role)}" data-src="${esc(p.photo)}"${v?` data-v="${esc(v)}"`:""}>`}</div><h3>${esc(p.name||p.role)}</h3>${p.name?`<small>${esc(p.role)}</small>`:""}${p.d?`<p>${esc(p.d)}</p>`:""}${ADMIN?`<div class="adm"><label class="admb">Change photo<input type="file" accept="image/*" hidden data-photo="${esc(p.photo)}"></label><input class="admn" placeholder="Type full name" value="${esc(p.name||"")}" aria-label="Name for ${esc(p.role)}"><textarea class="admn admd" rows="3" placeholder="Short profile (optional)" aria-label="Profile for ${esc(p.role)}">${esc(p.d||"")}</textarea><button type="button" class="admb" data-name="${esc(p.photo)}">Save name and profile</button></div>`:""}</div>`};
 function loadImg(img){const exts=img.dataset.logo?["png","svg","jpg","jpeg","webp","PNG","JPG"]:["jpg","jpeg","png","JPG","JPEG","PNG"];const q=img.dataset.v?"?v="+img.dataset.v:"";let i=0;img.addEventListener("error",()=>{i++;if(i<exts.length)img.src=img.dataset.src+"."+exts[i]+q;else img.remove()});img.src=img.dataset.src+"."+exts[0]+q}
 function drawStaff(){$("board").innerHTML=board.map(pcard).join("");$("mgmt").innerHTML=mgmt.map(pcard).join("");$("hods").innerHTML=hods.map(pcard).join("");$("facs").innerHTML=facilitators.map(pcard).join("");document.querySelectorAll(".pcard .pic img[data-src]").forEach(loadImg)}
 drawStaff();
-fetch("staff.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){Object.assign(SD.names,d.names||{});Object.assign(SD.v,d.v||{});Object.assign(SD.bios,d.bios||{});drawStaff()}}).catch(()=>{});
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function drawClasses(){const seen=new Set();$("classes").innerHTML=depts.filter(d=>d.id!=="dept-stem").map(d=>{const subs=d.s.filter(x=>!seen.has(x)&&seen.add(x));return `<h3 class="lgrp">${esc(d.h)}</h3><div class="lgrid">${subs.map(x=>{const k=slug(x),c=SD.cls[k]||{};return `<div class="card lcls"><b>${esc(x)}</b>${c.url?`<a class="btn navy lbtn" href="${esc(c.url)}" target="_blank" rel="noopener">Open classroom</a>`:`<span class="lsoon">Classroom coming soon</span>`}${c.code?`<small>Class code: <b>${esc(c.code)}</b></small>`:""}${ADMIN?`<div class="adm"><input class="admn lurl" placeholder="Google Classroom link" value="${esc(c.url||"")}"><input class="admn lcode" placeholder="Class code (optional)" value="${esc(c.code||"")}"><button type="button" class="admb" data-cls="${k}">Save classroom</button></div>`:""}</div>`}).join("")}</div>`}).join("")}
+drawClasses();
+fetch("staff.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){Object.assign(SD.names,d.names||{});Object.assign(SD.v,d.v||{});Object.assign(SD.bios,d.bios||{});Object.assign(SD.cls,d.cls||{});drawStaff();drawClasses()}}).catch(()=>{});
 if(ADMIN){
  const bar=document.createElement("div");bar.className="admbar";
  bar.innerHTML='<div class="wrap"><b>Photo and profile editor</b><span id="admst">Checking...</span><span id="admin-unlock" hidden><input id="admpw" type="password" placeholder="Admin password" autocomplete="current-password"><button type="button" class="admb" id="admgo">Unlock</button></span><span id="admin-setup" hidden><input id="admtok" type="password" placeholder="GitHub key (ghp_... or github_pat_...)" autocomplete="off"><input id="admnew" type="password" placeholder="Choose an admin password (8+ characters)" autocomplete="new-password"><input id="admnew2" type="password" placeholder="Type the password again" autocomplete="new-password"><button type="button" class="admb" id="admset">Save</button></span><button type="button" class="admb" id="admchg">Change key or password</button><button type="button" class="admb" id="admout">Lock</button></div>';
@@ -910,7 +921,7 @@ if(ADMIN){
  async function kdf(pw,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
  let LOCK=null;
  const view=m=>{$("admin-unlock").hidden=m!=="unlock";$("admin-setup").hidden=m!=="setup";$("admout").hidden=m!=="ready";$("admchg").hidden=m==="setup"};
- const ready=()=>{view("ready");st("Unlocked. Go to Staff / Leadership or About → Governance. Tap Change photo on any card, or type a name and profile and tap Save.")};
+ const ready=()=>{view("ready");st("Unlocked. Go to Staff / Leadership, About → Governance or E-Learning Portal. Tap Change photo on any card, or type a name and profile and tap Save.")};
  fetch("admin.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{LOCK=d;if(TOK)ready();else if(LOCK){view("unlock");st("Type the admin password to start.")}else{view("setup");st("First-time setup: paste the GitHub key and choose an admin password.")}});
  $("admgo").onclick=async()=>{try{st("Checking password...");const k=await kdf($("admpw").value,ub(LOCK.salt));const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(LOCK.iv)},k,ub(LOCK.data)));TOK=t;try{sessionStorage.setItem("bwTok",t)}catch(e){}$("admpw").value="";ready()}catch(e){st("Wrong password. Try again.")}};
  $("admpw").addEventListener("keydown",e=>{if(e.key==="Enter")$("admgo").click()});
@@ -925,6 +936,8 @@ if(ADMIN){
  document.addEventListener("change",async e=>{const inp=e.target.closest("input[data-photo]");if(!inp||!inp.files[0])return;const k=inp.dataset.photo;if(!tok()){st("Unlock first: type the admin password at the top.");return}
   try{st("Uploading photo...");const url=await shrink(inp.files[0]);await putFile(k+".jpg",url.split(",")[1],"Update staff photo "+k);SD.v[k]=String(Date.now());await saveData("Update staff photo version "+k);
    PREV[k]=url;drawStaff();st("Photo saved. Visitors will see it within about two minutes.")}catch(err){st("Not saved: "+err.message)}inp.value=""});
+ document.addEventListener("click",async e=>{const b=e.target.closest("button[data-cls]");if(!b)return;if(!tok()){st("Unlock first: type the admin password at the top.");return}const k=b.dataset.cls,w=b.parentElement,u=w.querySelector(".lurl").value.trim(),c=w.querySelector(".lcode").value.trim();if(u&&!/^https:\/\//.test(u)){st("The classroom link must start with https://");return}
+  try{st("Saving classroom...");if(u||c)SD.cls[k]={url:u,code:c};else delete SD.cls[k];await saveData("Update classroom "+k);drawClasses();st("Classroom saved. Visitors will see it within about two minutes.")}catch(err){st("Not saved: "+err.message)}});
  document.addEventListener("click",async e=>{const b=e.target.closest("button[data-name]");if(!b)return;if(!tok()){st("Unlock first: type the admin password at the top.");return}const k=b.dataset.name;const v=b.parentElement.querySelector("input.admn").value.trim(),bio=b.parentElement.querySelector(".admd").value.trim();
   try{st("Saving...");if(v)SD.names[k]=v;else delete SD.names[k];SD.bios[k]=bio;await saveData("Update name and profile "+k);drawStaff();st("Saved. Visitors will see it within about two minutes.")}catch(err){st("Not saved: "+err.message)}});
 }
