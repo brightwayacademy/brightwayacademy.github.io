@@ -341,8 +341,8 @@ header{z-index:20}
 .art use.m{stroke:#8e1b2e;color:#8e1b2e;opacity:.22}
 @media(max-width:900px){.art use.t{opacity:.14}.art use.m{opacity:.1}}
 :root[data-theme=dark] .art use.t{stroke:#3cb8d0;opacity:.22}
-.admbar{background:#fff7d6;border-bottom:2px solid #c9a227}.admbar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px;font-size:14px}.admbar input{flex:1 1 220px;padding:8px 10px;border:1px solid #c9c5b0;border-radius:8px;font:inherit}
-.adm{display:grid;gap:8px;margin-top:12px}.admn{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;text-align:center}
+.admbar{background:#fff7d6;border-bottom:2px solid #c9a227}.admbar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px;font-size:14px}.admbar span[id^=admin-]{display:contents}.admbar [hidden]{display:none!important}.admbar input{flex:1 1 200px;padding:8px 10px;border:1px solid #c9c5b0;border-radius:8px;font:inherit}
+.admlink{color:inherit;opacity:.7}.adm{display:grid;gap:8px;margin-top:12px}.admn{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;text-align:center}
 .admb{display:inline-block;cursor:pointer;padding:8px 14px;border-radius:99px;border:0;background:var(--navy);color:#fff;font:inherit;font-size:13.5px;font-weight:600;text-align:center}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
@@ -772,7 +772,7 @@ footer .base{border-top:1px solid rgba(255,255,255,.14);padding-block:16px;font-
     <div><h3>Quick links</h3><a href="#admissions">Admissions</a><a href="#fees-payment">Fees and payment methods</a><a href="#parent-portal">Parent portal</a><a href="#student-login">Student login</a><a href="#vacancies">Vacancies</a></div>
     <div><h3>Explore</h3><a href="#academics">Academic departments</a><a href="#student-life">Student life and clubs</a><a href="#education-5">Education 5.0</a><a href="#gallery">Gallery</a><a href="#staff">Staff and leadership</a><a href="#policies">Policies and reports</a></div>
   </div>
-  <div class="wrap base"><span>© <span id="yr"></span> Brightway Academy</span><span>Integrity · Imagination · Purpose</span></div>
+  <div class="wrap base"><span>© <span id="yr"></span> Brightway Academy</span><span>Integrity · Imagination · Purpose · <a href="?admin#staff" class="admlink">Admin</a></span></div>
 </footer>
 <a class="wa" href="https://wa.me/263713664159" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.5z"/></svg></a>
 
@@ -887,21 +887,31 @@ drawStaff();
 fetch("staff.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){Object.assign(SD.names,d.names||{});Object.assign(SD.v,d.v||{});drawStaff()}}).catch(()=>{});
 if(ADMIN){
  const bar=document.createElement("div");bar.className="admbar";
- bar.innerHTML='<div class="wrap"><b>Staff photo editor</b><span id="admst">Paste your GitHub key once to start. It stays only on this device.</span><input id="admtok" type="password" placeholder="GitHub key (github_pat_...)" autocomplete="off"><button type="button" class="admb" id="admsave">Save key</button><button type="button" class="admb" id="admout">Forget key</button></div>';
+ bar.innerHTML='<div class="wrap"><b>Staff photo editor</b><span id="admst">Checking...</span><span id="admin-unlock" hidden><input id="admpw" type="password" placeholder="Admin password" autocomplete="current-password"><button type="button" class="admb" id="admgo">Unlock</button></span><span id="admin-setup" hidden><input id="admtok" type="password" placeholder="GitHub key (ghp_... or github_pat_...)" autocomplete="off"><input id="admnew" type="password" placeholder="Choose an admin password (8+ characters)" autocomplete="new-password"><input id="admnew2" type="password" placeholder="Type the password again" autocomplete="new-password"><button type="button" class="admb" id="admset">Save</button></span><button type="button" class="admb" id="admchg">Change key or password</button><button type="button" class="admb" id="admout">Lock</button></div>';
  $("staff").prepend(bar);
  const st=m=>{$("admst").textContent=m};
- const tok=()=>{try{return localStorage.getItem("bwTok")||""}catch(e){return ""}};
- if(tok()){$("admtok").placeholder="Key saved on this device";st("Ready. Tap Change photo on any card.")}
- $("admsave").onclick=()=>{const t=$("admtok").value.trim();if(!t){st("Paste the key first.");return}try{localStorage.setItem("bwTok",t)}catch(e){}$("admtok").value="";$("admtok").placeholder="Key saved on this device";st("Key saved. Tap Change photo on any card.")};
- $("admout").onclick=()=>{try{localStorage.removeItem("bwTok")}catch(e){}$("admtok").placeholder="GitHub key (github_pat_...)";st("Key removed from this device.")};
+ let TOK="";try{TOK=sessionStorage.getItem("bwTok")||localStorage.getItem("bwTok")||""}catch(e){}
+ const tok=()=>TOK;
+ const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),ub=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+ async function kdf(pw,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+ let LOCK=null;
+ const view=m=>{$("admin-unlock").hidden=m!=="unlock";$("admin-setup").hidden=m!=="setup";$("admout").hidden=m!=="ready";$("admchg").hidden=m==="setup"};
+ const ready=()=>{view("ready");st("Unlocked. Tap Change photo on any card, or type a name and tap Save name.")};
+ fetch("admin.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{LOCK=d;if(TOK)ready();else if(LOCK){view("unlock");st("Type the admin password to start.")}else{view("setup");st("First-time setup: paste the GitHub key and choose an admin password.")}});
+ $("admgo").onclick=async()=>{try{st("Checking password...");const k=await kdf($("admpw").value,ub(LOCK.salt));const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(LOCK.iv)},k,ub(LOCK.data)));TOK=t;try{sessionStorage.setItem("bwTok",t)}catch(e){}$("admpw").value="";ready()}catch(e){st("Wrong password. Try again.")}};
+ $("admpw").addEventListener("keydown",e=>{if(e.key==="Enter")$("admgo").click()});
+ $("admchg").onclick=()=>{view("setup");st("Paste a GitHub key and choose a new admin password.")};
+ $("admout").onclick=()=>{TOK="";try{sessionStorage.removeItem("bwTok");localStorage.removeItem("bwTok")}catch(e){}if(LOCK){view("unlock");st("Locked. Type the admin password to unlock.")}else{view("setup");st("Locked.")}};
+ $("admset").onclick=async()=>{const t=$("admtok").value.trim(),p=$("admnew").value,p2=$("admnew2").value;if(!/^(ghp_|github_pat_)/.test(t)){st("Paste the GitHub key first. It starts with ghp_ or github_pat_.");return}if(p.length<8){st("Choose a password of at least 8 characters.");return}if(p!==p2){st("The two passwords do not match.");return}
+  try{st("Saving...");TOK=t;const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const k=await kdf(p,salt);const data=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(t));const L={salt:b64(salt),iv:b64(iv),data:b64(data)};await putFile("admin.json",btoa(JSON.stringify(L)),"Set admin password");LOCK=L;try{sessionStorage.setItem("bwTok",t)}catch(e){}$("admtok").value=$("admnew").value=$("admnew2").value="";ready();st("Saved. From now on, on any device: tap Admin at the bottom of the website and type this password.")}catch(err){TOK="";st("Not saved: "+err.message)}};
  const gh=(path,method,body)=>fetch("https://api.github.com/repos/"+REPO+"/contents/"+path,{method:method||"GET",cache:"no-store",headers:{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"},body:body?JSON.stringify(body):undefined});
  async function putFile(path,b64,msg){let sha;const g=await gh(path+"?t="+Date.now());if(g.ok)sha=(await g.json()).sha;const r=await gh(path,"PUT",{message:msg,content:b64,sha});if(!r.ok){let m=r.status;try{m=(await r.json()).message}catch(e){}throw new Error(r.status==401?"The key is wrong or has expired.":r.status==403||r.status==404?"The key does not have permission to change this website.":m)}}
  const saveData=msg=>putFile("staff.json",btoa(unescape(encodeURIComponent(JSON.stringify(SD,null,1)))),msg);
  const shrink=f=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const m=600,sc=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);ok(c.toDataURL("image/jpeg",.85))};im.onerror=()=>no(new Error("That file is not a picture this browser can read."));im.src=URL.createObjectURL(f)});
- $("staff").addEventListener("change",async e=>{const inp=e.target.closest("input[data-photo]");if(!inp||!inp.files[0])return;const k=inp.dataset.photo;if(!tok()){st("Save your GitHub key first (box at the top).");return}
+ $("staff").addEventListener("change",async e=>{const inp=e.target.closest("input[data-photo]");if(!inp||!inp.files[0])return;const k=inp.dataset.photo;if(!tok()){st("Unlock first: type the admin password at the top.");return}
   try{st("Uploading photo...");const url=await shrink(inp.files[0]);await putFile(k+".jpg",url.split(",")[1],"Update staff photo "+k);SD.v[k]=String(Date.now());await saveData("Update staff photo version "+k);
    PREV[k]=url;drawStaff();st("Photo saved. Visitors will see it within about two minutes.")}catch(err){st("Not saved: "+err.message)}inp.value=""});
- $("staff").addEventListener("click",async e=>{const b=e.target.closest("button[data-name]");if(!b)return;if(!tok()){st("Save your GitHub key first (box at the top).");return}const k=b.dataset.name;const v=b.parentElement.querySelector(".admn").value.trim();
+ $("staff").addEventListener("click",async e=>{const b=e.target.closest("button[data-name]");if(!b)return;if(!tok()){st("Unlock first: type the admin password at the top.");return}const k=b.dataset.name;const v=b.parentElement.querySelector(".admn").value.trim();
   try{st("Saving name...");if(v)SD.names[k]=v;else delete SD.names[k];await saveData("Update staff name "+k);drawStaff();st("Name saved. Visitors will see it within about two minutes.")}catch(err){st("Not saved: "+err.message)}});
 }
 document.querySelectorAll("img[data-logo]").forEach(img=>{img.dataset.src=img.dataset.logo});
