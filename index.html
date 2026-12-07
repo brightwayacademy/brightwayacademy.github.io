@@ -74,7 +74,7 @@ header .top{display:flex;align-items:center;gap:14px;min-height:70px}
   <nav class="mainnav" aria-label="Main"><div class="wrap"><ul class="menu" id="menu">
     <li><a href="#about">About</a><ul><li><a href="#about-glance">Brightway Academy at a glance</a></li><li><a href="#governance">Governance</a></li><li><a href="#strategic-plan">Strategic Plan</a></li><li><a href="#policies">Policies and Reports</a></li></ul></li>
     <li><a href="#admissions">Admissions</a><ul><li><a href="#application-form">Application Form</a></li><li><a href="#apply-online">Apply Online</a></li><li><a href="#fees-payment">Fees and Payment Methods</a></li></ul></li>
-    <li><a href="#academics">Academic Departments</a><ul><li><a href="#academics">All departments</a></li><li><a href="#dept-arts">Arts</a></li><li><a href="#dept-social-sciences">Social Sciences</a></li><li><a href="#dept-natural-sciences">Natural Sciences</a></li><li><a href="#dept-commercials">Commercials</a></li><li><a href="#dept-creative">Creative Art and Design</a></li><li><a href="#dept-languages">Languages</a></li></ul></li>
+    <li><a href="#academics">Academic Departments</a><ul><li><a href="#dept-arts">Arts</a></li><li><a href="#dept-social-sciences">Social Sciences</a></li><li><a href="#dept-natural-sciences">Natural Sciences</a></li><li><a href="#dept-commercials">Commercials</a></li><li><a href="#dept-creative">Creative Art and Design</a></li><li><a href="#dept-languages">Languages</a></li></ul></li>
     <li><a href="#e-learning">E-Learning Portal</a></li>
     <li><a href="#education-5">Education 5.0</a><ul><li><a href="#education-5">Education 5.0 at a glance</a></li><li><a href="#research-innovation">Research and Innovation</a></li><li><a href="#community-service">Community Service</a></li><li><a href="#production-unit">Industrialisation / Production Unit</a></li><li><a href="#technovation-hub">Technovation Hub</a></li></ul></li>
     <li><a href="#news">News and Events</a></li>
@@ -474,16 +474,8 @@ details p,details li{color:var(--soft)}
 </section>
 
 <!-- ACADEMICS -->
-<section class="page" id="academics" aria-label="Academic Departments" data-ov="all">
-  <div class="band"><div class="wrap"><h2 class="ovonly">Academic departments</h2><p class="ovonly" style="max-width:760px">Six departments deliver the national curriculum from ECD to Form 6, with ZIMSEC, Cambridge International and HEXCO pathways and a strong focus on STEM.</p><div class="grid3" id="depts" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))"></div><p class="note" style="margin-top:14px">Subjects are offered as staffing and learner demand allow.</p></div></div>
-  <div class="band alt"><div class="wrap split">
-    <div><h2>Language policy</h2><p>English is the primary medium of instruction. Tonga, Ndebele and Shona are taught and used to support learning, and Sign Language is compulsory for every learner, whatever their hearing. A third language such as Swahili, French, German, Mandarin, Portuguese or Russian may be introduced when there is enough demand.</p></div>
-    <div><h2>Standards</h2><ul class="ticks">
-      <li><b>Recognised examinations</b>ZIMSEC, Cambridge International or HEXCO, in line with the Zimbabwe National Qualifications Framework.</li>
-      <li><b>Small classes</b>No more than 25 learners per teacher, with 20 preferred, and a target of one textbook per learner.</li>
-      <li><b>Qualified, vetted teachers</b>Every educator is professionally registered, police cleared, and teaches at least two subjects.</li>
-    </ul></div>
-  </div></div>
+<section class="page" id="academics" aria-label="Academic Departments">
+  <div class="band"><div class="wrap"><div class="grid3 solo" id="depts"></div></div></div>
 </section>
 
 <!-- E-LEARNING -->
@@ -741,7 +733,7 @@ const e5=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const areaCard=a=>`<div class="card"><span class="pillh">${esc(a.h)}</span><ul class="list">${a.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
-$("depts").innerHTML=depts.map(d=>`<div class="card" id="${d.id}"><span class="pillh">${esc(d.h)}</span><p style="margin-bottom:12px">${esc(d.d)}</p><ul class="list">${d.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+$("depts").innerHTML=depts.map(d=>`<div class="card" id="${d.id}"><h2 style="margin-bottom:8px">${esc(d.h)}</h2><p style="margin-bottom:16px;font-size:17px">${esc(d.d)}</p><ul class="list">${d.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
 $("vacAreas").innerHTML=areas.map(areaCard).join("");
 $("clubs").innerHTML=activities.map(c=>`<div class="card"><h3>${esc(c)}</h3></div>`).join("");
 const newsCard=n=>`<div class="card"><span class="tag${n.closed?" closed":""}">${esc(n.tg)}${n.closed?" · closed":""}</span><h3>${esc(n.h)}</h3><p>${esc(n.p)}</p><a class="btn line" style="margin-top:14px" href="${n.l}">${esc(n.lt)}</a></div>`;
@@ -821,6 +813,7 @@ const show=()=>{const h=location.hash.slice(1);const id=pages.includes(h)?h:(par
 closeDrops();
  if(h==="fees"){location.replace("#fees-payment");return}
  if(id==="admissions"&&!parent[h]){location.replace("#application-form");return}
+ if(id==="academics"&&!parent[h]){location.replace("#dept-arts");return}
  const page=$(id),sub=parent[h]?h:null,isDept=!!sub&&sub.startsWith("dept-");
  const bands=[...page.querySelectorAll(":scope>.band")];
  const tabOf=b=>parent[b.id]?b.id:"";
