@@ -82,7 +82,7 @@ header .top{position:relative;z-index:1;display:flex;align-items:center;gap:14px
   <nav class="mainnav" aria-label="Main"><div class="wrap"><ul class="menu" id="menu">
     <li><a href="#about">About</a><ul><li><a href="#about-glance">Brightway Academy at a glance</a></li><li><a href="#governance">Governance</a></li><li><a href="#strategic-plan">Strategic Plan</a></li><li><a href="#policies">Policies and Reports</a></li></ul></li>
     <li><a href="#admissions">Admissions</a><ul><li><a href="#application-form">Application Form</a></li><li><a href="#apply-online">Apply Online</a></li><li><a href="#fees-payment">Fees and Payment Methods</a></li></ul></li>
-    <li><a href="#academics">Academic Departments</a><ul><li><a href="#dept-arts">Arts</a></li><li><a href="#dept-social-sciences">Social Sciences</a></li><li><a href="#dept-natural-sciences">Natural Sciences</a></li><li><a href="#dept-commercials">Commercials</a></li><li><a href="#dept-creative">Creative Art and Design</a></li><li><a href="#dept-languages">Languages</a></li></ul></li>
+    <li><a href="#academics">Academic Departments</a><ul><li><a href="#dept-stem">STEM</a></li><li><a href="#dept-arts">Arts</a></li><li><a href="#dept-social-sciences">Social Sciences</a></li><li><a href="#dept-natural-sciences">Natural Sciences</a></li><li><a href="#dept-commercials">Commercials</a></li><li><a href="#dept-creative">Creative Art and Design</a></li><li><a href="#dept-languages">Languages</a></li></ul></li>
     <li><a href="#e-learning">E-Learning Portal</a></li>
     <li><a href="#education-5">Education 5.0</a><ul><li><a href="#education-5">Education 5.0 at a glance</a></li><li><a href="#research-innovation">Research and Innovation</a></li><li><a href="#community-service">Community Service</a></li><li><a href="#production-unit">Industrialisation / Production Unit</a></li><li><a href="#technovation-hub">Technovation Hub</a></li></ul></li>
     <li><a href="#news">News and Events</a></li>
@@ -350,6 +350,7 @@ header{z-index:20}
 .orgflow .org{border-top:4px solid var(--navy)}.orgflow .orgside{border-top-color:var(--teal);border-style:dashed;border-top-style:solid}
 .orgtag{display:block;color:var(--teal);font-weight:600;font-size:12.5px;margin-bottom:4px}.orggap{min-width:14px}.orgarrow{display:grid;place-items:center;font-size:26px;font-weight:700;color:#8e1b2e}
 @media(max-width:900px){.orgflow{grid-template-columns:minmax(0,1fr)}.orgarrow{transform:rotate(90deg);height:24px}}
+.stem3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px}@media(max-width:760px){.stem3{grid-template-columns:minmax(0,1fr)}}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
 
@@ -402,7 +403,7 @@ header{z-index:20}
           <h3>Why choose us</h3>
           <div class="why4">
             <div><b>Small classes</b><p>One teacher to twenty learners, so every child is known and supported.</p></div>
-            <div><b>A strong STEM focus</b><p>Science, technology, engineering and mathematics at every level, with robotics and coding.</p></div>
+            <div><b><a href="#dept-stem" style="color:inherit">A strong STEM focus</a></b><p>Science, technology, engineering and mathematics at every level, with science laboratories, a computer lab and robotics. <a href="#dept-stem">Explore STEM</a></p></div>
             <div><b>Many languages, one community</b><p>English, Tonga, Ndebele, Shona and Sign Language, with French, German, Swahili or Mandarin as demand allows.</p></div>
             <div><b>Christian values, safe school</b><p>Zero tolerance of abuse, trained staff and respect for every learner's dignity.</p></div>
           </div>
@@ -639,7 +640,7 @@ header{z-index:20}
   </div></div>
   <div class="band alt" id="technovation-hub"><div class="wrap split">
     <div><span class="pillh">Technovation Hub</span><h2>Where science meets making</h2></div>
-    <div><p>Robotics, coding, computer science and technical graphics come together in the hub, where learners design and build solutions and prepare for competitions.</p></div>
+    <div><p>Robotics, coding, computer science and technical graphics come together in the hub, where learners design and build solutions and prepare for competitions.</p><p><a href="#dept-stem">See our STEM programme</a></p></div>
   </div></div>
 </section>
 
@@ -794,9 +795,10 @@ const areas=[
  {h:"Technical and Vocational",s:["Robotics and Coding","Food Technology and Design","Textile Technology and Design","Art and Design","Technical Graphics","Building Studies","Hairdressing and Management","Graphic Design"]}
 ];
 const depts=[
+ {id:"dept-stem",h:"STEM",d:"Science, Technology, Engineering and Mathematics from ECD to Form 6, learned by doing.",s:["Mathematics","Physics","Chemistry","Biology","Combined Science","Computer Science","Robotics and Coding","Technical Graphics"],x:`<h3 style="margin-top:26px">STEM at every level</h3><div class="stem3"><div class="card"><span class="pillh">ECD</span><p>Counting, shapes, patterns and simple experiments through play.</p></div><div class="card"><span class="pillh">Primary</span><p>Mathematics and Science and Technology, with first steps in coding and robotics.</p></div><div class="card"><span class="pillh">Secondary</span><p>O and A Level sciences, Mathematics and Computer Science for ZIMSEC and Cambridge.</p></div></div><h3 style="margin-top:26px">Our facilities</h3><div class="stem3"><div class="card"><b>Science laboratories</b><p>Practical work in Physics, Chemistry and Biology.</p></div><div class="card"><b>Computer laboratory</b><p>Computer Science, coding and digital skills for every learner.</p></div><div class="card"><b>Robotics</b><p>Learners build and program robots to solve real problems.</p></div></div><p style="margin-top:22px">STEM connects to the <a href="#technovation-hub">Technovation Hub</a> under Education 5.0, where learners design and build solutions, and to the <a href="#dept-natural-sciences">Natural Sciences Department</a>.</p>`},
  {id:"dept-arts",h:"Arts",d:"Reading, writing and performance that build expression and critical thinking.",s:["Literature in English","Music","Drama and theatre","Public speaking and debate"]},
  {id:"dept-social-sciences",h:"Social Sciences",d:"Understanding people, society, heritage and faith.",s:["Heritage Studies","History","Geography","Family and Religious Studies","Sociology","Guidance and Counselling"]},
- {id:"dept-natural-sciences",h:"Natural Sciences",d:"The STEM core of the Academy, from early numeracy to A Level sciences.",s:["Mathematics","Physics","Chemistry","Biology","Combined Science","Computer Science","Agriculture","Sports Science","Robotics and Coding"]},
+ {id:"dept-natural-sciences",h:"Natural Sciences",d:"The STEM core of the Academy, from early numeracy to A Level sciences.",x:`<p style="margin-top:18px">Part of our <a href="#dept-stem">STEM programme</a>.</p>`,s:["Mathematics","Physics","Chemistry","Biology","Combined Science","Computer Science","Agriculture","Sports Science","Robotics and Coding"]},
  {id:"dept-commercials",h:"Commercials",d:"Business knowledge and enterprise skills for future entrepreneurs.",s:["Business and Enterprise Skills","Economics","Accounting","Sports Management / PESMD"]},
  {id:"dept-creative",h:"Creative Art and Design",d:"Hands-on design and technical subjects that turn ideas into products.",s:["Art and Design","Graphic Design","Technical Graphics","Food Technology and Design","Textile Technology and Design","Building Studies","Hairdressing and Management"]},
  {id:"dept-languages",h:"Languages",d:"English as the main medium, local languages valued, and Sign Language for all.",s:["English Language","Tonga","Ndebele","Shona","Sign Language","Swahili","French","German","Mandarin (Chinese)"]}
@@ -877,7 +879,7 @@ const e5=[
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const areaCard=a=>`<div class="card"><span class="pillh">${esc(a.h)}</span><ul class="list">${a.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
-$("depts").innerHTML=depts.map(d=>`<div class="card" id="${d.id}"><h2 style="margin-bottom:8px">${esc(d.h)}</h2><p style="margin-bottom:16px;font-size:17px">${esc(d.d)}</p><ul class="list">${d.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+$("depts").innerHTML=depts.map(d=>`<div class="card" id="${d.id}"><h2 style="margin-bottom:8px">${esc(d.h)}</h2><p style="margin-bottom:16px;font-size:17px">${esc(d.d)}</p><ul class="list">${d.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${d.x||""}</div>`).join("");
 $("vacAreas").innerHTML=areas.map(areaCard).join("");
 $("clubs").innerHTML=activities.map(c=>`<div class="card"><h3>${esc(c)}</h3></div>`).join("");
 const newsCard=n=>`<div class="card"><span class="tag${n.closed?" closed":""}">${esc(n.tg)}${n.closed?" · closed":""}</span><h3>${esc(n.h)}</h3><p>${esc(n.p)}</p><a class="btn line" style="margin-top:14px" href="${n.l}">${esc(n.lt)}</a></div>`;
