@@ -344,6 +344,12 @@ header{z-index:20}
 .admbar{background:#fff7d6;border-bottom:2px solid #c9a227}.admbar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px;font-size:14px}.admbar span[id^=admin-]{display:contents}.admbar [hidden]{display:none!important}.admbar input{flex:1 1 200px;padding:8px 10px;border:1px solid #c9c5b0;border-radius:8px;font:inherit}
 .admlink{color:inherit;opacity:.7}.adm{display:grid;gap:8px;margin-top:12px}.admn{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;text-align:center}.admd{text-align:left;resize:vertical}
 .admb{display:inline-block;cursor:pointer;padding:8px 14px;border-radius:99px;border:0;background:var(--navy);color:#fff;font:inherit;font-size:13.5px;font-weight:600;text-align:center}
+.board3{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:900px;margin-inline:auto}
+@media(max-width:700px){.board3{grid-template-columns:minmax(0,1fr)!important;max-width:340px}}
+.orgflow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
+.orgflow .org{border-top:4px solid var(--navy)}.orgflow .orgside{border-top-color:var(--teal);border-style:dashed;border-top-style:solid}
+.orgtag{display:block;color:var(--teal);font-weight:600;font-size:12.5px;margin-bottom:4px}.orggap{min-width:14px}.orgarrow{display:grid;place-items:center;font-size:26px;font-weight:700;color:#8e1b2e}
+@media(max-width:900px){.orgflow{grid-template-columns:minmax(0,1fr)}.orgarrow{transform:rotate(90deg);height:24px}}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
 
@@ -422,9 +428,10 @@ header{z-index:20}
       </div>
       <div class="slide" id="governance">
         <h2>Governance</h2>
-        <div class="grid4" id="gov"></div>
-        <h3 style="margin-top:28px">Board of Directors</h3>
-        <div class="pgrid" id="board"></div>
+        <h3 style="margin-top:6px">Board of Directors</h3>
+        <div class="pgrid board3" id="board"></div>
+        <h3 style="margin-top:32px">Governance structure</h3>
+        <div class="orgflow" id="gov"></div>
         <h3 style="margin-top:28px">Committees</h3>
         <div class="grid4" id="committees"></div>
       </div>
@@ -875,7 +882,7 @@ $("vacAreas").innerHTML=areas.map(areaCard).join("");
 $("clubs").innerHTML=activities.map(c=>`<div class="card"><h3>${esc(c)}</h3></div>`).join("");
 const newsCard=n=>`<div class="card"><span class="tag${n.closed?" closed":""}">${esc(n.tg)}${n.closed?" · closed":""}</span><h3>${esc(n.h)}</h3><p>${esc(n.p)}</p><a class="btn line" style="margin-top:14px" href="${n.l}">${esc(n.lt)}</a></div>`;
 $("newsFull").innerHTML=news.map(newsCard).join("");
-$("gov").innerHTML=gov.map(o=>`<div class="card"><h3>${esc(o[0])}</h3><p>${esc(o[1])}</p></div>`).join("");
+$("gov").innerHTML=gov.map((o,i)=>`${i?`<div class="orgarrow${i==3?" orggap":""}" aria-hidden="true">${i==3?"":"→"}</div>`:""}<div class="card org${i==3?" orgside":""}">${i==3?`<small class="orgtag">Advises the Board</small>`:""}<h3>${esc(o[0])}</h3><p>${esc(o[1])}</p></div>`).join("");
 $("policyList").innerHTML=policies.map(f=>`<div class="card"><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></div>`).join("");
 $("faqs").innerHTML=faqs.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
 $("ideal").innerHTML=ideal.map(x=>`<li>${esc(x)}</li>`).join("");
