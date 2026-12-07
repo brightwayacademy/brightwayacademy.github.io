@@ -619,9 +619,9 @@ header{z-index:20}
           <label for="lsLev">Class<select id="lsLev"></select></label>
           <p class="note" id="lsCode" style="margin:0"></p>
           <button type="button" class="btn red" id="lsGo">Sign in to my class</button>
-          <a class="linkbtn" href="https://classroom.google.com" target="_blank" rel="noopener">Open all my classes</a></div></div>
+          <a class="linkbtn" href="https://classroom.google.com" target="_blank" rel="noopener">Open all my classes</a><button type="button" class="linkbtn" data-reset>Forgot password?</button></div></div>
         <div data-for="fac"><p class="note" style="margin:0 0 12px">Sign in with your school Google account to post notes and assignments, receive learners' work, mark it and return feedback.</p>
-          <a class="btn red" href="https://classroom.google.com" target="_blank" rel="noopener">Sign in to my classes</a></div>
+          <div style="display:grid;gap:12px;justify-items:start"><a class="btn red" href="https://classroom.google.com" target="_blank" rel="noopener">Sign in to my classes</a><button type="button" class="linkbtn" data-reset>Forgot password?</button></div></div>
       </form>
       <form class="f" data-pf="up" hidden novalidate data-req="Student account request">
         <p class="note" style="margin:0" data-for="student">New learners: request your account. The school office emails your sign-in details and class codes.</p>
@@ -632,9 +632,15 @@ header{z-index:20}
         <label data-for="fac">Levels you teach<input name="Levels" placeholder="e.g. Form 3, Form 4"></label>
         <div class="two"><label>Email address<input name="Email" type="email" autocomplete="email" required></label><label>Phone number<input name="Phone" inputmode="tel" autocomplete="tel"></label></div>
         <button class="btn red" type="submit">Sign up</button><div class="ok" role="status"></div></form>
+      <form class="f" data-pf="reset" hidden onsubmit="return false"><h3 style="margin:0">Reset your password</h3>
+        <p class="note" style="margin:0">Your portal password is your Google account password. Google sends a reset code to your own email address or phone, so you can set a new password yourself, at any time.</p>
+        <ol class="lsteps" style="margin:0"><li>Tap <b>Send me a reset code</b>.</li><li>Enter your email address.</li><li>Type in the code sent to your email or phone.</li><li>Choose a new password, then come back and sign in.</li></ol>
+        <a class="btn red" href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener">Send me a reset code</a>
+        <p class="note" style="margin:0" data-for="student">Forgot your class code? Go back to <b>Sign in</b> and choose your subject and class: the code appears there.</p>
+        <button type="button" class="linkbtn" data-back>Back to sign in</button></form>
       </div>
     </div>
-    <p class="note" style="margin-top:16px;text-align:center">Forgot your password or class code? Contact the office on <a href="https://wa.me/263713664159">WhatsApp</a> or by <a href="mailto:brightwayacademy2026@gmail.com">email</a>.</p>
+    <p class="note" style="margin-top:16px;text-align:center">Still need help? Contact the office on <a href="https://wa.me/263713664159">WhatsApp</a> or by <a href="mailto:brightwayacademy2026@gmail.com">email</a>.</p>
     <div id="classes"></div>
   </div></div>
 </section>
