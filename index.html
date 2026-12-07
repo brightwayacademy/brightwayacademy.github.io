@@ -357,6 +357,9 @@ header{z-index:20}
 .llist{display:grid;gap:8px}.lrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.lnolink{background:var(--paper);border:1px solid var(--line);border-radius:99px;font-weight:600}.ledit{display:grid;gap:6px;padding:8px;border:1px dashed var(--line);border-radius:10px}.ldel{background:#8e1b2e!important}.ladd{background:var(--teal)!important}.lcls{display:grid;gap:8px;align-content:start;padding:16px!important}.lbtn{justify-self:start;padding:8px 14px!important;font-size:14px!important;min-height:0!important}.lsoon{font-size:13px;color:var(--soft)}
 .lgate{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:1000px;margin:0 auto}@media(max-width:760px){.lgate{grid-template-columns:minmax(0,1fr)}}
 .lbox>h2{margin:0 0 12px;text-align:center}.lbox .f{gap:12px}.lbox select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+#lGate [hidden]{display:none!important}.lone{max-width:600px;margin:0 auto}.lone>h2{font-size:clamp(22px,3vw,28px)}
+.lrole{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}.lrole button{font:600 16px Poppins,sans-serif;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.lrole button[aria-checked=true]{border-color:var(--maroon);background:#8e1b2e;color:#fff}.lpick{text-align:center}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
 
@@ -604,30 +607,31 @@ header{z-index:20}
 <section class="page" id="e-learning" aria-label="Students E-Learning Portal">
   <div class="ph"><div class="wrap"><h1>E-learning portal</h1><p>Notes, assignments and marks for every subject, at school and at home.</p></div></div>
   <div class="band"><div class="wrap">
-    <div class="lgate">
-      <div class="pwrap lbox" id="lStu"><h2>Students</h2><div class="ptabs" role="tablist"><button type="button" class="on" data-ptab="in">Sign in</button><button type="button" data-ptab="up">Sign up</button></div>
-        <form class="f" data-pf="in" onsubmit="return false"><p class="note" style="margin:0">Sign in with your school Google account, then choose your class.</p>
-          <label for="lsSub">Subject<select id="lsSub"></select></label>
+    <div class="pwrap lbox lone" id="lGate">
+      <h2>Are you a Student or a Facilitator?</h2>
+      <div class="lrole" role="radiogroup" aria-label="I am a"><button type="button" role="radio" aria-checked="false" data-role="student">Student</button><button type="button" role="radio" aria-checked="false" data-role="fac">Facilitator</button></div>
+      <p class="note lpick" id="lPick">Choose one to sign in or sign up.</p>
+      <div id="lForms" hidden>
+      <div class="ptabs" role="tablist"><button type="button" class="on" data-ptab="in">Sign in</button><button type="button" data-ptab="up">Sign up</button></div>
+      <form class="f" data-pf="in" onsubmit="return false">
+        <div data-for="student"><p class="note" style="margin:0 0 12px">Sign in with your school Google account, then choose your class.</p>
+          <div style="display:grid;gap:12px"><label for="lsSub">Subject<select id="lsSub"></select></label>
           <label for="lsLev">Class<select id="lsLev"></select></label>
           <p class="note" id="lsCode" style="margin:0"></p>
           <button type="button" class="btn red" id="lsGo">Sign in to my class</button>
-          <a class="linkbtn" href="https://classroom.google.com" target="_blank" rel="noopener">Open all my classes</a></form>
-        <form class="f" data-pf="up" hidden novalidate data-req="Student account request"><p class="note" style="margin:0">New learners: request your account. The school office emails your sign-in details and class codes.</p>
-          <label>Full name<input name="Name" autocomplete="name" required></label>
-          <div class="two"><label>Learner number<input name="Learner number"></label><label>Grade or form<input name="Grade or form" placeholder="e.g. Form 3" required></label></div>
-          <label>Email address<input name="Email" type="email" autocomplete="email" required></label>
-          <label>Phone number<input name="Phone" inputmode="tel" autocomplete="tel"></label>
-          <button class="btn red" type="submit">Sign up</button><div class="ok" role="status"></div></form>
-      </div>
-      <div class="pwrap lbox" id="lFac"><h2>Facilitators</h2><div class="ptabs" role="tablist"><button type="button" class="on" data-ptab="in">Sign in</button><button type="button" data-ptab="up">Sign up</button></div>
-        <form class="f" data-pf="in" onsubmit="return false"><p class="note" style="margin:0">Sign in with your school Google account to post notes and assignments, receive learners' work, mark it and return feedback.</p>
-          <a class="btn red" href="https://classroom.google.com" target="_blank" rel="noopener" style="justify-self:start">Sign in to my classes</a></form>
-        <form class="f" data-pf="up" hidden novalidate data-req="Facilitator account request"><p class="note" style="margin:0">New facilitators: request your account. The office sets up your classes and adds them to the portal.</p>
-          <label>Full name<input name="Name" autocomplete="name" required></label>
-          <label>Email address<input name="Email" type="email" autocomplete="email" required></label>
-          <label>Subjects you teach<input name="Subjects" placeholder="e.g. Biology, Chemistry" required></label>
-          <div class="two"><label>Levels<input name="Levels" placeholder="e.g. Form 3, Form 4"></label><label>Phone number<input name="Phone" inputmode="tel" autocomplete="tel"></label></div>
-          <button class="btn red" type="submit">Sign up</button><div class="ok" role="status"></div></form>
+          <a class="linkbtn" href="https://classroom.google.com" target="_blank" rel="noopener">Open all my classes</a></div></div>
+        <div data-for="fac"><p class="note" style="margin:0 0 12px">Sign in with your school Google account to post notes and assignments, receive learners' work, mark it and return feedback.</p>
+          <a class="btn red" href="https://classroom.google.com" target="_blank" rel="noopener">Sign in to my classes</a></div>
+      </form>
+      <form class="f" data-pf="up" hidden novalidate data-req="Student account request">
+        <p class="note" style="margin:0" data-for="student">New learners: request your account. The school office emails your sign-in details and class codes.</p>
+        <p class="note" style="margin:0" data-for="fac">New facilitators: request your account. The office sets up your classes and adds them to the portal.</p>
+        <label>Full name<input name="Name" autocomplete="name" required></label>
+        <div class="two" data-for="student"><label>Learner number<input name="Learner number"></label><label>Grade or form<input name="Grade or form" placeholder="e.g. Form 3" required></label></div>
+        <label data-for="fac">Subjects you teach<input name="Subjects" placeholder="e.g. Biology, Chemistry" required></label>
+        <label data-for="fac">Levels you teach<input name="Levels" placeholder="e.g. Form 3, Form 4"></label>
+        <div class="two"><label>Email address<input name="Email" type="email" autocomplete="email" required></label><label>Phone number<input name="Phone" inputmode="tel" autocomplete="tel"></label></div>
+        <button class="btn red" type="submit">Sign up</button><div class="ok" role="status"></div></form>
       </div>
     </div>
     <p class="note" style="margin-top:16px;text-align:center">Forgot your password or class code? Contact the office on <a href="https://wa.me/263713664159">WhatsApp</a> or by <a href="mailto:brightwayacademy2026@gmail.com">email</a>.</p>
@@ -930,10 +934,13 @@ $("lsSub").addEventListener("change",fillLev);$("lsLev").addEventListener("chang
 $("lsGo").addEventListener("click",()=>{const c=clsList($("lsSub").value).filter(c=>c.url)[$("lsLev").value];if(!c){$("lsCode").textContent="Choose your subject and class first.";return}window.open(c.url,"_blank","noopener")});
 function drawClasses(){fillPicker();if(!ADMIN)return;const seen=new Set();$("classes").innerHTML='<h2 style="margin-top:34px">Manage subject classrooms</h2><p class="note">Only visible in admin mode.</p>'+depts.filter(d=>d.id!=="dept-stem").map(d=>{const subs=d.s.filter(x=>!seen.has(x)&&seen.add(x));return `<h3 class="lgrp">${esc(d.h)}</h3><div class="lgrid">${subs.map(x=>{const k=slug(x),L=clsList(k);return `<div class="card lcls"><b>${esc(x)}</b>${L.length?`<div class="llist">${L.map(c=>`<div class="lrow">${c.url?`<a class="btn navy lbtn" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.level||"Open classroom")}</a>`:`<span class="lbtn lnolink">${esc(c.level||"Class")}</span>`}${c.code?`<small>Code: <b>${esc(c.code)}</b></small>`:""}</div>`).join("")}</div>`:`<span class="lsoon">Classroom coming soon</span>`}${ADMIN?`<div class="adm" data-k="${k}">${L.map(c=>`<div class="ledit"><input class="admn llev" list="lvls" placeholder="Level, e.g. Form 3" value="${esc(c.level||"")}"><input class="admn lurl" placeholder="Google Classroom link" value="${esc(c.url||"")}"><input class="admn lcode" placeholder="Class code (optional)" value="${esc(c.code||"")}"><button type="button" class="admb ldel" data-del>Remove this class</button></div>`).join("")}<button type="button" class="admb ladd" data-add>+ Add a class</button><button type="button" class="admb" data-cls="${k}">Save classes</button></div>`:""}</div>`}).join("")}</div>`}).join("")+(ADMIN?`<datalist id="lvls">${["ECD A","ECD B","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7","Form 1","Form 2","Form 3","Form 4","Form 5","Form 6"].map(v=>`<option value="${v}">`).join("")}</datalist>`:"")}
 drawClasses();
+document.querySelectorAll("#lGate [data-role]").forEach(b=>b.addEventListener("click",()=>{const r=b.dataset.role,g=$("lGate");g.dataset.role=r;g.querySelectorAll("[data-role]").forEach(x=>x.setAttribute("aria-checked",String(x===b)));
+ g.querySelectorAll("[data-for]").forEach(el=>{el.hidden=el.dataset.for!==r;el.querySelectorAll("input").forEach(i=>i.disabled=el.hidden)});
+ g.querySelector("form[data-req]").dataset.req=r==="student"?"Student account request":"Facilitator account request";$("lForms").hidden=false;$("lPick").hidden=true}));
 document.querySelectorAll("form[data-req]").forEach(f=>f.addEventListener("submit",async e=>{e.preventDefault();const box=f.querySelector(".ok"),btn=f.querySelector("button[type=submit]");
- const miss=[...f.querySelectorAll("[required]")].find(i=>!i.value.trim());if(miss){box.className="ok on err";box.textContent="Please fill in "+miss.parentElement.firstChild.textContent.trim()+".";miss.focus();return}
+ const miss=[...f.querySelectorAll("[required]:not(:disabled)")].find(i=>!i.value.trim());if(miss){box.className="ok on err";box.textContent="Please fill in "+miss.parentElement.firstChild.textContent.trim()+".";miss.focus();return}
  const em=f.querySelector("[type=email]").value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){box.className="ok on err";box.textContent="Please check your email address.";return}
- const data=[...f.querySelectorAll("input")].map(i=>[i.name,i.value.trim()]);const t=f.dataset.req.toUpperCase()+"\n"+data.map(([k,v])=>k+": "+v).join("\n");
+ const data=[...f.querySelectorAll("input:not(:disabled)")].map(i=>[i.name,i.value.trim()]);data.unshift(["Role",f.dataset.req.split(" ")[0]]);const t=f.dataset.req.toUpperCase()+"\n"+data.map(([k,v])=>k+": "+v).join("\n");
  btn.disabled=true;box.className="ok on";box.textContent="Sending…";
  try{const fd=new FormData();fd.append("_subject",f.dataset.req);fd.append("_template","table");fd.append("_captcha","false");fd.append("_replyto",em);data.forEach(([k,v])=>fd.append(k,v));
   const r=await fetch("https://formsubmit.co/ajax/brightwayacademy2026@gmail.com",{method:"POST",headers:{Accept:"application/json"},body:fd});const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==="false")throw 0;
