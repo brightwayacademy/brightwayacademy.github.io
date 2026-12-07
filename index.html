@@ -659,6 +659,10 @@ header{z-index:20}
     <div class="band alt"><div class="wrap">
     <h2>School management</h2>
     <div class="pgrid" id="mgmt"></div>
+    <h2 style="margin-top:40px">Heads of Department (HODs)</h2>
+    <div class="pgrid" id="hods"></div>
+    <h2 style="margin-top:40px">Facilitators</h2>
+    <div class="pgrid" id="facs"></div>
   </div></div>
 </section>
 
@@ -794,9 +798,24 @@ const mgmt=[
  {name:"",role:"Executive Director",photo:"staff-executive-director",d:"Chief administrative officer: represents the school, ensures compliance and reports to parents."},
  {name:"",role:"Principal",photo:"staff-principal",d:"Leads teaching and learning, learner welfare and discipline."},
  {name:"",role:"Deputy Principal",photo:"staff-deputy-principal",d:"Supports daily operations, safeguarding and oversight of departments."},
- {name:"",role:"Head of Primary",photo:"staff-head-primary",d:"Leads ECD and Grades 1 to 7."},
- {name:"",role:"Head of Secondary",photo:"staff-head-secondary",d:"Leads Forms 1 to 6."},
+ {name:"",ini:"HH",role:"Head of High School",photo:"staff-head-high-school",d:"Leads Forms 1 to 6."},
+ {name:"",ini:"HP",role:"Head of Primary School",photo:"staff-head-primary-school",d:"Leads ECD and Grades 1 to 7."},
  {name:"",role:"Finance Officer (Bursar)",photo:"staff-bursar",d:"Manages accounts, fees and budgets under the Executive Director."}
+];
+const hods=[
+ {name:"",ini:"AR",role:"HOD, Arts",photo:"staff-hod-arts",d:"Heads the Arts Department: plans the curriculum, supports facilitators and tracks learner progress."},
+ {name:"",ini:"SS",role:"HOD, Social Sciences",photo:"staff-hod-social-sciences",d:"Heads the Social Sciences Department: plans the curriculum, supports facilitators and tracks learner progress."},
+ {name:"",ini:"NS",role:"HOD, Natural Sciences",photo:"staff-hod-natural-sciences",d:"Heads the Natural Sciences Department: plans the curriculum, supports facilitators and tracks learner progress."},
+ {name:"",ini:"CO",role:"HOD, Commercials",photo:"staff-hod-commercials",d:"Heads the Commercials Department: plans the curriculum, supports facilitators and tracks learner progress."},
+ {name:"",ini:"CA",role:"HOD, Creative Art and Design",photo:"staff-hod-creative-art-design",d:"Heads the Creative Art and Design Department: plans the curriculum, supports facilitators and tracks learner progress."},
+ {name:"",ini:"LA",role:"HOD, Languages",photo:"staff-hod-languages",d:"Heads the Languages Department: plans the curriculum, supports facilitators and tracks learner progress."}
+];
+const facilitators=[
+ {name:"",role:"Facilitator",photo:"staff-facilitator-1",d:"Teaches and guides learners in class and in co-curricular activities."},
+ {name:"",role:"Facilitator",photo:"staff-facilitator-2",d:"Teaches and guides learners in class and in co-curricular activities."},
+ {name:"",role:"Facilitator",photo:"staff-facilitator-3",d:"Teaches and guides learners in class and in co-curricular activities."},
+ {name:"",role:"Facilitator",photo:"staff-facilitator-4",d:"Teaches and guides learners in class and in co-curricular activities."},
+ {name:"",role:"Facilitator",photo:"staff-facilitator-5",d:"Teaches and guides learners in class and in co-curricular activities."}
 ];
 const activities=["Soccer","Volleyball","Athletics","Netball","Tennis","Handball","Swimming","Drama","Debate","Public Speaking","Quiz","Music"];
 const news=[
@@ -856,8 +875,8 @@ const two=(id,arr)=>{$(id).innerHTML=arr.map(o=>`<div class="card"><h3>${esc(o[0
 two("committees",committees);two("pubs",pubs);
 const initials0=t=>t.replace(/\(.*?\)/g,"").split(/\s+/).filter(w=>/^[A-Z]/.test(w));
 const initials=t=>{const w=initials0(t);return w.length>1?w[0][0]+w[w.length-1][0]:(w[0]||"")[0]||""};
-const pcard=p=>`<div class="pcard"><div class="pic"><span>${esc(initials(p.name||p.role))}</span><img alt="${esc(p.name||p.role)}" data-src="${esc(p.photo)}"></div><h3>${esc(p.name||p.role)}</h3>${p.name?`<small>${esc(p.role)}</small>`:""}${p.d?`<p>${esc(p.d)}</p>`:""}</div>`;
-$("mgmt").innerHTML=mgmt.map(pcard).join("");
+const pcard=p=>`<div class="pcard"><div class="pic"><span>${esc(p.name?initials(p.name):(p.ini||initials(p.role)))}</span><img alt="${esc(p.name||p.role)}" data-src="${esc(p.photo)}"></div><h3>${esc(p.name||p.role)}</h3>${p.name?`<small>${esc(p.role)}</small>`:""}${p.d?`<p>${esc(p.d)}</p>`:""}</div>`;
+$("mgmt").innerHTML=mgmt.map(pcard).join("");$("hods").innerHTML=hods.map(pcard).join("");$("facs").innerHTML=facilitators.map(pcard).join("");
 document.querySelectorAll("img[data-logo]").forEach(img=>{img.dataset.src=img.dataset.logo});
 document.querySelectorAll(".pic img, img[data-logo]").forEach(img=>{const exts=img.dataset.logo?["png","svg","jpg","jpeg","webp","PNG","JPG"]:["jpg","jpeg","png","JPG","JPEG","PNG"];let i=0;img.addEventListener("error",()=>{i++;if(i<exts.length)img.src=img.dataset.src+"."+exts[i];else img.remove()});img.src=img.dataset.src+"."+exts[0]});
 $("plan").innerHTML=plan.map(o=>`<li><b>${esc(o[0])}.</b> ${esc(o[1])}</li>`).join("");
