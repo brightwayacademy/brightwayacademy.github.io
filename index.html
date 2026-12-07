@@ -73,10 +73,10 @@ header .top{display:flex;align-items:center;gap:14px;min-height:70px}
   </div>
   <nav class="mainnav" aria-label="Main"><div class="wrap"><ul class="menu" id="menu">
     <li><a href="#about">About</a><ul><li><a href="#about-glance">Brightway Academy at a glance</a></li><li><a href="#governance">Governance</a></li><li><a href="#strategic-plan">Strategic Plan</a></li><li><a href="#policies">Policies and Reports</a></li></ul></li>
-    <li><a href="#admissions">Admissions</a><ul><li><a href="#admissions">Admissions overview</a></li><li><a href="#application-form">Application Form</a></li><li><a href="#apply-online">Apply Online</a></li></ul></li>
+    <li><a href="#admissions">Admissions</a><ul><li><a href="#application-form">Application Form</a></li><li><a href="#apply-online">Apply Online</a></li></ul></li>
     <li><a href="#academics">Academic Departments</a><ul><li><a href="#academics">All departments</a></li><li><a href="#dept-arts">Arts</a></li><li><a href="#dept-social-sciences">Social Sciences</a></li><li><a href="#dept-natural-sciences">Natural Sciences</a></li><li><a href="#dept-commercials">Commercials</a></li><li><a href="#dept-creative">Creative Art and Design</a></li><li><a href="#dept-languages">Languages</a></li></ul></li>
     <li><a href="#e-learning">E-Learning Portal</a></li>
-    <li><a href="#education-5">Education 5.0</a><ul><li><a href="#education-5">Education 5.0 overview</a></li><li><a href="#research-innovation">Research and Innovation</a></li><li><a href="#community-service">Community Service</a></li><li><a href="#production-unit">Industrialisation / Production Unit</a></li><li><a href="#technovation-hub">Technovation Hub</a></li></ul></li>
+    <li><a href="#education-5">Education 5.0</a><ul><li><a href="#education-5">Education 5.0 at a glance</a></li><li><a href="#research-innovation">Research and Innovation</a></li><li><a href="#community-service">Community Service</a></li><li><a href="#production-unit">Industrialisation / Production Unit</a></li><li><a href="#technovation-hub">Technovation Hub</a></li></ul></li>
     <li><a href="#news">News and Events</a></li>
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#staff">Staff / Leadership</a></li>
@@ -280,8 +280,7 @@ details p,details li{color:var(--soft)}
 </section>
 
 <!-- ADMISSIONS -->
-<section class="page" id="admissions" aria-label="Admissions" data-ov="all">
-  <div class="ph"><div class="wrap"><h1>Admissions</h1><p>Admission is open to all learners who meet the age and academic requirements set by the Ministry of Primary and Secondary Education, without discrimination.</p></div></div>
+<section class="page" id="admissions" aria-label="Admissions">
   <div class="band" id="application-form"><div class="wrap split">
     <div>
       <h2>Application form</h2>
@@ -367,8 +366,7 @@ details p,details li{color:var(--soft)}
 
 <!-- ACADEMICS -->
 <section class="page" id="academics" aria-label="Academic Departments" data-ov="all">
-  <div class="ph"><div class="wrap"><h1>Academic departments</h1><p>Six departments deliver the national curriculum from ECD to Form 6, with ZIMSEC, Cambridge International and HEXCO pathways and a strong focus on STEM.</p></div></div>
-  <div class="band"><div class="wrap"><div class="grid3" id="depts" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))"></div><p class="note" style="margin-top:14px">Subjects are offered as staffing and learner demand allow.</p></div></div>
+  <div class="band"><div class="wrap"><h2 class="ovonly">Academic departments</h2><p class="ovonly" style="max-width:760px">Six departments deliver the national curriculum from ECD to Form 6, with ZIMSEC, Cambridge International and HEXCO pathways and a strong focus on STEM.</p><div class="grid3" id="depts" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))"></div><p class="note" style="margin-top:14px">Subjects are offered as staffing and learner demand allow.</p></div></div>
   <div class="band alt"><div class="wrap split">
     <div><h2>Language policy</h2><p>English is the primary medium of instruction. Tonga, Ndebele and Shona are taught and used to support learning, and Sign Language is compulsory for every learner, whatever their hearing. A third language such as Swahili, French, German, Mandarin, Portuguese or Russian may be introduced when there is enough demand.</p></div>
     <div><h2>Standards</h2><ul class="ticks">
@@ -394,8 +392,17 @@ details p,details li{color:var(--soft)}
 </section>
 
 <!-- EDUCATION 5.0 -->
-<section class="page" id="education-5" aria-label="Education 5.0" data-ov="all">
-  <div class="ph"><div class="wrap"><h1>Heritage-Based Education 5.0</h1><p>Learning that values indigenous knowledge, local languages and cultural identity, and equips learners with practical, entrepreneurial and problem-solving skills.</p></div></div>
+<section class="page" id="education-5" aria-label="Education 5.0">
+  <div class="band"><div class="wrap">
+    <h2>Heritage-Based Education 5.0 at a glance</h2>
+    <p style="max-width:780px">Learning that values indigenous knowledge, local languages and cultural identity, and equips learners with practical, entrepreneurial and problem-solving skills.</p>
+    <div class="grid4" style="margin-top:20px">
+      <a class="card" href="#research-innovation" style="text-decoration:none"><span class="pillh">Research and Innovation</span><p>Learners investigate real problems in Binga and present what they find.</p></a>
+      <a class="card" href="#community-service" style="text-decoration:none"><span class="pillh">Community Service</span><p>Social responsibility programmes and support for community development.</p></a>
+      <a class="card" href="#production-unit" style="text-decoration:none"><span class="pillh">Production Unit</span><p>Making and selling real products, with a focus on entrepreneurship.</p></a>
+      <a class="card" href="#technovation-hub" style="text-decoration:none"><span class="pillh">Technovation Hub</span><p>Robotics, coding and technical graphics for designing solutions.</p></a>
+    </div>
+  </div></div>
   <div class="band" id="research-innovation"><div class="wrap split">
     <div><span class="pillh">Research and Innovation</span><h2>Learners who ask questions and test answers</h2></div>
     <div><p>Learners investigate real problems in Binga, from water and farming to energy and language, and present what they find. Teachers model research and innovation as part of their own professional development.</p></div>
@@ -720,9 +727,10 @@ const show=()=>{const h=location.hash.slice(1);const id=pages.includes(h)?h:(par
  const top=[...menu.querySelectorAll(":scope>li")].find(li=>li.firstElementChild.getAttribute("href")==="#"+cur);
  const subs=top?[...top.querySelectorAll(":scope>ul a")].filter(x=>x.getAttribute("href")!=="#"+cur):[];
  const sn=$("subnav"),si=$("subnavIn");
- if(subs.length&&cur!=="about"){si.innerHTML="";const all=document.createElement("a");all.href="#"+cur;all.textContent="Overview";if(h===cur||!h)all.className="on";si.append(all);subs.forEach(x=>{const a=document.createElement("a");a.href=x.getAttribute("href");a.textContent=x.textContent;if(a.getAttribute("href")==="#"+h)a.className="on";si.append(a)});sn.hidden=false}else sn.hidden=true;
+ if(false){si.innerHTML="";const all=document.createElement("a");all.href="#"+cur;all.textContent="Overview";if(h===cur||!h)all.className="on";si.append(all);subs.forEach(x=>{const a=document.createElement("a");a.href=x.getAttribute("href");a.textContent=x.textContent;if(a.getAttribute("href")==="#"+h)a.className="on";si.append(a)});sn.hidden=false}else sn.hidden=true;
  if(id==="about"){closeDrops();window.scrollTo(0,0);flickTo(sub0(h)||"about-glance");return}
 closeDrops();
+ if(id==="admissions"&&!parent[h]){location.replace("#application-form");return}
  const page=$(id),sub=parent[h]?h:null,isDept=!!sub&&sub.startsWith("dept-");
  const bands=[...page.querySelectorAll(":scope>.band")];
  const tabOf=b=>parent[b.id]?b.id:"";
@@ -730,6 +738,7 @@ closeDrops();
  bands.forEach(b=>{const t=tabOf(b);b.hidden=asTab?(isDept?!b.querySelector("#depts"):t!==sub):(page.dataset.ov==="all"?false:!!t)});
  document.querySelectorAll("#depts>.card").forEach(c=>c.hidden=isDept&&c.id!==sub);
  $("depts").classList.toggle("solo",isDept);
+ page.querySelectorAll(".ovonly").forEach(x=>x.hidden=!!asTab);
  page.querySelectorAll(".band h2").forEach(x=>x.hidden=false);
  const h1=page.querySelector(".ph h1"),pp=page.querySelector(".ph p");
  if(h1){if(!h1.dataset.t)h1.dataset.t=h1.textContent;const lk=menu.querySelector(`ul a[href="#${sub}"]`);h1.textContent=asTab&&lk?lk.textContent:h1.dataset.t;if(pp)pp.hidden=!!(asTab&&lk);if(asTab&&lk)page.querySelectorAll(".band:not([hidden]) h2").forEach(x=>{if(x.textContent.trim().toLowerCase()===lk.textContent.trim().toLowerCase())x.hidden=true})}
