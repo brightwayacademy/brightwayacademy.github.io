@@ -86,7 +86,7 @@ header .top{position:relative;z-index:1;display:flex;align-items:center;gap:14px
     <li><a href="#e-learning">E-Learning Portal</a></li>
     <li><a href="#education-5">Education 5.0</a><ul><li><a href="#education-5">Education 5.0 at a glance</a></li><li><a href="#research-innovation">Research and Innovation</a></li><li><a href="#community-service">Community Service</a></li><li><a href="#production-unit">Industrialisation / Production Unit</a></li><li><a href="#technovation-hub">Technovation Hub</a></li></ul></li>
     <li><a href="#news">News and Events</a></li>
-    <li><a href="#library">Library</a><ul><li class="msub"><button type="button" class="msubbtn" data-sub aria-expanded="false">Library Website</button><ul><li><a href="#library-rules">Rules &amp; Regulations</a></li><li><a href="#library-access">Access &amp; Membership</a></li><li><a href="#library-papers">Past Examination Papers</a></li></ul></li><li><a href="#gallery">Gallery</a></li></ul></li>
+    <li class="libdd"><a href="#library">Library</a><ul><li class="msub"><button type="button" class="msubbtn" data-sub aria-expanded="false">Library Website</button><ul><li><a href="#library-rules">Rules &amp; Regulations</a></li><li><a href="#library-access">Access &amp; Membership</a></li><li><a href="#library-papers">Past Examination Papers</a></li></ul></li><li><a href="#gallery">Gallery</a></li></ul></li>
     <li><a href="#staff">Staff / Leadership</a></li>
     <li><a href="#contact">Contact Us</a></li>
   </ul></div></nav>
@@ -365,11 +365,13 @@ header{z-index:20}
 .nbody{padding:18px 20px 20px}.npost .ldel{display:block}.nmore{display:block;margin-top:6px}.nmeta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.nmeta time{font-size:13.5px;color:var(--soft)}
 .ntext{white-space:pre-line}.ntext.clamp{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .nform{max-width:760px;margin:0 auto 28px;border-radius:16px}.nform select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
-.menu ul ul{position:static!important;display:none;box-shadow:none!important;border:0!important;border-left:2px solid var(--line)!important;border-radius:0!important;margin:2px 0 4px 14px;padding:0 0 0 6px!important;min-width:0;background:transparent!important;max-height:none!important}
-.menu li.msub.open2>ul{display:block}@media(hover:hover) and (min-width:901px){.menu li.msub:hover>ul{display:block}}
-.msubbtn{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:14.5px;color:inherit;cursor:pointer;text-align:left;white-space:nowrap}
-.msubbtn::after{content:"";border:4.5px solid transparent;border-left:5px solid currentColor;border-right:0}.msub.open2>.msubbtn::after{transform:rotate(90deg)}
-.msubbtn:hover{background:var(--bg)}@media(max-width:900px){.msubbtn{font-size:16px;padding:12px 16px}}
+.menu ul ul{position:absolute!important;display:none;left:100%;top:-8px;right:auto!important;margin-left:6px;min-width:250px;padding:8px!important;background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:12px!important;box-shadow:0 10px 24px rgba(0,0,0,.18)!important;max-height:none!important;overflow:visible!important;z-index:7}
+.menu li.msub{position:relative}.menu li.msub.open2>ul{display:block}@media(hover:hover) and (min-width:901px){.menu li.msub:hover>ul{display:block}}
+.msubbtn{display:flex;width:100%;justify-content:space-between;align-items:center;gap:14px;padding:9px 12px;border:0;border-radius:8px;background:transparent;font:inherit;font-size:14.5px;color:inherit;cursor:pointer;text-align:left;white-space:nowrap}
+.msubbtn::after{content:"";border:5px solid transparent;border-left:6px solid currentColor;border-right:0}
+.msubbtn:hover,.msub.open2>.msubbtn{background:var(--bg)}
+@media(min-width:901px){.menu li.libdd>ul{left:auto;right:0}}
+@media(max-width:900px){.menu li.libdd>ul{overflow:visible;max-height:none}.msubbtn{font-size:16px;padding:12px 16px}.menu li.msub{position:static}.menu ul ul{left:12px!important;right:12px!important;top:calc(100% + 6px);margin-left:0;min-width:0}}
 .librules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:14px}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
