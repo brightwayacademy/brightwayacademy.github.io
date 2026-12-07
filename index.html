@@ -246,6 +246,11 @@ form[hidden]{display:none!important}
 .ptabs button{font:600 15.5px Poppins,sans-serif;padding:14px;min-height:50px;border:0;background:transparent;color:var(--soft);cursor:pointer;border-bottom:3px solid transparent}
 .ptabs button.on{color:var(--ink);background:var(--paper);border-bottom-color:var(--maroon)}
 .pwrap .f{border-radius:0 0 16px 16px}
+.emenu{position:relative}
+.eopts{position:absolute;left:0;top:calc(100% + 6px);z-index:6;min-width:230px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.15);padding:6px}
+.eopts[hidden]{display:none}
+.eopts a,.eopts button{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:8px;border:0;background:none;font:500 15px Poppins,sans-serif;color:var(--ink);text-decoration:none;cursor:pointer}
+.eopts a:hover,.eopts button:hover{background:var(--bg)}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
 
@@ -622,15 +627,23 @@ form[hidden]{display:none!important}
   <div class="band"><div class="wrap split">
     <div style="display:grid;gap:16px">
       <div class="card"><h3>Address</h3><p>Brightway Academy<br>Number 1024, Silyambembe Suburb<br>Binga, Zimbabwe</p></div>
-      <div class="card"><h3>Phone and email</h3><p style="line-height:1.9;color:var(--ink)"><b>Calls:</b> <a href="tel:+263775048650" style="display:inline;padding:0">+263 77 504 8650</a> / <a href="tel:+263713664159" style="display:inline;padding:0">+263 71 366 4159</a><br><b>WhatsApp:</b> <a href="https://wa.me/263713664159" style="display:inline;padding:0">+263 71 366 4159</a><br><b>Email:</b> <a href="mailto:brightwayacademy2026@gmail.com" style="display:inline;padding:0;overflow-wrap:anywhere">brightwayacademy2026@gmail.com</a></p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn red" href="https://wa.me/263713664159">WhatsApp us</a><a class="btn line" href="mailto:brightwayacademy2026@gmail.com">Email</a></div></div>
+      <div class="card"><h3>Phone and email</h3><p style="line-height:1.9;color:var(--ink)"><b>Calls:</b> <a href="tel:+263775048650" style="display:inline;padding:0">+263 77 504 8650</a> / <a href="tel:+263713664159" style="display:inline;padding:0">+263 71 366 4159</a><br><b>WhatsApp:</b> <a href="https://wa.me/263713664159" style="display:inline;padding:0">+263 71 366 4159</a><br><b>Email:</b> <a href="mailto:brightwayacademy2026@gmail.com" style="display:inline;padding:0;overflow-wrap:anywhere">brightwayacademy2026@gmail.com</a></p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="btn red" href="https://wa.me/263713664159">WhatsApp us</a><div class="emenu"><button type="button" class="btn line" id="emailBtn" aria-expanded="false" aria-controls="emailOpts">Email</button>
+        <div class="eopts" id="emailOpts" hidden>
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=brightwayacademy2026@gmail.com&amp;su=Enquiry%20to%20Brightway%20Academy" target="_blank" rel="noopener">Open in Gmail</a>
+          <a href="mailto:brightwayacademy2026@gmail.com?subject=Enquiry%20to%20Brightway%20Academy">Open my email app</a>
+          <button type="button" id="emailCopy">Copy email address</button>
+        </div></div></div></div>
       <div class="card"><h3>Office hours</h3><p>Monday to Friday, 07:30 to 17:00</p></div>
     </div>
     <form class="f" id="enqForm" novalidate>
-      <h3>Send an enquiry</h3>
-      <label for="eName">Your name<input id="eName" required></label>
-      <label for="ePhone">Phone or WhatsApp<input id="ePhone" inputmode="tel"></label>
-      <label for="eMsg">Your message<textarea id="eMsg" rows="5" required></textarea></label>
-      <button class="btn red" type="submit">Prepare my message</button>
+      <h3>Send us an email</h3>
+      <p class="note" style="margin:0">Write to the Academy directly from this page. You don't need an email app.</p>
+      <label for="eName">Your name *<input id="eName" required autocomplete="name"></label>
+      <div class="two"><label for="eMail">Your email *<input id="eMail" type="email" required autocomplete="email"></label><label for="ePhone">Phone or WhatsApp<input id="ePhone" inputmode="tel" autocomplete="tel"></label></div>
+      <label for="eSubj">Subject<input id="eSubj" placeholder="For example: Form 1 places for 2027"></label>
+      <label for="eMsg">Your message *<textarea id="eMsg" rows="6" required></textarea></label>
+      <input type="text" id="eHoney" tabindex="-1" autocomplete="off" style="display:none">
+      <button class="btn red" type="submit" id="eBtn">Send message</button>
       <div class="ok" id="enqOk" role="status"></div>
     </form>
   </div></div>
@@ -793,9 +806,29 @@ const done=(box,subj,text,msg)=>{box.innerHTML="";const p=document.createElement
   $("aSubj").value="Admission application: "+val("aFirst")+" "+val("aSur");
   box.className="ok on";box.textContent="Sending your application and documents. This can take up to a minute on mobile data. Please keep this page open.";btn.textContent="Sending… please wait";btn.style.opacity=".7";btn.style.pointerEvents="none";});
 }
-$("enqForm").addEventListener("submit",e=>{e.preventDefault();const box=$("enqOk");
- if(!val("eName")||!val("eMsg")){box.textContent="Please enter your name and a message.";box.classList.add("on");return}
- done(box,"Enquiry from "+val("eName"),`Enquiry from ${val("eName")} (${val("ePhone")}):\n${val("eMsg")}`,"Your message is ready. Send it by WhatsApp or email.")});
+$("enqForm").addEventListener("submit",async e=>{e.preventDefault();const box=$("enqOk"),btn=$("eBtn");
+ const err=m=>{box.textContent=m;box.className="ok on err"};
+ if(!val("eName")||!val("eMsg")||!val("eMail"))return err("Please enter your name, your email and a message.");
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("eMail")))return err("Please check your email address. We need it to reply to you.");
+ if($("eHoney").value)return;
+ const subj=val("eSubj")||"Enquiry from "+val("eName");
+ btn.disabled=true;btn.textContent="Sending…";box.className="ok on";box.textContent="Sending your message…";
+ try{
+  const fd=new FormData();Object.entries({_subject:"Website enquiry: "+subj,_template:"table",_replyto:val("eMail"),_captcha:"false",Name:val("eName"),Email:val("eMail"),Phone:val("ePhone"),Subject:subj,Message:val("eMsg")}).forEach(([k,v])=>fd.append(k,v));
+  const r=await fetch("https://formsubmit.co/ajax/brightwayacademy2026@gmail.com",{method:"POST",headers:{"Accept":"application/json"},body:fd});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||String(j.success)==="false")throw new Error(j.message||"failed");
+  $("enqForm").reset();box.className="ok on";box.textContent="Thank you, your message has been sent to Brightway Academy. We will reply to "+(j&&j.email?j.email:"your email")+" as soon as possible.";
+ }catch(x){
+  box.className="ok on err";box.innerHTML="";const p=document.createElement("p");p.textContent="We couldn't send your message from this page just now. Please send it another way:";
+  const t=`From: ${val("eName")} (${val("eMail")}, ${val("ePhone")})\n\n${val("eMsg")}`;
+  const r=document.createElement("div");r.style.cssText="display:flex;gap:10px;flex-wrap:wrap";
+  const g=document.createElement("a");g.className="btn red";g.target="_blank";g.rel="noopener";g.textContent="Send with Gmail";g.href="https://mail.google.com/mail/?view=cm&fs=1&to=brightwayacademy2026@gmail.com&su="+encodeURIComponent(subj)+"&body="+encodeURIComponent(t);
+  const m=document.createElement("a");m.className="btn line";m.textContent="Use my email app";m.href=mail(subj,t);
+  const w=document.createElement("a");w.className="btn line";w.textContent="Send on WhatsApp";w.href=wa(t);
+  r.append(g,m,w);box.append(p,r);
+ }
+ btn.disabled=false;btn.textContent="Send message";});
 const pshow=(w,which)=>{w.querySelectorAll("form[data-pf]").forEach(f=>f.hidden=f.dataset.pf!==which);w.querySelectorAll(".ptabs button").forEach(b=>b.classList.toggle("on",b.dataset.ptab===which));const f=w.querySelector(`form[data-pf="${which}"]`);const i=f&&f.querySelector("input");if(i)i.focus({preventScroll:true})};
 document.querySelectorAll(".pwrap").forEach(w=>{w.addEventListener("click",e=>{const t=e.target.closest("[data-ptab],[data-reset],[data-back]");if(!t)return;e.preventDefault();pshow(w,t.dataset.ptab||(t.hasAttribute("data-reset")?"reset":"in"))})});
 document.querySelectorAll("form.signup").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();const box=f.querySelector(".ok"),ins=[...f.querySelectorAll("input")],v=ins.map(i=>i.value.trim());
@@ -811,6 +844,10 @@ document.querySelectorAll("form.reset").forEach(f=>f.addEventListener("submit",e
 document.querySelectorAll("form[data-portal]").forEach(f=>f.addEventListener("submit",e=>{e.preventDefault();const b=f.querySelector(".ok");b.textContent="The online portal opens once the school's records system is connected. For now, contact the office on WhatsApp or by email.";b.classList.add("on")}));
 
 const menu=$("menu");
+{const eb=$("emailBtn"),eo=$("emailOpts");if(eb){eb.addEventListener("click",e=>{e.stopPropagation();eo.hidden=!eo.hidden;eb.setAttribute("aria-expanded",!eo.hidden)});
+ document.addEventListener("click",e=>{if(!eo.contains(e.target)&&e.target!==eb){eo.hidden=true;eb.setAttribute("aria-expanded","false")}});
+ eo.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{eo.hidden=true}));
+ $("emailCopy").addEventListener("click",async()=>{const t="brightwayacademy2026@gmail.com";let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const x=document.createElement("textarea");x.value=t;document.body.append(x);x.select();ok=document.execCommand("copy");x.remove()}catch(e2){}}$("emailCopy").textContent=ok?"Copied!":"brightwayacademy2026@gmail.com";setTimeout(()=>{$("emailCopy").textContent="Copy email address";eo.hidden=true},1800)})}}
 const flick=$("flick"),slides=[...flick.children];
 const sub0=h=>slides.some(s=>s.id===h)?h:"";
 const flickTo=id=>{slides.forEach(x=>x.hidden=x.id!==id)};
