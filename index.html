@@ -342,7 +342,7 @@ header{z-index:20}
 @media(max-width:900px){.art use.t{opacity:.14}.art use.m{opacity:.1}}
 :root[data-theme=dark] .art use.t{stroke:#3cb8d0;opacity:.22}
 .admbar{background:#fff7d6;border-bottom:2px solid #c9a227}.admbar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px;font-size:14px}.admbar span[id^=admin-]{display:contents}.admbar [hidden]{display:none!important}.admbar input{flex:1 1 200px;padding:8px 10px;border:1px solid #c9c5b0;border-radius:8px;font:inherit}
-.admlink{color:inherit;opacity:.7}.adm{display:grid;gap:8px;margin-top:12px}.admn{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;text-align:center}
+.admlink{color:inherit;opacity:.7}.adm{display:grid;gap:8px;margin-top:12px}.admn{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;text-align:center}.admd{text-align:left;resize:vertical}
 .admb{display:inline-block;cursor:pointer;padding:8px 14px;border-radius:99px;border:0;background:var(--navy);color:#fff;font:inherit;font-size:13.5px;font-weight:600;text-align:center}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
@@ -423,6 +423,8 @@ header{z-index:20}
       <div class="slide" id="governance">
         <h2>Governance</h2>
         <div class="grid4" id="gov"></div>
+        <h3 style="margin-top:28px">Board of Directors</h3>
+        <div class="pgrid" id="board"></div>
         <h3 style="margin-top:28px">Committees</h3>
         <div class="grid4" id="committees"></div>
       </div>
@@ -803,6 +805,11 @@ const mgmt=[
  {name:"",ini:"DP",role:"Deputy Principal – Head, Primary School",photo:"staff-deputy-principal",d:"Deputises the Principal and leads the Primary School (ECD and Grades 1 to 7)."},
  {name:"",role:"Finance Officer (Bursar)",photo:"staff-bursar"}
 ];
+const board=[
+ {name:"",ini:"D",role:"Director",photo:"board-director-1",d:""},
+ {name:"",ini:"D",role:"Director",photo:"board-director-2",d:""},
+ {name:"",ini:"D",role:"Director",photo:"board-director-3",d:""}
+];
 const hods=[
  {name:"",ini:"AR",role:"HOD, Arts",photo:"staff-hod-arts"},
  {name:"",ini:"SS",role:"HOD, Social Sciences",photo:"staff-hod-social-sciences"},
@@ -876,17 +883,17 @@ const two=(id,arr)=>{$(id).innerHTML=arr.map(o=>`<div class="card"><h3>${esc(o[0
 two("committees",committees);two("pubs",pubs);
 const initials0=t=>t.replace(/\(.*?\)/g,"").split(/\s+/).filter(w=>/^[A-Z]/.test(w));
 const initials=t=>{const w=initials0(t);return w.length>1?w[0][0]+w[w.length-1][0]:(w[0]||"")[0]||""};
-const SD={names:{},v:{}};const PREV={};const ADMIN=/[?&]admin\b/.test(location.search);const REPO="brightwayacademy/brightwayacademy.github.io";
-const pcard=p0=>{const p={...p0,name:SD.names[p0.photo]??p0.name};const v=SD.v[p.photo];
-return `<div class="pcard" data-k="${esc(p.photo)}"><div class="pic"><span>${esc(p.name?initials(p.name):(p.ini||initials(p.role)))}</span>${PREV[p.photo]?`<img alt="${esc(p.name||p.role)}" src="${PREV[p.photo]}">`:`<img alt="${esc(p.name||p.role)}" data-src="${esc(p.photo)}"${v?` data-v="${esc(v)}"`:""}>`}</div><h3>${esc(p.name||p.role)}</h3>${p.name?`<small>${esc(p.role)}</small>`:""}${p.d?`<p>${esc(p.d)}</p>`:""}${ADMIN?`<div class="adm"><label class="admb">Change photo<input type="file" accept="image/*" hidden data-photo="${esc(p.photo)}"></label><input class="admn" placeholder="Type full name" value="${esc(p.name||"")}" aria-label="Name for ${esc(p.role)}"><button type="button" class="admb" data-name="${esc(p.photo)}">Save name</button></div>`:""}</div>`};
+const SD={names:{},v:{},bios:{}};const PREV={};const ADMIN=/[?&]admin\b/.test(location.search);const REPO="brightwayacademy/brightwayacademy.github.io";
+const pcard=p0=>{const p={...p0,name:SD.names[p0.photo]??p0.name,d:SD.bios[p0.photo]??p0.d};const v=SD.v[p.photo];
+return `<div class="pcard" data-k="${esc(p.photo)}"><div class="pic"><span>${esc(p.name?initials(p.name):(p.ini||initials(p.role)))}</span>${PREV[p.photo]?`<img alt="${esc(p.name||p.role)}" src="${PREV[p.photo]}">`:`<img alt="${esc(p.name||p.role)}" data-src="${esc(p.photo)}"${v?` data-v="${esc(v)}"`:""}>`}</div><h3>${esc(p.name||p.role)}</h3>${p.name?`<small>${esc(p.role)}</small>`:""}${p.d?`<p>${esc(p.d)}</p>`:""}${ADMIN?`<div class="adm"><label class="admb">Change photo<input type="file" accept="image/*" hidden data-photo="${esc(p.photo)}"></label><input class="admn" placeholder="Type full name" value="${esc(p.name||"")}" aria-label="Name for ${esc(p.role)}"><textarea class="admn admd" rows="3" placeholder="Short profile (optional)" aria-label="Profile for ${esc(p.role)}">${esc(p.d||"")}</textarea><button type="button" class="admb" data-name="${esc(p.photo)}">Save name and profile</button></div>`:""}</div>`};
 function loadImg(img){const exts=img.dataset.logo?["png","svg","jpg","jpeg","webp","PNG","JPG"]:["jpg","jpeg","png","JPG","JPEG","PNG"];const q=img.dataset.v?"?v="+img.dataset.v:"";let i=0;img.addEventListener("error",()=>{i++;if(i<exts.length)img.src=img.dataset.src+"."+exts[i]+q;else img.remove()});img.src=img.dataset.src+"."+exts[0]+q}
-function drawStaff(){$("mgmt").innerHTML=mgmt.map(pcard).join("");$("hods").innerHTML=hods.map(pcard).join("");$("facs").innerHTML=facilitators.map(pcard).join("");document.querySelectorAll("#staff .pic img[data-src]").forEach(loadImg)}
+function drawStaff(){$("board").innerHTML=board.map(pcard).join("");$("mgmt").innerHTML=mgmt.map(pcard).join("");$("hods").innerHTML=hods.map(pcard).join("");$("facs").innerHTML=facilitators.map(pcard).join("");document.querySelectorAll(".pcard .pic img[data-src]").forEach(loadImg)}
 drawStaff();
-fetch("staff.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){Object.assign(SD.names,d.names||{});Object.assign(SD.v,d.v||{});drawStaff()}}).catch(()=>{});
+fetch("staff.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){Object.assign(SD.names,d.names||{});Object.assign(SD.v,d.v||{});Object.assign(SD.bios,d.bios||{});drawStaff()}}).catch(()=>{});
 if(ADMIN){
  const bar=document.createElement("div");bar.className="admbar";
- bar.innerHTML='<div class="wrap"><b>Staff photo editor</b><span id="admst">Checking...</span><span id="admin-unlock" hidden><input id="admpw" type="password" placeholder="Admin password" autocomplete="current-password"><button type="button" class="admb" id="admgo">Unlock</button></span><span id="admin-setup" hidden><input id="admtok" type="password" placeholder="GitHub key (ghp_... or github_pat_...)" autocomplete="off"><input id="admnew" type="password" placeholder="Choose an admin password (8+ characters)" autocomplete="new-password"><input id="admnew2" type="password" placeholder="Type the password again" autocomplete="new-password"><button type="button" class="admb" id="admset">Save</button></span><button type="button" class="admb" id="admchg">Change key or password</button><button type="button" class="admb" id="admout">Lock</button></div>';
- $("staff").prepend(bar);
+ bar.innerHTML='<div class="wrap"><b>Photo and profile editor</b><span id="admst">Checking...</span><span id="admin-unlock" hidden><input id="admpw" type="password" placeholder="Admin password" autocomplete="current-password"><button type="button" class="admb" id="admgo">Unlock</button></span><span id="admin-setup" hidden><input id="admtok" type="password" placeholder="GitHub key (ghp_... or github_pat_...)" autocomplete="off"><input id="admnew" type="password" placeholder="Choose an admin password (8+ characters)" autocomplete="new-password"><input id="admnew2" type="password" placeholder="Type the password again" autocomplete="new-password"><button type="button" class="admb" id="admset">Save</button></span><button type="button" class="admb" id="admchg">Change key or password</button><button type="button" class="admb" id="admout">Lock</button></div>';
+ document.querySelector("main").before(bar);
  const st=m=>{$("admst").textContent=m};
  let TOK="";try{TOK=sessionStorage.getItem("bwTok")||localStorage.getItem("bwTok")||""}catch(e){}
  const tok=()=>TOK;
@@ -894,7 +901,7 @@ if(ADMIN){
  async function kdf(pw,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
  let LOCK=null;
  const view=m=>{$("admin-unlock").hidden=m!=="unlock";$("admin-setup").hidden=m!=="setup";$("admout").hidden=m!=="ready";$("admchg").hidden=m==="setup"};
- const ready=()=>{view("ready");st("Unlocked. Tap Change photo on any card, or type a name and tap Save name.")};
+ const ready=()=>{view("ready");st("Unlocked. Go to Staff / Leadership or About → Governance. Tap Change photo on any card, or type a name and profile and tap Save.")};
  fetch("admin.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{LOCK=d;if(TOK)ready();else if(LOCK){view("unlock");st("Type the admin password to start.")}else{view("setup");st("First-time setup: paste the GitHub key and choose an admin password.")}});
  $("admgo").onclick=async()=>{try{st("Checking password...");const k=await kdf($("admpw").value,ub(LOCK.salt));const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(LOCK.iv)},k,ub(LOCK.data)));TOK=t;try{sessionStorage.setItem("bwTok",t)}catch(e){}$("admpw").value="";ready()}catch(e){st("Wrong password. Try again.")}};
  $("admpw").addEventListener("keydown",e=>{if(e.key==="Enter")$("admgo").click()});
@@ -906,11 +913,11 @@ if(ADMIN){
  async function putFile(path,b64,msg){let sha;const g=await gh(path+"?t="+Date.now());if(g.ok)sha=(await g.json()).sha;const r=await gh(path,"PUT",{message:msg,content:b64,sha});if(!r.ok){let m=r.status;try{m=(await r.json()).message}catch(e){}throw new Error(r.status==401?"The key is wrong or has expired.":r.status==403||r.status==404?"The key does not have permission to change this website.":m)}}
  const saveData=msg=>putFile("staff.json",btoa(unescape(encodeURIComponent(JSON.stringify(SD,null,1)))),msg);
  const shrink=f=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const m=600,sc=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);ok(c.toDataURL("image/jpeg",.85))};im.onerror=()=>no(new Error("That file is not a picture this browser can read."));im.src=URL.createObjectURL(f)});
- $("staff").addEventListener("change",async e=>{const inp=e.target.closest("input[data-photo]");if(!inp||!inp.files[0])return;const k=inp.dataset.photo;if(!tok()){st("Unlock first: type the admin password at the top.");return}
+ document.addEventListener("change",async e=>{const inp=e.target.closest("input[data-photo]");if(!inp||!inp.files[0])return;const k=inp.dataset.photo;if(!tok()){st("Unlock first: type the admin password at the top.");return}
   try{st("Uploading photo...");const url=await shrink(inp.files[0]);await putFile(k+".jpg",url.split(",")[1],"Update staff photo "+k);SD.v[k]=String(Date.now());await saveData("Update staff photo version "+k);
    PREV[k]=url;drawStaff();st("Photo saved. Visitors will see it within about two minutes.")}catch(err){st("Not saved: "+err.message)}inp.value=""});
- $("staff").addEventListener("click",async e=>{const b=e.target.closest("button[data-name]");if(!b)return;if(!tok()){st("Unlock first: type the admin password at the top.");return}const k=b.dataset.name;const v=b.parentElement.querySelector(".admn").value.trim();
-  try{st("Saving name...");if(v)SD.names[k]=v;else delete SD.names[k];await saveData("Update staff name "+k);drawStaff();st("Name saved. Visitors will see it within about two minutes.")}catch(err){st("Not saved: "+err.message)}});
+ document.addEventListener("click",async e=>{const b=e.target.closest("button[data-name]");if(!b)return;if(!tok()){st("Unlock first: type the admin password at the top.");return}const k=b.dataset.name;const v=b.parentElement.querySelector("input.admn").value.trim(),bio=b.parentElement.querySelector(".admd").value.trim();
+  try{st("Saving...");if(v)SD.names[k]=v;else delete SD.names[k];SD.bios[k]=bio;await saveData("Update name and profile "+k);drawStaff();st("Saved. Visitors will see it within about two minutes.")}catch(err){st("Not saved: "+err.message)}});
 }
 document.querySelectorAll("img[data-logo]").forEach(img=>{img.dataset.src=img.dataset.logo});
 document.querySelectorAll("img[data-logo]").forEach(img=>{const exts=img.dataset.logo?["png","svg","jpg","jpeg","webp","PNG","JPG"]:["jpg","jpeg","png","JPG","JPEG","PNG"];let i=0;img.addEventListener("error",()=>{i++;if(i<exts.length)img.src=img.dataset.src+"."+exts[i];else img.remove()});img.src=img.dataset.src+"."+exts[0]});
