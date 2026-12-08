@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="bw-build" content="b20261208160641">
+<meta name="bw-build" content="b20261208161424">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
@@ -1180,7 +1180,13 @@ closeDrops();
  if(h1){if(!h1.dataset.t)h1.dataset.t=h1.textContent;const lk=menu.querySelector(`ul a[href="#${sub}"]`);h1.textContent=asTab&&lk?lk.textContent:h1.dataset.t;if(pp)pp.hidden=!!(asTab&&lk);if(asTab&&lk)page.querySelectorAll(".band:not([hidden]) h2").forEach(x=>{if(x.textContent.trim().toLowerCase()===lk.textContent.trim().toLowerCase())x.hidden=true})}
  const go=()=>{const t=sub&&!asTab?$(sub):null;if(t)t.scrollIntoView();else window.scrollTo(0,0)};go();setTimeout(go,60)};
 window.addEventListener("load",()=>setTimeout(show,0));
+try{const nav=(performance.getEntriesByType("navigation")||[])[0];if(nav&&nav.type==="reload"&&!ADMIN&&location.hash){history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0)}}catch(e){}
 window.addEventListener("hashchange",show);show();
+(()=>{if(ADMIN)return;const LIMIT=15*60*1000;let last=Date.now();
+ ["pointerdown","keydown","scroll","touchstart","wheel"].forEach(ev=>addEventListener(ev,()=>{last=Date.now()},{passive:true}));
+ const home=()=>{last=Date.now();try{document.activeElement&&document.activeElement.blur()}catch(e){}if(location.hash){history.pushState(null,"",location.pathname+location.search);show()}scrollTo({top:0,behavior:"smooth"})};
+ setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()-last>LIMIT)home()},30000);
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-last>LIMIT)home()})})();
 }
 
 (()=>{let last=scrollY,tick=false;const hd=document.querySelector("header"),mn=document.getElementById("menu");
