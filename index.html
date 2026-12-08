@@ -321,6 +321,9 @@ header{z-index:20}
 @media(max-width:900px){.menu li.libdd>ul{overflow:visible;max-height:none}.msubbtn{font-size:16px;padding:12px 16px}.menu li.msub{position:static}.menu ul ul{left:12px!important;right:12px!important;top:calc(100% + 6px);margin-left:0;min-width:0}}
 .librules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:14px}
 @media(min-width:901px){.mainnav .wrap{max-width:1400px;padding-inline:clamp(10px,2vw,28px)}.menu{flex-wrap:nowrap;justify-content:center}}@media(min-width:901px) and (max-width:1280px){.menu>li>a{padding:12px 6px;font-size:13.5px}}@media(min-width:901px) and (max-width:1100px){.menu>li>a{padding:12px 4px;font-size:12.5px}}@media(min-width:901px) and (max-width:1010px){.menu{flex-wrap:wrap}}
+.pfilter{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:12px;margin:14px 0 16px}.pfilter label{display:grid;gap:6px;font-weight:600;font-size:14px}.pfilter select,.pfilter input{padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:400;background:#fff}
+@media(max-width:700px){.pfilter{grid-template-columns:1fr}}
+.plist{display:grid;gap:10px}.prow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px!important}.pinfo{display:grid;gap:3px}.pinfo .tag{justify-self:start}.pinfo small{color:var(--soft)}.pbtns{display:flex;flex-wrap:wrap;gap:8px}.pbtn{padding:8px 14px!important;font-size:14px!important;min-height:0!important}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
 
@@ -668,13 +671,17 @@ header{z-index:20}
   </div></div>
   <div class="band" id="library-papers"><div class="wrap">
     <h2>Past Examination Papers</h2>
-    <p style="max-width:780px">Past papers with marking schemes are kept in the library for revision. Learners can study them in the library or ask the librarian for copies.</p>
+    <p style="max-width:780px">Past papers with marking schemes are kept in the library for revision. Search below to open or download papers online, or study them in the library and ask the librarian for copies.</p>
     <div class="librules">
       <div class="card"><span class="pillh">ZIMSEC</span><p>Grade 7, O Level and A Level papers.</p></div>
       <div class="card"><span class="pillh">Cambridge</span><p>IGCSE, AS and A Level papers.</p></div>
       <div class="card"><span class="pillh">HEXCO</span><p>Papers for technical and vocational courses.</p></div>
     </div>
     <p class="note" style="margin-top:16px">To request a specific paper, contact the library by <a href="mailto:brightwayacademy2026@gmail.com?subject=Past%20paper%20request">email</a> or <a href="https://wa.me/263713664159">WhatsApp</a> with the subject, level and year.</p>
+    <h3 style="margin-top:30px">Find a past paper</h3>
+    <div id="papersAdmin"></div>
+    <div class="pfilter"><label>Exam board<select id="pfBoard"><option value="">All boards</option><option>ZIMSEC</option><option>Cambridge</option><option>HEXCO</option><option>School exam</option></select></label><label>Level<select id="pfLevel"><option value="">All levels</option></select></label><label>Subject<input id="pfSub" type="search" placeholder="Type a subject, e.g. Biology"></label></div>
+    <div id="papersList" class="plist"></div>
   </div></div>
 </section>
 
@@ -929,6 +936,13 @@ function newsCard(n){const y=ytId(n.video);const img=NPREV[n.id]||(n.img?n.img+"
 function drawNews(){const L=(NEWS||news).slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));$("newsFull").innerHTML=L.length?L.map(newsCard).join(""):'<p class="note">No news yet. Check back soon.</p>'}
 $("newsFull").addEventListener("click",e=>{const b=e.target.closest(".nmore");if(!b)return;const p=b.previousElementSibling;p.classList.toggle("clamp");b.textContent=p.classList.contains("clamp")?"Read more":"Show less"});
 drawNews();
+let PAPERS=[];
+function drawPapers(){const box=$("papersList");if(!box)return;const fb=$("pfBoard").value,fl=$("pfLevel").value,fq=$("pfSub").value.trim().toLowerCase();
+ const levels=[...new Set(PAPERS.filter(p=>!fb||p.board===fb).map(p=>p.level).filter(Boolean))].sort();const cur=fl;$("pfLevel").innerHTML='<option value="">All levels</option>'+levels.map(l=>`<option${l===cur?" selected":""}>${esc(l)}</option>`).join("");
+ const L=PAPERS.filter(p=>(!fb||p.board===fb)&&(!fl||p.level===fl)&&(!fq||(p.subject||"").toLowerCase().includes(fq))).sort((a,b)=>(a.board+a.level+a.subject).localeCompare(b.board+b.level+b.subject)||(b.year||"").localeCompare(a.year||""));
+ box.innerHTML=L.length?L.map(p=>`<div class="card prow"><div class="pinfo"><span class="tag">${esc(p.board)}</span><b>${esc(p.subject)}</b><small>${esc([p.level,p.year,p.paper].filter(Boolean).join(" · "))}</small></div><div class="pbtns"><a class="btn navy pbtn" href="${esc(p.file)}" target="_blank" rel="noopener">Question paper</a>${p.ms?`<a class="btn line pbtn" href="${esc(p.ms)}" target="_blank" rel="noopener">Marking scheme</a>`:""}${ADMIN?`<button type="button" class="admb ldel" data-pdel="${esc(p.id)}">Delete</button>`:""}</div></div>`).join(""):`<p class="note">${PAPERS.length?"No papers match your search.":"Past papers will appear here as the library adds them."}</p>`}
+["pfBoard","pfLevel"].forEach(i=>$(i).addEventListener("change",drawPapers));$("pfSub").addEventListener("input",drawPapers);
+fetch("papers.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.papers)){PAPERS=d.papers}drawPapers()}).catch(()=>drawPapers());
 fetch("news.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.posts)){NEWS=d.posts;drawNews()}}).catch(()=>{});
 const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const clsList=k=>{const c=SD.cls[k];return !c?[]:Array.isArray(c)?c:[{level:"",...c}]};
@@ -966,7 +980,7 @@ if(ADMIN){
  async function kdf(pw,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
  let LOCK=null;
  const view=m=>{$("admin-unlock").hidden=m!=="unlock";$("admin-setup").hidden=m!=="setup";$("admout").hidden=m!=="ready";$("admchg").hidden=m==="setup"};
- const ready=()=>{view("ready");st("Unlocked. Go to Staff / Leadership, About → Governance, E-Learning Portal or News and Events. Tap Change photo on any card, or type a name and profile and tap Save.")};
+ const ready=()=>{view("ready");st("Unlocked. Go to Staff / Leadership, About → Governance, E-Learning Portal, News and Events or Library → Past Examination Papers. Tap Change photo on any card, or type a name and profile and tap Save.")};
  fetch("admin.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{LOCK=d;if(TOK)ready();else if(LOCK){view("unlock");st("Type the admin password to start.")}else{view("setup");st("First-time setup: paste the GitHub key and choose an admin password.")}});
  $("admgo").onclick=async()=>{try{st("Checking password...");const k=await kdf($("admpw").value,ub(LOCK.salt));const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(LOCK.iv)},k,ub(LOCK.data)));TOK=t;try{sessionStorage.setItem("bwTok",t)}catch(e){}$("admpw").value="";ready()}catch(e){st("Wrong password. Try again.")}};
  $("admpw").addEventListener("keydown",e=>{if(e.key==="Enter")$("admgo").click()});
@@ -992,6 +1006,25 @@ if(ADMIN){
   const id="n"+Date.now();const p={id,type:$("nType").value,title,date:$("nDate").value,text:$("nText").value.trim(),video:vid};
   try{st("Publishing...");const f=$("nImg").files[0];if(f){const url=await shrink(f,1400);await putFile("news-"+id+".jpg",url.split(",")[1],"News photo "+id);p.img="news-"+id+".jpg";p.v=String(Date.now());NPREV[id]=url}
    NEWS=(NEWS||news.slice());NEWS.push(p);await saveNews("Add news post: "+title);$("nForm").reset();$("nDate").value=today;drawNews();st("Post published. Visitors will see it within about two minutes.")}catch(err){st("Not published: "+err.message)}});
+ $("papersAdmin").innerHTML=`<form class="f nform" id="pForm" novalidate><h3 style="margin:0">Add a past paper</h3><p class="note" style="margin:0">Only visible in admin mode. PDF files up to 20 MB.</p>
+  <div class="two"><label>Exam board<select id="paBoard"><option>ZIMSEC</option><option>Cambridge</option><option>HEXCO</option><option>School exam</option></select></label><label>Level<input id="paLevel" list="paLevels" placeholder="e.g. O Level"></label></div>
+  <datalist id="paLevels"><option value="Grade 7"><option value="O Level"><option value="A Level"><option value="IGCSE"><option value="AS Level"><option value="National Certificate"><option value="National Foundation Certificate"></datalist>
+  <div class="two"><label>Subject<input id="paSub" placeholder="e.g. Mathematics"></label><label>Year<input id="paYear" inputmode="numeric" placeholder="e.g. 2025"></label></div>
+  <label>Paper / session (optional)<input id="paPaper" placeholder="e.g. Paper 1, November"></label>
+  <div class="two"><label>Question paper (PDF)<input id="paFile" type="file" accept="application/pdf,image/*"></label><label>Marking scheme (optional)<input id="paMs" type="file" accept="application/pdf,image/*"></label></div>
+  <button class="btn red" type="submit">Upload paper</button></form>`;
+ const readB64=f=>new Promise((ok,no)=>{if(f.size>20*1024*1024){no(new Error("The file is larger than 20 MB."));return}const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=()=>no(new Error("Could not read the file."));r.readAsDataURL(f)});
+ const ext=f=>((f.name.match(/\.([a-z0-9]+)$/i)||[,"pdf"])[1]).toLowerCase();
+ const savePapers=msg=>putFile("papers.json",btoa(unescape(encodeURIComponent(JSON.stringify({papers:PAPERS},null,1)))),msg);
+ $("pForm").addEventListener("submit",async e=>{e.preventDefault();if(!tok()){st("Unlock first: type the admin password at the top.");return}
+  const sub=$("paSub").value.trim(),f=$("paFile").files[0],m=$("paMs").files[0];if(!sub){st("Type the subject.");$("paSub").focus();return}if(!f){st("Choose the question paper file.");return}
+  const id="p"+Date.now();const p={id,board:$("paBoard").value,level:$("paLevel").value.trim(),subject:sub,year:$("paYear").value.trim(),paper:$("paPaper").value.trim()};
+  try{st("Uploading question paper... please keep this page open.");p.file="paper-"+id+"."+ext(f);await putFile(p.file,await readB64(f),"Past paper "+sub);
+   if(m){st("Uploading marking scheme...");p.ms="paper-"+id+"-ms."+ext(m);await putFile(p.ms,await readB64(m),"Marking scheme "+sub)}
+   PAPERS.push(p);await savePapers("Add past paper: "+sub);$("pForm").reset();drawPapers();st("Paper uploaded. Visitors will see it within about two minutes.")}catch(err){st("Not uploaded: "+err.message)}});
+ $("papersList").addEventListener("click",async e=>{const b=e.target.closest("[data-pdel]");if(!b)return;if(!tok()){st("Unlock first: type the admin password at the top.");return}if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Tap again to delete";setTimeout(()=>{b.dataset.sure="";b.textContent="Delete"},4000);return}
+  try{st("Deleting...");PAPERS=PAPERS.filter(p=>p.id!==b.dataset.pdel);await savePapers("Delete past paper");drawPapers();st("Paper removed from the list.")}catch(err){st("Not deleted: "+err.message)}});
+
  const confirmDel=b=>{if(b.dataset.sure)return true;b.dataset.sure="1";b.textContent="Tap again to delete";setTimeout(()=>{delete b.dataset.sure;b.textContent="Delete this post"},4000);return false};
  $("newsFull").addEventListener("click",async e=>{const b=e.target.closest("[data-ndel]");if(!b)return;if(!tok()){st("Unlock first: type the admin password at the top.");return}if(!confirmDel(b))return;
   try{st("Deleting...");NEWS=(NEWS||news.slice()).filter(n=>n.id!==b.dataset.ndel);await saveNews("Delete news post");drawNews();st("Post deleted.")}catch(err){st("Not deleted: "+err.message)}});
