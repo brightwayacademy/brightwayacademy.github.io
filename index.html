@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="bw-build" content="b20261208185334">
+<meta name="bw-build" content="b20261208185732">
 <script>
 (function(){var PM=/^(www\.)?brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname);window.BW_PM=PM;if(!PM)return;
 document.write('<base href="/">');
@@ -337,6 +337,7 @@ header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
 .gsibox{min-height:44px;display:flex;align-items:center}.lerr{color:#8e1b2e}.lwho{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}.lwho small{display:block;color:var(--soft);font-size:13px}
 #lGate #authOut[hidden],#lGate #authIn[hidden]{display:none!important}
 .vclosed{opacity:.75}.vnone{max-width:720px}.vpast summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.btn-off{opacity:.45;cursor:not-allowed;pointer-events:none;filter:grayscale(.4)}#vacAdsBand[hidden]{display:none!important}.vadsband{padding-block:clamp(36px,5vw,72px)}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
 
@@ -746,13 +747,28 @@ header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
 
 <!-- VACANCIES -->
 <section class="page" id="vacancies" aria-label="Vacancies">
-  <div class="ph"><div class="wrap"><h1>Vacancies</h1><p>Brightway Academy is an equal opportunity employer. Join a centre of excellence committed to academic achievement, innovation, entrepreneurship and holistic learner development.</p></div></div>
+  <div class="ph"><div class="wrap"><h1>Call for qualified teachers</h1><p>Brightway Academy is an equal opportunity employer. Be part of a centre of excellence committed to academic achievement, innovation, entrepreneurship and holistic learner development.</p></div></div>
   <div class="band"><div class="wrap">
+    <div class="banner"><b>This call closed on 30 October 2026.</b> Only shortlisted candidates will be contacted.</div>
+    <h2>Subjects and areas of expertise</h2>
+    <div class="grid4" id="vacAreas"></div>
+  </div></div>
+  <div class="band alt"><div class="wrap split">
+    <div><h2>The ideal candidate</h2><ul class="list" id="ideal"></ul></div>
+    <div class="card" style="background:var(--bg)">
+      <h2>How to apply</h2>
+      <p>Send a cover letter with a reference line naming your subject or area of expertise, a detailed CV with three traceable referees, and certified copies of your academic and professional certificates and national ID.</p>
+      <p>Address your application to: <b>The Executive Director, Brightway Academy, Number 1024, Silyambembe Suburb, Binga.</b></p>
+      <span class="btn red btn-off" role="link" aria-disabled="true" data-form="https://forms.gle/r8PNLFV5RjsDBTFL8" title="Not accepting applications">Online application form</span>
+      <p class="note" style="margin:8px 0 0">Online applications are not being accepted at the moment.</p>
+      <p class="note" style="margin-top:12px">Application deadline: 30 October 2026</p>
+    </div>
+  </div></div>
+  <div class="vadsband" id="vacAdsBand" hidden><div class="wrap">
     <div id="vacAdmin"></div>
-    <h2>Current vacancies</h2>
+    <h2 id="vacHead">Current vacancies</h2>
     <div class="nfeed" id="vacList"></div>
     <div id="vacPast" style="margin-top:26px"></div>
-    <p class="note" style="margin-top:22px">Only shortlisted candidates will be contacted. Brightway Academy never asks applicants to pay any fee to apply or to be shortlisted.</p>
   </div></div>
 </section>
 
@@ -958,9 +974,11 @@ const vDate=d=>{if(!d)return"";const t=new Date(d+"T12:00:00");return isNaN(t)?d
 const vOpen=v=>!v.closes||new Date(v.closes+"T23:59:59")>=new Date();
 function vacCard(v){const open=vOpen(v);const img=VPREV[v.id]||(v.img?v.img+"?v="+(v.v||""):"");const long=(v.text||"").length>420;
  return `<article class="card vpost${open?"":" vclosed"}">${img?`<img class="nimg" src="${esc(img)}" alt="${esc(v.title)}" loading="lazy">`:""}<div class="nbody"><div class="nmeta"><span class="tag${open?"":" closed"}">${open?"Open":"Closed"}</span>${v.closes?`<time>${open?"Closes":"Closed"} ${esc(vDate(v.closes))}</time>`:""}</div><h3>${esc(v.title)}</h3>${v.text?`<p class="ntext${long?" clamp":""}">${esc(v.text)}</p>${long?`<button type="button" class="linkbtn nmore">Read more</button>`:""}`:""}<div class="pbtns" style="margin-top:12px">${open&&v.apply?`<a class="btn red pbtn" href="${esc(v.apply)}" target="_blank" rel="noopener">Apply online</a>`:""}${v.file?`<a class="btn line pbtn" href="${esc(v.file)}" target="_blank" rel="noopener">Full advert (PDF)</a>`:""}${open?`<a class="btn line pbtn" href="mailto:brightwayacademy2026@gmail.com?subject=${encodeURIComponent("Application: "+v.title)}">Apply by email</a>`:""}</div>${ADMIN?`<button type="button" class="admb ldel" data-vdel="${esc(v.id)}" style="margin-top:12px;display:block">Delete this advert</button>`:""}</div></article>`}
+$("vacAreas").innerHTML=areas.map(areaCard).join("");$("ideal").innerHTML=ideal.map(x=>`<li>${esc(x)}</li>`).join("");
 function drawVacs(){const L=VACS.slice().sort((a,b)=>(vOpen(b)-vOpen(a))||(b.posted||"").localeCompare(a.posted||""));const open=L.filter(vOpen),closed=L.filter(v=>!vOpen(v));
- $("vacList").innerHTML=open.length?open.map(vacCard).join(""):'<div class="card vnone"><h3>No open vacancies at the moment</h3><p>Thank you for your interest in joining Brightway Academy. New vacancies will be posted on this page.</p></div>';
- $("vacPast").innerHTML=closed.length?`<details class="vpast"><summary>Past adverts (${closed.length})</summary><div class="nfeed" style="margin-top:14px">${closed.map(vacCard).join("")}</div></details>`:""}
+ $("vacAdsBand").hidden=!(open.length||ADMIN);$("vacHead").hidden=!open.length&&!ADMIN;
+ $("vacList").innerHTML=open.length?open.map(vacCard).join(""):(ADMIN?'<p class="note">No open adverts. Adverts you publish appear here.</p>':"");
+ $("vacPast").innerHTML=ADMIN&&closed.length?`<details class="vpast"><summary>Past adverts (${closed.length})</summary><div class="nfeed" style="margin-top:14px">${closed.map(vacCard).join("")}</div></details>`:""}
 document.addEventListener("click",e=>{const b=e.target.closest("#vacancies .nmore");if(!b)return;const p=b.previousElementSibling;p.classList.toggle("clamp");b.textContent=p.classList.contains("clamp")?"Read more":"Show less"});
 drawVacs();
 fetch("vacancies.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.ads)){VACS=d.ads;drawVacs()}}).catch(()=>{});
