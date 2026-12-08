@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="bw-build" content="b20261208163336">
+<meta name="bw-build" content="b20261208185334">
 <script>
 (function(){var PM=/^(www\.)?brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname);window.BW_PM=PM;if(!PM)return;
 document.write('<base href="/">');
@@ -336,6 +336,7 @@ header{z-index:20}
 header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
 .gsibox{min-height:44px;display:flex;align-items:center}.lerr{color:#8e1b2e}.lwho{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}.lwho small{display:block;color:var(--soft);font-size:13px}
 #lGate #authOut[hidden],#lGate #authIn[hidden]{display:none!important}
+.vclosed{opacity:.75}.vnone{max-width:720px}.vpast summary{cursor:pointer;font-weight:700;color:var(--navy)}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
 
@@ -745,21 +746,13 @@ header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
 
 <!-- VACANCIES -->
 <section class="page" id="vacancies" aria-label="Vacancies">
-  <div class="ph"><div class="wrap"><h1>Call for qualified teachers</h1><p>Brightway Academy is an equal opportunity employer. Be part of a centre of excellence committed to academic achievement, innovation, entrepreneurship and holistic learner development.</p></div></div>
+  <div class="ph"><div class="wrap"><h1>Vacancies</h1><p>Brightway Academy is an equal opportunity employer. Join a centre of excellence committed to academic achievement, innovation, entrepreneurship and holistic learner development.</p></div></div>
   <div class="band"><div class="wrap">
-    <div class="banner"><b>This call closed on 30 October 2026.</b> Only shortlisted candidates will be contacted. New vacancies will be posted here.</div>
-    <h2>Subjects and areas of expertise</h2>
-    <div class="grid4" id="vacAreas"></div>
-  </div></div>
-  <div class="band alt"><div class="wrap split">
-    <div><h2>The ideal candidate</h2><ul class="list" id="ideal"></ul></div>
-    <div class="card" style="background:var(--bg)">
-      <h2>How to apply</h2>
-      <p>Send a cover letter with a reference line naming your subject or area of expertise, a detailed CV with three traceable referees, and certified copies of your academic and professional certificates and national ID.</p>
-      <p>Address your application to: <b>The Executive Director, Brightway Academy, Number 1024, Silyambembe Suburb, Binga.</b></p>
-      <a class="btn red" href="https://forms.gle/r8PNLFV5RjsDBTFL8">Online application form</a>
-      <p class="note" style="margin-top:12px">Application deadline: 30 October 2026</p>
-    </div>
+    <div id="vacAdmin"></div>
+    <h2>Current vacancies</h2>
+    <div class="nfeed" id="vacList"></div>
+    <div id="vacPast" style="margin-top:26px"></div>
+    <p class="note" style="margin-top:22px">Only shortlisted candidates will be contacted. Brightway Academy never asks applicants to pay any fee to apply or to be shortlisted.</p>
   </div></div>
 </section>
 
@@ -935,13 +928,13 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=id=>document.getElementById(id);
 const areaCard=a=>`<div class="card"><span class="pillh">${esc(a.h)}</span><ul class="list">${a.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
 $("depts").innerHTML=depts.map(d=>`<div class="card" id="${d.id}"><h2 style="margin-bottom:8px">${esc(d.h)}</h2><p style="margin-bottom:16px;font-size:17px">${esc(d.d)}</p><ul class="list">${d.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${d.x||""}</div>`).join("");
-$("vacAreas").innerHTML=areas.map(areaCard).join("");
+
 $("clubs").innerHTML=activities.map(c=>`<div class="card"><h3>${esc(c)}</h3></div>`).join("");
 
 $("gov").innerHTML=gov.map((o,i)=>`${i?`<div class="orgarrow${i==3?" orggap":""}" aria-hidden="true">${i==3?"":"→"}</div>`:""}<div class="card org${i==3?" orgside":""}">${i==3?`<small class="orgtag">Advises the Board</small>`:""}<h3>${esc(o[0])}</h3><p>${esc(o[1])}</p></div>`).join("");
 $("policyList").innerHTML=policies.map(f=>`<div class="card"><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></div>`).join("");
 $("faqs").innerHTML=faqs.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
-$("ideal").innerHTML=ideal.map(x=>`<li>${esc(x)}</li>`).join("");
+
 const two=(id,arr)=>{$(id).innerHTML=arr.map(o=>`<div class="card"><h3>${esc(o[0])}</h3><p>${esc(o[1])}</p></div>`).join("")};
 two("committees",committees);two("pubs",pubs);
 const initials0=t=>t.replace(/\(.*?\)/g,"").split(/\s+/).filter(w=>/^[A-Z]/.test(w));
@@ -960,6 +953,17 @@ function newsCard(n){const y=ytId(n.video);const img=NPREV[n.id]||(n.img?n.img+"
 function drawNews(){const L=(NEWS||news).slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));$("newsFull").innerHTML=L.length?L.map(newsCard).join(""):'<p class="note">No news yet. Check back soon.</p>'}
 $("newsFull").addEventListener("click",e=>{const b=e.target.closest(".nmore");if(!b)return;const p=b.previousElementSibling;p.classList.toggle("clamp");b.textContent=p.classList.contains("clamp")?"Read more":"Show less"});
 drawNews();
+let VACS=[];const VPREV={};
+const vDate=d=>{if(!d)return"";const t=new Date(d+"T12:00:00");return isNaN(t)?d:t.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})};
+const vOpen=v=>!v.closes||new Date(v.closes+"T23:59:59")>=new Date();
+function vacCard(v){const open=vOpen(v);const img=VPREV[v.id]||(v.img?v.img+"?v="+(v.v||""):"");const long=(v.text||"").length>420;
+ return `<article class="card vpost${open?"":" vclosed"}">${img?`<img class="nimg" src="${esc(img)}" alt="${esc(v.title)}" loading="lazy">`:""}<div class="nbody"><div class="nmeta"><span class="tag${open?"":" closed"}">${open?"Open":"Closed"}</span>${v.closes?`<time>${open?"Closes":"Closed"} ${esc(vDate(v.closes))}</time>`:""}</div><h3>${esc(v.title)}</h3>${v.text?`<p class="ntext${long?" clamp":""}">${esc(v.text)}</p>${long?`<button type="button" class="linkbtn nmore">Read more</button>`:""}`:""}<div class="pbtns" style="margin-top:12px">${open&&v.apply?`<a class="btn red pbtn" href="${esc(v.apply)}" target="_blank" rel="noopener">Apply online</a>`:""}${v.file?`<a class="btn line pbtn" href="${esc(v.file)}" target="_blank" rel="noopener">Full advert (PDF)</a>`:""}${open?`<a class="btn line pbtn" href="mailto:brightwayacademy2026@gmail.com?subject=${encodeURIComponent("Application: "+v.title)}">Apply by email</a>`:""}</div>${ADMIN?`<button type="button" class="admb ldel" data-vdel="${esc(v.id)}" style="margin-top:12px;display:block">Delete this advert</button>`:""}</div></article>`}
+function drawVacs(){const L=VACS.slice().sort((a,b)=>(vOpen(b)-vOpen(a))||(b.posted||"").localeCompare(a.posted||""));const open=L.filter(vOpen),closed=L.filter(v=>!vOpen(v));
+ $("vacList").innerHTML=open.length?open.map(vacCard).join(""):'<div class="card vnone"><h3>No open vacancies at the moment</h3><p>Thank you for your interest in joining Brightway Academy. New vacancies will be posted on this page.</p></div>';
+ $("vacPast").innerHTML=closed.length?`<details class="vpast"><summary>Past adverts (${closed.length})</summary><div class="nfeed" style="margin-top:14px">${closed.map(vacCard).join("")}</div></details>`:""}
+document.addEventListener("click",e=>{const b=e.target.closest("#vacancies .nmore");if(!b)return;const p=b.previousElementSibling;p.classList.toggle("clamp");b.textContent=p.classList.contains("clamp")?"Read more":"Show less"});
+drawVacs();
+fetch("vacancies.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.ads)){VACS=d.ads;drawVacs()}}).catch(()=>{});
 let PAPERS=[];
 function drawPapers(){const box=$("papersList");if(!box)return;const fb=$("pfBoard").value,fl=$("pfLevel").value,fq=$("pfSub").value.trim().toLowerCase();
  const levels=[...new Set(PAPERS.filter(p=>!fb||p.board===fb).map(p=>p.level).filter(Boolean))].sort();const cur=fl;$("pfLevel").innerHTML='<option value="">All levels</option>'+levels.map(l=>`<option${l===cur?" selected":""}>${esc(l)}</option>`).join("");
@@ -1022,7 +1026,7 @@ if(ADMIN){
  async function kdf(pw,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
  let LOCK=null;
  const view=m=>{$("admin-unlock").hidden=m!=="unlock";$("admin-setup").hidden=m!=="setup";$("admout").hidden=m!=="ready";$("admchg").hidden=m==="setup"};
- const ready=()=>{view("ready");st("Unlocked. Go to Staff / Leadership, About → Governance, E-Learning Portal (classrooms and sign-in settings), News and Events or Library → Past Examination Papers. Tap Change photo on any card, or type a name and profile and tap Save.")};
+ const ready=()=>{view("ready");st("Unlocked. Go to Staff / Leadership, About → Governance, E-Learning Portal (classrooms and sign-in settings), News and Events, Vacancies or Library → Past Examination Papers. Tap Change photo on any card, or type a name and profile and tap Save.")};
  fetch("admin.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{LOCK=d;if(TOK)ready();else if(LOCK){view("unlock");st("Type the admin password to start.")}else{view("setup");st("First-time setup: paste the GitHub key and choose an admin password.")}});
  $("admgo").onclick=async()=>{try{st("Checking password...");const k=await kdf($("admpw").value,ub(LOCK.salt));const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(LOCK.iv)},k,ub(LOCK.data)));TOK=t;try{sessionStorage.setItem("bwTok",t)}catch(e){}$("admpw").value="";ready()}catch(e){st("Wrong password. Try again.")}};
  $("admpw").addEventListener("keydown",e=>{if(e.key==="Enter")$("admgo").click()});
@@ -1083,6 +1087,23 @@ if(ADMIN){
    for(const line of $("paDel").value.split("\n")){const em=line.trim().toLowerCase();if(!em)continue;const h=await sha(em);allow=allow.filter(a=>a.h!==h)}
    st("Saving portal settings...");const P={clientId:cid,domain:dom,allow};await putFile("portal.json",btoa(JSON.stringify(P,null,1)),"Update portal sign-in settings");Object.assign(PORTAL,P);$("paAdd").value=$("paDel").value="";paFill();initGSI();st("Portal settings saved. Visitors will see the change within about two minutes.")}catch(err){st("Not saved: "+err.message)}});
 
+ $("vacAdmin").innerHTML=`<form class="f nform" id="vForm" novalidate><h3 style="margin:0">Post a vacancy advert</h3><p class="note" style="margin:0">Only visible in admin mode. Adverts close automatically after the closing date.</p>
+  <label>Job title<input id="vTitle" placeholder="e.g. Mathematics and Physics Teacher"></label>
+  <div class="two"><label>Closing date<input id="vClose" type="date"></label><label>Online application link (optional)<input id="vApply" placeholder="e.g. Google Form link"></label></div>
+  <label>Advert details<textarea id="vText" rows="7" placeholder="Duties, requirements, qualifications and how to apply"></textarea></label>
+  <div class="two"><label>Flyer or poster image (optional)<input id="vImg" type="file" accept="image/*"></label><label>Full advert PDF (optional)<input id="vFile" type="file" accept="application/pdf"></label></div>
+  <button class="btn red" type="submit">Publish advert</button></form>`;
+ const saveVacs=msg=>putFile("vacancies.json",btoa(unescape(encodeURIComponent(JSON.stringify({ads:VACS},null,1)))),msg);
+ $("vForm").addEventListener("submit",async e=>{e.preventDefault();if(!tok()){st("Unlock first: type the admin password at the top.");return}
+  const title=$("vTitle").value.trim();if(!title){st("Type the job title.");$("vTitle").focus();return}
+  const ap=$("vApply").value.trim();if(ap&&!/^https:\/\//.test(ap)){st("The application link must start with https://");return}
+  const id="v"+Date.now();const v={id,title,closes:$("vClose").value,apply:ap,text:$("vText").value.trim(),posted:new Date().toISOString().slice(0,10)};
+  try{st("Publishing advert... please keep this page open.");const im=$("vImg").files[0],pf=$("vFile").files[0];
+   if(im){const url=await shrink(im,1400);v.img="vacancy-"+id+".jpg";await putFile(v.img,url.split(",")[1],"Vacancy flyer "+id);v.v=String(Date.now());VPREV[id]=url}
+   if(pf){if(pf.size>20*1024*1024)throw new Error("The PDF is larger than 20 MB.");const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=()=>no(new Error("Could not read the PDF."));r.readAsDataURL(pf)});v.file="vacancy-"+id+".pdf";await putFile(v.file,b64,"Vacancy advert "+id)}
+   VACS.push(v);await saveVacs("Post vacancy: "+title);$("vForm").reset();drawVacs();st("Advert published. Visitors will see it within about two minutes.")}catch(err){st("Not published: "+err.message)}});
+ document.addEventListener("click",async e=>{const b=e.target.closest("[data-vdel]");if(!b)return;if(!tok()){st("Unlock first: type the admin password at the top.");return}if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Tap again to delete";setTimeout(()=>{b.dataset.sure="";b.textContent="Delete this advert"},4000);return}
+  try{st("Deleting...");VACS=VACS.filter(v=>v.id!==b.dataset.vdel);await saveVacs("Delete vacancy advert");drawVacs();st("Advert deleted.")}catch(err){st("Not deleted: "+err.message)}});
  const confirmDel=b=>{if(b.dataset.sure)return true;b.dataset.sure="1";b.textContent="Tap again to delete";setTimeout(()=>{delete b.dataset.sure;b.textContent="Delete this post"},4000);return false};
  $("newsFull").addEventListener("click",async e=>{const b=e.target.closest("[data-ndel]");if(!b)return;if(!tok()){st("Unlock first: type the admin password at the top.");return}if(!confirmDel(b))return;
   try{st("Deleting...");NEWS=(NEWS||news.slice()).filter(n=>n.id!==b.dataset.ndel);await saveNews("Delete news post");drawNews();st("Post deleted.")}catch(err){st("Not deleted: "+err.message)}});
