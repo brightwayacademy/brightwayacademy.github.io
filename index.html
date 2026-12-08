@@ -324,6 +324,7 @@ header{z-index:20}
 .pfilter{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:12px;margin:14px 0 16px}.pfilter label{display:grid;gap:6px;font-weight:600;font-size:14px}.pfilter select,.pfilter input{padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:400;background:#fff}
 @media(max-width:700px){.pfilter{grid-template-columns:1fr}}
 .plist{display:grid;gap:10px}.prow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px!important}.pinfo{display:grid;gap:3px}.pinfo .tag{justify-self:start}.pinfo small{color:var(--soft)}.pbtns{display:flex;flex-wrap:wrap;gap:8px}.pbtn{padding:8px 14px!important;font-size:14px!important;min-height:0!important}
+header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
 
@@ -1133,6 +1134,14 @@ closeDrops();
 window.addEventListener("load",()=>setTimeout(show,0));
 window.addEventListener("hashchange",show);show();
 }
+
+(()=>{let last=scrollY,tick=false;const hd=document.querySelector("header"),mn=document.getElementById("menu");
+ addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=scrollY;
+  if(innerWidth<=800){hd.classList.remove("hdhide");last=y;return}
+  if(mn.querySelector(".open")){last=y;return}
+  if(y>last+6&&y>160)hd.classList.add("hdhide");else if(y<last-6||y<160)hd.classList.remove("hdhide");last=y})},{passive:true});
+ addEventListener("hashchange",()=>hd.classList.remove("hdhide"));
+ hd.addEventListener("focusin",()=>hd.classList.remove("hdhide"))})();
 </script>
 <style>
 html body .slide,html body .card,html body form.f,html body .fee,html body .pcard,html body details{background:color-mix(in srgb,var(--paper) 78%,transparent)}
