@@ -325,6 +325,8 @@ header{z-index:20}
 @media(max-width:700px){.pfilter{grid-template-columns:1fr}}
 .plist{display:grid;gap:10px}.prow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px!important}.pinfo{display:grid;gap:3px}.pinfo .tag{justify-self:start}.pinfo small{color:var(--soft)}.pbtns{display:flex;flex-wrap:wrap;gap:8px}.pbtn{padding:8px 14px!important;font-size:14px!important;min-height:0!important}
 header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
+.gsibox{min-height:44px;display:flex;align-items:center}.lerr{color:#8e1b2e}.lwho{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}.lwho small{display:block;color:var(--soft);font-size:13px}
+#lGate #authOut[hidden],#lGate #authIn[hidden]{display:none!important}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
 
@@ -579,14 +581,23 @@ header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
       <div id="lForms" hidden>
       <div class="ptabs" role="tablist"><button type="button" class="on" data-ptab="in">Sign in</button><button type="button" data-ptab="up">Sign up</button></div>
       <form class="f" data-pf="in" onsubmit="return false">
-        <div data-for="student"><p class="note" style="margin:0 0 12px">Sign in with your school Google account, then choose your class.</p>
-          <div style="display:grid;gap:12px"><label for="lsSub">Subject<select id="lsSub"></select></label>
-          <label for="lsLev">Class<select id="lsLev"></select></label>
-          <p class="note" id="lsCode" style="margin:0"></p>
-          <button type="button" class="btn red" id="lsGo">Sign in to my class</button>
-          <a class="linkbtn" href="https://classroom.google.com" target="_blank" rel="noopener">Open all my classes</a><button type="button" class="linkbtn" data-reset>Forgot password?</button></div></div>
-        <div data-for="fac"><p class="note" style="margin:0 0 12px">Sign in with your school Google account to post notes and assignments, receive learners' work, mark it and return feedback.</p>
-          <div style="display:grid;gap:12px;justify-items:start"><a class="btn red" href="https://classroom.google.com" target="_blank" rel="noopener">Sign in to my classes</a><button type="button" class="linkbtn" data-reset>Forgot password?</button></div></div>
+        <div id="authOut" style="display:grid;gap:12px">
+          <p class="note" style="margin:0">Sign in with your <b>school email account</b>. Only Brightway Academy accounts can open the portal.</p>
+          <div id="gsiBtn" class="gsibox"></div>
+          <p class="note lerr" id="authMsg" style="margin:0" role="status"></p>
+          <button type="button" class="linkbtn" data-reset>Forgot password?</button>
+        </div>
+        <div id="authIn" hidden style="display:grid;gap:12px">
+          <div class="lwho"><div><b id="whoName"></b><small id="whoMail"></small></div><button type="button" class="linkbtn" id="signOut">Sign out</button></div>
+          <div data-for="student" style="display:grid;gap:12px"><p class="note" style="margin:0">Choose your subject and class.</p>
+            <label for="lsSub">Subject<select id="lsSub"></select></label>
+            <label for="lsLev">Class<select id="lsLev"></select></label>
+            <p class="note" id="lsCode" style="margin:0"></p>
+            <button type="button" class="btn red" id="lsGo">Open my class</button>
+            <a class="linkbtn" href="https://classroom.google.com" target="_blank" rel="noopener">Open all my classes</a></div>
+          <div data-for="fac" style="display:grid;gap:12px;justify-items:start"><p class="note" style="margin:0">Post notes and assignments, receive learners' work, mark it and return feedback.</p>
+            <a class="btn red" href="https://classroom.google.com" target="_blank" rel="noopener">Open my classes</a></div>
+        </div>
       </form>
       <form class="f" data-pf="up" hidden novalidate data-req="Student account request">
         <p class="note" style="margin:0" data-for="student">New learners: request your account. The school office emails your sign-in details and class codes.</p>
@@ -606,6 +617,7 @@ header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
       </div>
     </div>
     <p class="note" style="margin-top:16px;text-align:center">Still need help? Contact the Administrator on <a href="mailto:brightwayacademy2026@gmail.com">email</a> or <a href="https://wa.me/263713664159">WhatsApp</a>.</p>
+    <div id="portalAdmin"></div>
     <div id="classes"></div>
   </div></div>
 </section>
@@ -954,6 +966,24 @@ function fillLev(){const L=clsList($("lsSub").value).filter(c=>c.url),lev=$("lsL
 function showCode(){const c=clsList($("lsSub").value).filter(c=>c.url)[$("lsLev").value];$("lsCode").innerHTML=c&&c.code?`First time? Your class code is <b>${esc(c.code)}</b>.`:""}
 $("lsSub").addEventListener("change",fillLev);$("lsLev").addEventListener("change",showCode);
 $("lsGo").addEventListener("click",()=>{const c=clsList($("lsSub").value).filter(c=>c.url)[$("lsLev").value];if(!c){$("lsCode").textContent="Choose your subject and class first.";return}window.open(c.url,"_blank","noopener")});
+const PORTAL={clientId:"556421214929-vlaem7jj4hnoo3j8r56tms8b3fotprlf.apps.googleusercontent.com",domain:"brightwayacademy.co.zw",allow:[]};
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+let AUTH=null;try{AUTH=JSON.parse(sessionStorage.getItem("bwAuth")||"null")}catch(e){}
+function setRole(r){const g=$("lGate"),b=g.querySelector(`[data-role="${r}"]`);if(b)b.click()}
+function showAuth(){const g=$("lGate");if(AUTH){setRole(AUTH.role);$("authOut").hidden=true;$("authIn").hidden=false;$("whoName").textContent=AUTH.name||"Signed in";$("whoMail").textContent=AUTH.email+" · "+(AUTH.role==="fac"?"Facilitator":"Student");g.classList.add("authed");g.querySelector("h2").textContent="Welcome back";g.querySelectorAll(".lrole,#lPick,.ptabs").forEach(e=>e.hidden=true);g.querySelectorAll("[data-pf]").forEach(f=>f.hidden=f.dataset.pf!=="in")}
+ else{$("authOut").hidden=false;$("authIn").hidden=true;g.classList.remove("authed");g.querySelector("h2").textContent="Are you a Student or a Facilitator?";g.querySelectorAll(".lrole,.ptabs").forEach(e=>e.hidden=false)}}
+async function onCred(resp){const msg=$("authMsg");try{const p=JSON.parse(decodeURIComponent(escape(atob(resp.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")))));
+ const email=String(p.email||"").toLowerCase();if(!p.email_verified){msg.textContent="This Google account's email is not verified.";return}
+ const h=await sha(email),entry=PORTAL.allow.find(a=>a.h===h),dom=(PORTAL.domain||"").toLowerCase();
+ const ok=entry||(dom&&email.endsWith("@"+dom));
+ if(!ok){msg.innerHTML=`<b>${esc(email)}</b> is not a Brightway Academy account. Sign in with your school email${dom?` (…@${esc(dom)})`:""}, or contact the Administrator.`;try{google.accounts.id.disableAutoSelect()}catch(e){}return}
+ const chosen=$("lGate").dataset.role||"student";AUTH={name:p.name||"",email,role:entry?entry.role:chosen};try{sessionStorage.setItem("bwAuth",JSON.stringify(AUTH))}catch(e){}msg.textContent="";showAuth()}catch(e){msg.textContent="Sign-in failed. Please try again."}}
+function initGSI(){const box=$("gsiBtn");if(!PORTAL.clientId){box.innerHTML='<p class="note" style="margin:0"><b>Online sign-in is being set up.</b> Please check back soon or contact the Administrator.</p>';return}
+ const go=()=>{try{google.accounts.id.initialize({client_id:PORTAL.clientId,callback:onCred,auto_select:false,ux_mode:"popup",...(PORTAL.domain?{hd:PORTAL.domain}:{})});box.innerHTML="";google.accounts.id.renderButton(box,{theme:"filled_blue",size:"large",shape:"pill",text:"signin_with",width:280})}catch(e){box.textContent="Sign-in could not load. Refresh the page and try again."}};
+ if(window.google&&google.accounts)go();else{const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;s.onload=go;s.onerror=()=>{box.textContent="Sign-in could not load. Check your internet connection."};document.head.appendChild(s)}}
+$("signOut").addEventListener("click",()=>{AUTH=null;try{sessionStorage.removeItem("bwAuth");google.accounts.id.disableAutoSelect()}catch(e){}showAuth()});
+fetch("portal.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(d){const c=PORTAL.clientId;Object.assign(PORTAL,d);if(!PORTAL.clientId)PORTAL.clientId=c}initGSI();if(AUTH){$("lForms").hidden=false;$("lPick").hidden=true;showAuth()}});
+
 function drawClasses(){fillPicker();if(!ADMIN)return;const seen=new Set();$("classes").innerHTML='<h2 style="margin-top:34px">Manage subject classrooms</h2><p class="note">Only visible in admin mode.</p>'+depts.filter(d=>d.id!=="dept-stem").map(d=>{const subs=d.s.filter(x=>!seen.has(x)&&seen.add(x));return `<h3 class="lgrp">${esc(d.h)}</h3><div class="lgrid">${subs.map(x=>{const k=slug(x),L=clsList(k);return `<div class="card lcls"><b>${esc(x)}</b>${L.length?`<div class="llist">${L.map(c=>`<div class="lrow">${c.url?`<a class="btn navy lbtn" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.level||"Open classroom")}</a>`:`<span class="lbtn lnolink">${esc(c.level||"Class")}</span>`}${c.code?`<small>Code: <b>${esc(c.code)}</b></small>`:""}</div>`).join("")}</div>`:`<span class="lsoon">Classroom coming soon</span>`}${ADMIN?`<div class="adm" data-k="${k}">${L.map(c=>`<div class="ledit"><input class="admn llev" list="lvls" placeholder="Level, e.g. Form 3" value="${esc(c.level||"")}"><input class="admn lurl" placeholder="Google Classroom link" value="${esc(c.url||"")}"><input class="admn lcode" placeholder="Class code (optional)" value="${esc(c.code||"")}"><button type="button" class="admb ldel" data-del>Remove this class</button></div>`).join("")}<button type="button" class="admb ladd" data-add>+ Add a class</button><button type="button" class="admb" data-cls="${k}">Save classes</button></div>`:""}</div>`}).join("")}</div>`}).join("")+(ADMIN?`<datalist id="lvls">${["ECD A","ECD B","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7","Form 1","Form 2","Form 3","Form 4","Form 5","Form 6"].map(v=>`<option value="${v}">`).join("")}</datalist>`:"")}
 drawClasses();
 document.querySelectorAll("#lGate [data-role]").forEach(b=>b.addEventListener("click",()=>{const r=b.dataset.role,g=$("lGate");g.dataset.role=r;g.querySelectorAll("[data-role]").forEach(x=>x.setAttribute("aria-checked",String(x===b)));
@@ -981,7 +1011,7 @@ if(ADMIN){
  async function kdf(pw,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
  let LOCK=null;
  const view=m=>{$("admin-unlock").hidden=m!=="unlock";$("admin-setup").hidden=m!=="setup";$("admout").hidden=m!=="ready";$("admchg").hidden=m==="setup"};
- const ready=()=>{view("ready");st("Unlocked. Go to Staff / Leadership, About → Governance, E-Learning Portal, News and Events or Library → Past Examination Papers. Tap Change photo on any card, or type a name and profile and tap Save.")};
+ const ready=()=>{view("ready");st("Unlocked. Go to Staff / Leadership, About → Governance, E-Learning Portal (classrooms and sign-in settings), News and Events or Library → Past Examination Papers. Tap Change photo on any card, or type a name and profile and tap Save.")};
  fetch("admin.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{LOCK=d;if(TOK)ready();else if(LOCK){view("unlock");st("Type the admin password to start.")}else{view("setup");st("First-time setup: paste the GitHub key and choose an admin password.")}});
  $("admgo").onclick=async()=>{try{st("Checking password...");const k=await kdf($("admpw").value,ub(LOCK.salt));const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(LOCK.iv)},k,ub(LOCK.data)));TOK=t;try{sessionStorage.setItem("bwTok",t)}catch(e){}$("admpw").value="";ready()}catch(e){st("Wrong password. Try again.")}};
  $("admpw").addEventListener("keydown",e=>{if(e.key==="Enter")$("admgo").click()});
@@ -1025,6 +1055,22 @@ if(ADMIN){
    PAPERS.push(p);await savePapers("Add past paper: "+sub);$("pForm").reset();drawPapers();st("Paper uploaded. Visitors will see it within about two minutes.")}catch(err){st("Not uploaded: "+err.message)}});
  $("papersList").addEventListener("click",async e=>{const b=e.target.closest("[data-pdel]");if(!b)return;if(!tok()){st("Unlock first: type the admin password at the top.");return}if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Tap again to delete";setTimeout(()=>{b.dataset.sure="";b.textContent="Delete"},4000);return}
   try{st("Deleting...");PAPERS=PAPERS.filter(p=>p.id!==b.dataset.pdel);await savePapers("Delete past paper");drawPapers();st("Paper removed from the list.")}catch(err){st("Not deleted: "+err.message)}});
+
+ $("portalAdmin").innerHTML=`<form class="f nform" id="paForm" novalidate style="margin-top:28px"><h3 style="margin:0">Portal sign-in settings</h3><p class="note" style="margin:0">Only visible in admin mode. Email addresses are stored scrambled, so they never appear on the website.</p>
+  <label>Google sign-in Client ID<input id="paCid" placeholder="xxxxxxxx.apps.googleusercontent.com"></label>
+  <label>School email domain<input id="paDom" placeholder="brightwayacademy.co.zw"></label>
+  <p class="note" style="margin:0" id="paCount"></p>
+  <label>Approve extra accounts (one per line: email, student or facilitator)<textarea id="paAdd" rows="3" placeholder="learner@gmail.com, student&#10;teacher@gmail.com, facilitator"></textarea></label>
+  <label>Remove accounts (one email per line)<textarea id="paDel" rows="2"></textarea></label>
+  <button class="btn red" type="submit">Save portal settings</button></form>`;
+ const paFill=()=>{$("paCid").value=PORTAL.clientId||"";$("paDom").value=PORTAL.domain||"";$("paCount").textContent=PORTAL.allow.length+" extra account(s) approved. Anyone with an email ending in @"+(PORTAL.domain||"(no domain set)")+" can also sign in."};
+ setTimeout(paFill,800);
+ $("paForm").addEventListener("submit",async e=>{e.preventDefault();if(!tok()){st("Unlock first: type the admin password at the top.");return}
+  try{const cid=$("paCid").value.trim(),dom=$("paDom").value.trim().toLowerCase().replace(/^@/,"");if(cid&&!/\.apps\.googleusercontent\.com$/.test(cid)){st("The Client ID should end in .apps.googleusercontent.com");return}
+   let allow=PORTAL.allow.slice();
+   for(const line of $("paAdd").value.split("\n")){const [em,rl]=line.split(",").map(x=>(x||"").trim().toLowerCase());if(!em)continue;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){st("Check this email: "+em);return}const h=await sha(em);allow=allow.filter(a=>a.h!==h);allow.push({h,role:/fac|teach/.test(rl||"")?"fac":"student"})}
+   for(const line of $("paDel").value.split("\n")){const em=line.trim().toLowerCase();if(!em)continue;const h=await sha(em);allow=allow.filter(a=>a.h!==h)}
+   st("Saving portal settings...");const P={clientId:cid,domain:dom,allow};await putFile("portal.json",btoa(JSON.stringify(P,null,1)),"Update portal sign-in settings");Object.assign(PORTAL,P);$("paAdd").value=$("paDel").value="";paFill();initGSI();st("Portal settings saved. Visitors will see the change within about two minutes.")}catch(err){st("Not saved: "+err.message)}});
 
  const confirmDel=b=>{if(b.dataset.sure)return true;b.dataset.sure="1";b.textContent="Tap again to delete";setTimeout(()=>{delete b.dataset.sure;b.textContent="Delete this post"},4000);return false};
  $("newsFull").addEventListener("click",async e=>{const b=e.target.closest("[data-ndel]");if(!b)return;if(!tok()){st("Unlock first: type the admin password at the top.");return}if(!confirmDel(b))return;
