@@ -25,7 +25,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system
 h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0 0 .5em;text-wrap:balance}
 h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:18px;letter-spacing:-.01em;line-height:1.25}
 p{margin:0 0 1em}a{color:inherit}img{max-width:100%}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:clamp(20px,5.5vw,72px);box-sizing:border-box}
 .band{padding-block:clamp(36px,5vw,72px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:600 15px Poppins,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
 .btn.red{background:var(--maroon);color:#fff}.btn.line{border-color:currentColor;background:transparent;color:inherit}.btn.navy{background:var(--navy);color:#fff}.btn.teal{background:var(--teal);color:#fff}
@@ -249,7 +249,7 @@ header{z-index:20}
 .kf div{padding:22px 22px 20px;border-left:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column}
 .kf div:first-child{border-left:0}
 .kf span{font-size:13px;font-weight:600;color:#7fd6e6;margin-bottom:6px}
-.kf b{font-size:clamp(26px,2.5vw,34px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.kf b{font-size:clamp(22px,2.2vw,32px);font-weight:800;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
 .kf span{min-height:2.6em}
 @media(min-width:901px){.kf span{min-height:0}}
 .kf small{font-size:14px;color:#c9d4e2;margin-top:8px;line-height:1.45}
@@ -320,6 +320,7 @@ header{z-index:20}
 @media(min-width:901px){.menu li.libdd>ul{left:auto;right:0}}
 @media(max-width:900px){.menu li.libdd>ul{overflow:visible;max-height:none}.msubbtn{font-size:16px;padding:12px 16px}.menu li.msub{position:static}.menu ul ul{left:12px!important;right:12px!important;top:calc(100% + 6px);margin-left:0;min-width:0}}
 .librules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:14px}
+@media(min-width:901px){.mainnav .wrap{max-width:1400px;padding-inline:clamp(10px,2vw,28px)}.menu{flex-wrap:nowrap;justify-content:center}}@media(min-width:901px) and (max-width:1280px){.menu>li>a{padding:12px 6px;font-size:13.5px}}@media(min-width:901px) and (max-width:1100px){.menu>li>a{padding:12px 4px;font-size:12.5px}}@media(min-width:901px) and (max-width:1010px){.menu{flex-wrap:wrap}}
 .banner{border:2px solid var(--maroon);border-radius:14px;padding:14px 18px;margin-bottom:24px;background:var(--paper)}
 </style>
 
