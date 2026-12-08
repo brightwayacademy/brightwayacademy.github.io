@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Brightway Academy</title>
+<script>
+(function(){
+  var nav=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0])||{};
+  var p=location.pathname;
+  try{ if(nav.type!=="reload" && /^\/[\w-]+\/?$/.test(p)) sessionStorage.setItem("bwRoute", p.replace(/\/?$/,"/")+location.search+location.hash); }catch(e){}
+  location.replace("/"+location.search);
+})();
+</script>
+<meta http-equiv="refresh" content="1;url=/">
+<style>body{margin:0;display:grid;place-items:center;min-height:100vh;background:#ecebdf;color:#1f3550;font-family:system-ui,sans-serif}</style>
+</head>
+<body><p>Opening Brightway Academy…</p></body>
+</html>

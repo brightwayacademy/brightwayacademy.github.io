@@ -2,7 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="bw-build" content="b20261208162654">
+<meta name="bw-build" content="b20261208163336">
+<script>
+(function(){var PM=/^(www\.)?brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname);window.BW_PM=PM;if(!PM)return;
+document.write('<base href="/">');
+try{var r=sessionStorage.getItem("bwRoute");if(r){sessionStorage.removeItem("bwRoute");history.replaceState(null,"",r)}}catch(e){}
+if(location.hash.length>1&&/^#[\w-]+$/.test(location.hash)){history.replaceState(null,"","/"+location.hash.slice(1)+"/"+location.search)}})();
+</script>
+
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
@@ -1155,7 +1162,12 @@ window.addEventListener("scroll",()=>{if(menu.querySelector(".open"))document.do
 const pages=[...document.querySelectorAll(".page")].map(p=>p.id);
 const parent={governance:"about","strategic-plan":"about",policies:"about","application-form":"admissions","apply-online":"admissions","fees-payment":"admissions","research-innovation":"education-5","community-service":"education-5","production-unit":"education-5","technovation-hub":"education-5","student-login":"e-learning","library-rules":"library","library-access":"library","library-papers":"library"};
 depts.forEach(d=>parent[d.id]="academics");parent["about-glance"]="about";
-const show=()=>{const h=location.hash.slice(1);const id=pages.includes(h)?h:(parent[h]||"about");
+const routeId=()=>{if(window.BW_PM){const p=location.pathname.replace(/^\/+|\/+$/g,"").replace(/index\.html$/,"");return p}return location.hash.slice(1)};
+const isRoute=id=>pages.includes(id)||!!parent[id];
+const go=id=>{if(!window.BW_PM){location.hash=id;return}const url=(id?"/"+id+"/":"/")+location.search;if(location.pathname+location.search!==url)history.pushState(null,"",url);dispatchEvent(new HashChangeEvent("hashchange"))};
+document.addEventListener("click",e=>{if(!window.BW_PM||e.defaultPrevented)return;const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href").slice(1);if(!id||!isRoute(id))return;e.preventDefault();go(id)});
+addEventListener("popstate",()=>{if(window.BW_PM)dispatchEvent(new HashChangeEvent("hashchange"))});
+const show=()=>{let h=routeId();if(window.BW_PM&&h&&!isRoute(h)){history.replaceState(null,"","/"+location.search);h=""}const id=pages.includes(h)?h:(parent[h]||"about");
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===id));
  const cur=id;
  menu.querySelectorAll(":scope>li>a").forEach(a=>{if(a.getAttribute("href")==="#"+cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
@@ -1182,11 +1194,11 @@ closeDrops();
  if(h1){if(!h1.dataset.t)h1.dataset.t=h1.textContent;const lk=menu.querySelector(`ul a[href="#${sub}"]`);h1.textContent=asTab&&lk?lk.textContent:h1.dataset.t;if(pp)pp.hidden=!!(asTab&&lk);if(asTab&&lk)page.querySelectorAll(".band:not([hidden]) h2").forEach(x=>{if(x.textContent.trim().toLowerCase()===lk.textContent.trim().toLowerCase())x.hidden=true})}
  const go=()=>{const t=sub&&!asTab?$(sub):null;if(t)t.scrollIntoView();else window.scrollTo(0,0)};go();setTimeout(go,60)};
 window.addEventListener("load",()=>setTimeout(show,0));
-try{const nav=(performance.getEntriesByType("navigation")||[])[0];if(nav&&nav.type==="reload"&&!ADMIN&&location.hash){history.replaceState(null,"",location.pathname+location.search);scrollTo(0,0)}}catch(e){}
+try{const nav=(performance.getEntriesByType("navigation")||[])[0];if(nav&&nav.type==="reload"&&!ADMIN&&routeId()){history.replaceState(null,"",(window.BW_PM?"/":location.pathname)+location.search);scrollTo(0,0)}}catch(e){}
 window.addEventListener("hashchange",show);show();
 (()=>{if(ADMIN)return;const LIMIT=15*60*1000;let last=Date.now();
  ["pointerdown","keydown","scroll","touchstart","wheel"].forEach(ev=>addEventListener(ev,()=>{last=Date.now()},{passive:true}));
- const home=()=>{last=Date.now();try{document.activeElement&&document.activeElement.blur()}catch(e){}if(location.hash){history.pushState(null,"",location.pathname+location.search);show()}scrollTo({top:0,behavior:"smooth"})};
+ const home=()=>{last=Date.now();try{document.activeElement&&document.activeElement.blur()}catch(e){}if(routeId()){history.pushState(null,"",(window.BW_PM?"/":location.pathname)+location.search);show()}scrollTo({top:0,behavior:"smooth"})};
  setInterval(()=>{if(document.visibilityState==="visible"&&Date.now()-last>LIMIT)home()},30000);
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-last>LIMIT)home()})})();
 }
@@ -1201,8 +1213,8 @@ window.addEventListener("hashchange",show);show();
 
 (()=>{const mine=(document.querySelector('meta[name="bw-build"]')||{}).content;if(!mine||mine==="BUILD"||location.protocol==="file:")return;let busy=false,lastCheck=0;
  async function check(){const now=Date.now();if(busy||now-lastCheck<60000)return;busy=true;lastCheck=now;
-  try{const r=await fetch(location.pathname+"?chk="+now,{cache:"no-store",headers:{Range:"bytes=0-1500"}});const t=(await r.text()).slice(0,4000);const m=t.match(/name="bw-build" content="([^"]+)"/);
-   if(m&&m[1]!==mine){let n=0;try{n=+sessionStorage.getItem("bwReload")||0}catch(e){}if(n<2){try{sessionStorage.setItem("bwReload",n+1)}catch(e){}location.replace(location.pathname+"?v="+m[1]+location.hash);return}}
+  try{const r=await fetch((window.BW_PM?"/index.html":location.pathname)+"?chk="+now,{cache:"no-store",headers:{Range:"bytes=0-1500"}});const t=(await r.text()).slice(0,4000);const m=t.match(/name="bw-build" content="([^"]+)"/);
+   if(m&&m[1]!==mine){let n=0;try{n=+sessionStorage.getItem("bwReload")||0}catch(e){}if(n<2){try{sessionStorage.setItem("bwReload",n+1)}catch(e){}if(window.BW_PM){try{sessionStorage.setItem("bwRoute",location.pathname+location.search+location.hash)}catch(e){}location.replace("/?v="+m[1]);return}location.replace(location.pathname+"?v="+m[1]+location.hash);return}}
    try{sessionStorage.removeItem("bwReload")}catch(e){}}catch(e){}busy=false}
  check();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")check()});addEventListener("focus",check)})();
 </script>
