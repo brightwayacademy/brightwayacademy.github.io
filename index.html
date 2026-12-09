@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="bw-build" content="b20261209235548">
+<meta name="bw-build" content="b20261210000537">
 <script>
 (function(){var PM=/^(www\.)?brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname);window.BW_PM=PM;if(!PM)return;
 document.write('<base href="/">');
@@ -136,6 +136,7 @@ header .top{position:relative;z-index:1;display:flex;align-items:center;gap:14px
 .fact{padding:22px 18px;border-left:1px solid rgba(255,255,255,.16);font-size:14.5px}
 .fact b{display:block;font-size:26px;font-weight:800;color:#7fd6e6;white-space:nowrap}
 .grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card.club{padding:0;overflow:hidden}.club img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.club h3{margin:16px 20px 4px}.club .clubsub{display:block;margin:0 20px 18px}.clubsub{color:var(--teal);font-weight:600;font-size:14px}
 .grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px}
 .card p{color:var(--soft);margin:0}
@@ -748,7 +749,9 @@ header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
 <!-- STUDENT LIFE -->
 <section class="page" id="student-life" aria-label="Student Life and Clubs">
   <div class="ph"><div class="wrap"><h1>Student life and clubs</h1><p>A balanced education that brings together academics, sport and culture.</p></div></div>
-  <div class="band"><div class="wrap"><h2>Sport and culture</h2><div class="grid4" id="clubs"></div></div></div>
+  <div class="band"><div class="wrap"><h2>Technical and vocational innovation clubs</h2><p style="margin-bottom:20px">Hands-on clubs where learners design, build, code and start enterprises, linked to our TechVoc and STEM programmes.</p><div class="grid3" id="innovClubs"></div></div></div>
+  <div class="band alt"><div class="wrap"><h2>Arts, culture and leadership</h2><div class="grid4" id="artsClubs"></div></div></div>
+  <div class="band"><div class="wrap"><h2>Sport</h2><div class="grid4" id="clubs"></div></div></div>
   <div class="band alt"><div class="wrap grid3">
     <div class="card"><h3>Learner leadership</h3><p>Prefects and class representatives give learners a voice and a chance to lead.</p></div>
     <div class="card"><h3>Guidance and counselling</h3><p>Career guidance and counselling help learners plan their next step with confidence.</p></div>
@@ -865,14 +868,14 @@ try{if(/[?&]v=/.test(location.search)){const q=location.search.slice(1).split("&
 {
 const areas=[
  {h:"Sciences",s:["Mathematics","Physics","Chemistry","Biology","Combined Science","Computer Science","Geography","Sports Science","Agriculture"]},
- {h:"Commercials",s:["Business and Enterprise Skills","Economics","Accounting","Computer Science","Geography","Sports Management / PESMD"]},
+ {h:"Commercials",s:["Business and Enterprise Skills","Economics","Accounting","Sports Management / PESMD"]},
  {h:"Humanities and Languages",s:["Heritage Studies","History","Family and Religious Studies","Sociology","Guidance and Counselling","Tonga","English Language","Literature in English","Shona","Ndebele","Swahili","French","German","Mandarin (Chinese)","Sign Language"]},
  {h:"Technical and Vocational",s:["Robotics and Coding","Food Technology and Design","Textile Technology and Design","Art and Design","Technical Graphics","Building Studies","Hairdressing and Management","Graphic Design"]}
 ];
 const depts=[
  {id:"dept-stem",h:"STEM",d:"Science, Technology, Engineering and Mathematics from ECD to Form 6, learned by doing.",s:["Mathematics","Physics","Chemistry","Biology","Combined Science","Computer Science","Robotics and Coding","Technical Graphics"],x:`<h3 style="margin-top:26px">STEM at every level</h3><div class="stem3"><div class="card"><span class="pillh">ECD</span><p>Counting, shapes, patterns and simple experiments through play.</p></div><div class="card"><span class="pillh">Primary</span><p>Mathematics and Science and Technology, with first steps in coding and robotics.</p></div><div class="card"><span class="pillh">Secondary</span><p>O and A Level sciences, Mathematics and Computer Science for ZIMSEC and Cambridge.</p></div></div><h3 style="margin-top:26px">Our facilities</h3><div class="stem3"><div class="card"><b>Science laboratories</b><p>Practical work in Physics, Chemistry and Biology.</p></div><div class="card"><b>Computer laboratory</b><p>Computer Science, coding and digital skills for every learner.</p></div><div class="card"><b>Robotics</b><p>Learners build and program robots to solve real problems.</p></div></div><p style="margin-top:22px">STEM connects to the <a href="#technovation-hub">Technovation Hub</a> under Education 5.0, where learners design and build solutions, and to the <a href="#dept-sciences">Sciences Department</a>.</p>`},
  {id:"dept-sciences",h:"Sciences",d:"The STEM core of the Academy, from early numeracy to A Level sciences.",x:`<p style="margin-top:18px">Part of our <a href="#dept-stem">STEM programme</a>.</p>`,s:["Mathematics","Physics","Chemistry","Biology","Combined Science","Computer Science","Geography","Sports Science","Agriculture"]},
- {id:"dept-commercials",h:"Commercials",d:"Business knowledge and enterprise skills for future entrepreneurs.",s:["Business and Enterprise Skills","Economics","Accounting","Computer Science","Geography","Sports Management / PESMD"]},
+ {id:"dept-commercials",h:"Commercials",d:"Business knowledge and enterprise skills for future entrepreneurs.",s:["Business and Enterprise Skills","Economics","Accounting","Sports Management / PESMD"]},
  {id:"dept-humanities",h:"Humanities",d:"Understanding people, society, heritage and faith.",s:["Heritage Studies","History","Family and Religious Studies","Sociology","Guidance and Counselling","Literature in English"]},
  {id:"dept-languages",h:"Languages",d:"English as the main medium, local languages valued, and Sign Language for all.",s:["Tonga","English Language","Shona","Ndebele","Swahili","French","German","Mandarin (Chinese)","Sign Language"]},
  {id:"dept-techvoc",h:"TechVoc",d:"Technical and vocational subjects that turn ideas into products and skills into careers.",s:["Robotics and Coding","Food Technology and Design","Textile Technology and Design","Art and Design","Technical Graphics","Building Studies","Hairdressing and Management","Graphic Design"]}
@@ -907,7 +910,9 @@ const facilitators=[
  {name:"",role:"Facilitator",photo:"staff-facilitator-4"},
  {name:"",role:"Facilitator",photo:"staff-facilitator-5"}
 ];
-const activities=["Soccer","Volleyball","Athletics","Netball","Tennis","Handball","Swimming","Drama","Debate","Public Speaking","Quiz","Music"];
+const activities=["Soccer","Volleyball","Athletics","Netball","Tennis","Handball","Swimming"];
+const artsClubs=[["Brightway Sound Collective","Music"],["Stage and Screen Theatre Company","Drama and theatre"],["Voices of Tomorrow Debate Society","Public speaking and debate"],["Mastermind Quiz League","Quiz"]];
+const innovClubs=[["Culinary Innovation Lab","Food Technology and Design","club-culinary"],["RoboCode Lab","Robotics and Coding","club-robotics"],["XR and Game Design Studio","Virtual Reality and Gaming","club-xr-gaming"],["Design Engineering Studio","Technical Graphics","club-design-engineering"],["Smart Build Lab","Building Technology","club-smart-build"],["Creative Digital Studio","Graphic Design","club-digital-design"],["Hair Artistry and Salon Enterprise","Hair Braiding and Management","club-hair-artistry"],["Green Energy Innovators","Renewable Energy","club-green-energy"],["AeroDrone Squadron","Aerospace and Drones","club-aerospace-drone"],["Blue Planet Marine Science Club","Marine Science","club-marine-science"],["FashionTech Studio","Textile Technology and Design","club-fashion-tech"],["Young Investors and FinTech Club","Financial Literacy","club-young-investors"]];
 const news=[
  {id:"pac",type:"Notice",title:"Join the Parent Advisory Committee",date:"",text:"Ten to twelve parents are elected at each Annual General Meeting to represent parents' views to the Board."}
 ];
@@ -954,7 +959,7 @@ const $=id=>document.getElementById(id);
 const areaCard=a=>`<div class="card"><span class="pillh">${esc(a.h)}</span><ul class="list">${a.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
 $("depts").innerHTML=depts.map(d=>`<div class="card" id="${d.id}"><h2 style="margin-bottom:8px">${esc(d.h)}</h2><p style="margin-bottom:16px;font-size:17px">${esc(d.d)}</p><ul class="list">${d.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${d.x||""}</div>`).join("");
 
-$("clubs").innerHTML=activities.map(c=>`<div class="card"><h3>${esc(c)}</h3></div>`).join("");
+$("clubs").innerHTML=activities.map(c=>`<div class="card"><h3>${esc(c)}</h3></div>`).join("");$("artsClubs").innerHTML=artsClubs.map(c=>`<div class="card"><h3>${esc(c[0])}</h3><small class="clubsub">${esc(c[1])}</small></div>`).join("");$("innovClubs").innerHTML=innovClubs.map(c=>`<div class="card club"><img src="${c[2]}.jpg" alt="${esc(c[1])}" loading="lazy" width="480" height="270" onerror="this.remove()"><h3>${esc(c[0])}</h3><small class="clubsub">${esc(c[1])}</small></div>`).join("");
 
 $("gov").innerHTML=gov.map((o,i)=>`${i?`<div class="orgarrow${i==3?" orggap":""}" aria-hidden="true">${i==3?"":"→"}</div>`:""}<div class="card org${i==3?" orgside":""}">${i==3?`<small class="orgtag">Advises the Board</small>`:""}<h3>${esc(o[0])}</h3><p>${esc(o[1])}</p></div>`).join("");
 $("policyList").innerHTML=policies.map(f=>`<div class="card"><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></div>`).join("");
