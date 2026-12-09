@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="bw-build" content="b20261209223550">
+<meta name="bw-build" content="b20261209233924">
 <script>
 (function(){var PM=/^(www\.)?brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname);window.BW_PM=PM;if(!PM)return;
 document.write('<base href="/">');
@@ -895,12 +895,11 @@ const board=[
  {name:"",ini:"D",role:"Director",photo:"board-director-3",d:""}
 ];
 const hods=[
- {name:"",ini:"AR",role:"HOD, Arts",photo:"staff-hod-arts"},
- {name:"",ini:"SS",role:"HOD, Social Sciences",photo:"staff-hod-social-sciences"},
- {name:"",ini:"NS",role:"HOD, Natural Sciences",photo:"staff-hod-natural-sciences"},
+ {name:"",ini:"SC",role:"HOD, Sciences",photo:"staff-hod-natural-sciences"},
  {name:"",ini:"CO",role:"HOD, Commercials",photo:"staff-hod-commercials"},
- {name:"",ini:"CA",role:"HOD, Creative Art and Design",photo:"staff-hod-creative-art-design"},
- {name:"",ini:"LA",role:"HOD, Languages",photo:"staff-hod-languages"}
+ {name:"",ini:"HU",role:"HOD, Humanities",photo:"staff-hod-arts"},
+ {name:"",ini:"LA",role:"HOD, Languages",photo:"staff-hod-languages"},
+ {name:"",ini:"TV",role:"HOD, TechVoc",photo:"staff-hod-techvoc"}
 ];
 const facilitators=[
  {name:"",role:"Facilitator",photo:"staff-facilitator-1"},
@@ -1064,7 +1063,7 @@ if(ADMIN){
  $("admset").onclick=async()=>{const t=$("admtok").value.trim(),p=$("admnew").value,p2=$("admnew2").value;if(!/^(ghp_|github_pat_)/.test(t)){st("Paste the GitHub key first. It starts with ghp_ or github_pat_.");return}if(p.length<8){st("Choose a password of at least 8 characters.");return}if(p!==p2){st("The two passwords do not match.");return}
   try{st("Saving...");TOK=t;const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const k=await kdf(p,salt);const data=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(t));const L={salt:b64(salt),iv:b64(iv),data:b64(data)};await putFile("admin.json",btoa(JSON.stringify(L)),"Set admin password");LOCK=L;try{sessionStorage.setItem("bwTok",t)}catch(e){}$("admtok").value=$("admnew").value=$("admnew2").value="";ready();st("Saved. From now on, on any device: tap Admin at the bottom of the website and type this password.")}catch(err){TOK="";st("Not saved: "+err.message)}};
  const gh=(path,method,body)=>fetch("https://api.github.com/repos/"+REPO+"/contents/"+path,{method:method||"GET",cache:"no-store",headers:{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"},body:body?JSON.stringify(body):undefined});
- async function putFile(path,b64,msg){let sha;const g=await gh(path+"?t="+Date.now());if(g.ok)sha=(await g.json()).sha;const r=await gh(path,"PUT",{message:msg,content:b64,sha});if(!r.ok){let m=r.status;try{m=(await r.json()).message}catch(e){}throw new Error(r.status==401?"The key is wrong or has expired.":r.status==403||r.status==404?"The key does not have permission to change this website.":m)}}
+ async function putFile(path,b64,msg){let sha;const g=await gh(path+"?t="+Date.now());if(g.ok)sha=(await g.json()).sha;const r=await gh(path,"PUT",{message:msg,content:b64,sha});if(!r.ok){let m=r.status;try{m=(await r.json()).message}catch(e){}if(r.status==401){TOK="";try{sessionStorage.removeItem("bwTok");localStorage.removeItem("bwTok")}catch(e){}view("setup");throw new Error("the saved GitHub key no longer works. Paste your new GitHub key in the box above, choose the admin password, tap Save, then try again.")}throw new Error(r.status==401?"The key is wrong or has expired.":r.status==403||r.status==404?"The key does not have permission to change this website.":m)}}
  const saveData=msg=>putFile("staff.json",btoa(unescape(encodeURIComponent(JSON.stringify(SD,null,1)))),msg);
  const shrink=(f,max)=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const m=max||600,sc=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);ok(c.toDataURL("image/jpeg",.85))};im.onerror=()=>no(new Error("That file is not a picture this browser can read."));im.src=URL.createObjectURL(f)});
  const today=new Date().toISOString().slice(0,10);
