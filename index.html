@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://formsubmit.co https://docs.google.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/ https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script>if(window.top!==window.self&&/(^|\.)brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname)){try{window.top.location.replace(location.href)}catch(e){document.documentElement.style.display="none"}}</script>
-<meta name="bw-build" content="b20261211182953">
+<meta name="bw-build" content="b20261211183609">
 <script>
 (function(){var PM=/^(www\.)?brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname);window.BW_PM=PM;if(!PM)return;
 document.write('<base href="/">');
@@ -1104,7 +1104,7 @@ document.querySelectorAll("#lGate [data-role]").forEach(b=>b.addEventListener("c
 document.querySelectorAll("form[data-req]").forEach(f=>f.addEventListener("submit",async e=>{e.preventDefault();const box=f.querySelector(".ok"),btn=f.querySelector("button[type=submit]");
  const miss=[...f.querySelectorAll("[required]:not(:disabled)")].find(i=>!i.value.trim());if(miss){box.className="ok on err";box.textContent="Please fill in "+miss.parentElement.firstChild.textContent.trim()+".";miss.focus();return}
  const em=f.querySelector("[type=email]").value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){box.className="ok on err";box.textContent="Please check your email address.";return}
- const data=[...f.querySelectorAll("input:not(:disabled)")].map(i=>[i.name,i.value.trim()]);data.unshift(["Role",f.dataset.req.split(" ")[0]]);const t=f.dataset.req.toUpperCase()+"\n"+data.map(([k,v])=>k+": "+v).join("\n");
+ const data=[...f.querySelectorAll("input:not(:disabled)")].map(i=>[i.name,i.value.trim()]);if(!/^Student/.test(f.dataset.req))data.unshift(["Role",f.dataset.req.split(" ")[0]]);const t=f.dataset.req.toUpperCase()+"\n"+data.map(([k,v])=>k+": "+v).join("\n");
  btn.disabled=true;box.className="ok on";box.textContent="Sending…";
  try{const GF="https://docs.google.com/forms/d/e/1FAIpQLScIEofngKo3DrWnOpZCHK-ESfo4a83jFfskbRn6I4_bgfJyzQ/formResponse",E={"Role":"entry.1630961725","Name":"entry.1723606858","Learner number":"entry.1144816362","Grade or form":"entry.1546327504","Subjects":"entry.600093439","Levels":"entry.1573332390","Email":"entry.2124908915","Phone":"entry.1741497366"};const fd=new URLSearchParams();data.forEach(([k,v])=>{if(E[k]&&v)fd.append(E[k],v)});
    await fetch(GF,{method:"POST",mode:"no-cors",body:fd});
