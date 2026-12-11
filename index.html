@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://formsubmit.co https://docs.google.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/ https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script>if(window.top!==window.self&&/(^|\.)brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname)){try{window.top.location.replace(location.href)}catch(e){document.documentElement.style.display="none"}}</script>
-<meta name="bw-build" content="b20261211220012">
+<meta name="bw-build" content="b20261211231121">
 <script>
 (function(){var PM=/^(www\.)?brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname);window.BW_PM=PM;if(!PM)return;
 document.write('<base href="/">');
@@ -1116,7 +1116,7 @@ if(ADMIN){
  const bar=document.createElement("div");bar.className="admbar";
  bar.innerHTML='<div class="wrap"><b>Photo and profile editor</b><span id="admst">Checking...</span><span id="admin-unlock" hidden><input id="admpw" type="password" placeholder="Admin password" autocomplete="current-password"><button type="button" class="admb" id="admgo">Unlock</button></span><span id="admin-setup" hidden><input id="admtok" type="password" placeholder="GitHub key (ghp_... or github_pat_...)" autocomplete="off"><input id="admnew" type="password" placeholder="Choose an admin password (8+ characters)" autocomplete="new-password"><input id="admnew2" type="password" placeholder="Type the password again" autocomplete="new-password"><button type="button" class="admb" id="admset">Save</button></span><button type="button" class="admb" id="admchg">Change key or password</button><button type="button" class="admb" id="admout">Lock</button></div>';
  document.querySelector("main").before(bar);
- const st=m=>{$("admst").textContent=m};
+ const st=m=>{$("admst").textContent=m;document.querySelectorAll(".fstat").forEach(x=>{const f=x.closest("form");if(f&&f.contains(document.activeElement)||x.dataset.live==="1")x.textContent=m});if(/^Unlock first/.test(m)){const pw=$("admpw");if(pw&&!pw.closest("[hidden]")){pw.scrollIntoView({block:"center"});pw.focus()}}};
  let TOK="";try{TOK=sessionStorage.getItem("bwTok")||localStorage.getItem("bwTok")||""}catch(e){}
  const tok=()=>TOK;
  const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),ub=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
@@ -1141,9 +1141,9 @@ if(ADMIN){
   <label>Title<input id="nTitle" placeholder="e.g. Form 4 learners win provincial science fair"></label>
   <label>Story or details<textarea id="nText" rows="5" placeholder="Write the story, event details or notice here"></textarea><small class="note" style="display:block;margin-top:4px">Tip: put two stars around words to make them <strong>bold</strong>, like **31 December**. One star on each side makes <em>italics</em>, like *Source*.</small></label>
   <div class="two"><label>Photo (optional)<input id="nImg" type="file" accept="image/*"></label><label>Video link (optional)<input id="nVid" placeholder="YouTube or Facebook link"></label></div>
-  <button class="btn red" type="submit">Publish post</button></form>`;
+  <button class="btn red" type="submit">Publish post</button><p class="note fstat" role="status" aria-live="polite" style="margin:6px 0 0"></p></form>`;
  const saveNews=msg=>putFile("news.json",btoa(unescape(encodeURIComponent(JSON.stringify({posts:NEWS||news},null,1)))),msg);
- $("nForm").addEventListener("submit",async e=>{e.preventDefault();if(!tok()){st("Unlock first: type the admin password at the top.");return}
+ $("nForm").addEventListener("submit",async e=>{e.preventDefault();$("nForm").querySelector(".fstat").dataset.live="1";if(!tok()){st("Unlock first: type the admin password at the top.");return}
   const title=$("nTitle").value.trim();if(!title){st("Add a title for the post.");$("nTitle").focus();return}
   const vid=$("nVid").value.trim();if(vid&&!/^https:\/\//.test(vid)){st("The video link must start with https://");return}
   const id="n"+Date.now();const p={id,type:$("nType").value,title,date:$("nDate").value,text:$("nText").value.trim(),video:vid};
