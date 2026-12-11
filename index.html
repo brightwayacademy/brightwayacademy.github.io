@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://formsubmit.co https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/ https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script>if(window.top!==window.self&&/(^|\.)brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname)){try{window.top.location.replace(location.href)}catch(e){document.documentElement.style.display="none"}}</script>
-<meta name="bw-build" content="b20261211172548">
+<meta name="bw-build" content="b20261211175106">
 <script>
 (function(){var PM=/^(www\.)?brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname);window.BW_PM=PM;if(!PM)return;
 document.write('<base href="/">');
-try{var r=sessionStorage.getItem("bwRoute");if(r){sessionStorage.removeItem("bwRoute");history.replaceState(null,"",r)}}catch(e){}
+try{var r=sessionStorage.getItem("bwRoute"),lf=sessionStorage.getItem("bwLeft"),kp=sessionStorage.getItem("bwKeep");sessionStorage.removeItem("bwLeft");sessionStorage.removeItem("bwKeep");if(r){sessionStorage.removeItem("bwRoute");var lp=lf?lf.split("|"):null,same=lp&&lp[0]===r.split(/[?#]/)[0]&&Date.now()-(+lp[1])<20000;if(kp||!same)history.replaceState(null,"",r)}}catch(e){}
 if(location.hash.length>1&&/^#[\w-]+$/.test(location.hash)){history.replaceState(null,"","/"+location.hash.slice(1)+"/"+location.search)}})();
 </script>
 
@@ -1332,7 +1332,7 @@ window.addEventListener("hashchange",show);show();
 (()=>{const mine=(document.querySelector('meta[name="bw-build"]')||{}).content;if(!mine||mine==="BUILD"||location.protocol==="file:")return;let busy=false,lastCheck=0;
  async function check(){const now=Date.now();if(busy||now-lastCheck<60000)return;busy=true;lastCheck=now;
   try{const r=await fetch((window.BW_PM?"/index.html":location.pathname)+"?chk="+now,{cache:"no-store",headers:{Range:"bytes=0-1500"}});const t=(await r.text()).slice(0,4000);const m=t.match(/name="bw-build" content="([^"]+)"/);
-   if(m&&m[1]!==mine){let n=0;try{n=+sessionStorage.getItem("bwReload")||0}catch(e){}if(n<2){try{sessionStorage.setItem("bwReload",n+1)}catch(e){}if(window.BW_PM){try{sessionStorage.setItem("bwRoute",location.pathname+location.search+location.hash)}catch(e){}location.replace("/?v="+m[1]);return}location.replace(location.pathname+"?v="+m[1]+location.hash);return}}
+   if(m&&m[1]!==mine){let n=0;try{n=+sessionStorage.getItem("bwReload")||0}catch(e){}if(n<2){try{sessionStorage.setItem("bwReload",n+1)}catch(e){}if(window.BW_PM){try{sessionStorage.setItem("bwRoute",location.pathname+location.search+location.hash);sessionStorage.setItem("bwKeep","1")}catch(e){}location.replace("/?v="+m[1]);return}location.replace(location.pathname+"?v="+m[1]+location.hash);return}}
    try{sessionStorage.removeItem("bwReload")}catch(e){}}catch(e){}busy=false}
  check();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")check()});addEventListener("focus",check)})();
 
@@ -1354,6 +1354,8 @@ const ob=document.getElementById("wOpen");if(ob)ob.addEventListener("click",open
 let seen=false;try{seen=sessionStorage.getItem("bwWelcomed")==="1"}catch(e){}
 const home=(location.pathname==="/"||/\/(index\.html)?$/.test(location.pathname))&&["","#","#about","#about-glance"].includes(location.hash);
 if(!/[?&]admin\b/.test(location.search)&&!seen&&home)open();})();
+
+addEventListener("pagehide",()=>{try{if(window.BW_PM&&location.pathname!=="/")sessionStorage.setItem("bwLeft",location.pathname.replace(/\/?$/,"/")+"|"+Date.now())}catch(e){}});
 </script>
 <style>
 html body .slide,html body .card,html body form.f,html body .fee,html body .pcard,html body details{background:color-mix(in srgb,var(--paper) 78%,transparent)}
