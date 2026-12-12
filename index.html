@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://formsubmit.co https://docs.google.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/ https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script>if(window.top!==window.self&&/(^|\.)brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname)){try{window.top.location.replace(location.href)}catch(e){document.documentElement.style.display="none"}}</script>
-<meta name="bw-build" content="b20261212124656">
+<meta name="bw-build" content="b20261212125434">
 <script>
 (function(){var PM=/^(www\.)?brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname);window.BW_PM=PM;if(!PM)return;
 document.write('<base href="/">');
@@ -23,6 +23,7 @@ if(location.hash.length>1&&/^#[\w-]+$/.test(location.hash)){history.replaceState
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#1f3550">
 <link rel="canonical" href="https://brightwayacademy.co.zw/">
+<link rel="alternate" type="application/rss+xml" title="Brightway Academy News" href="https://brightwayacademy.co.zw/feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Brightway Academy">
 <meta property="og:title" content="Brightway Academy | Lighting into Brighter Futures">
@@ -1053,8 +1054,14 @@ const ytId=u=>{const m=String(u||"").match(/(?:youtu\.be\/|youtube\.com\/(?:watc
 const fmtDate=d=>{if(!d)return"";const t=new Date(d+"T12:00:00");return isNaN(t)?d:t.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})};
 const rich=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/(^|[\s(])\*([^\s*](?:[^*\n]*?[^\s*])?)\*(?=[\s.,;:!?)]|$)/gm,"$1<em>$2</em>");
 function newsCard(n){const y=ytId(n.video);const pv=NPREV[n.id];const imgs=Array.isArray(pv)?pv:pv?[pv]:n.imgs&&n.imgs.length?n.imgs.map(x=>x+"?v="+(n.v||"")):n.img?[n.img+"?v="+(n.v||"")]:[];const img=imgs.length===1?imgs[0]:"";const gal=imgs.length>1?`<div class="ngal n${Math.min(imgs.length,6)}">${imgs.map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(n.title)}, photo ${i+1} of ${imgs.length}" loading="lazy"></a>`).join("")}</div>`:"";const long=(n.text||"").length>260;
- return `<article class="card npost">${img?`<img class="nimg" src="${esc(img)}" alt="${esc(n.title)}" loading="lazy">`:gal}${y?`<div class="nvid"><iframe src="https://www.youtube-nocookie.com/embed/${y}" title="${esc(n.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`:""}<div class="nbody"><div class="nmeta"><span class="tag">${esc(n.type||"Story")}</span>${n.date?`<time>${esc(fmtDate(n.date))}</time>`:""}</div><h3>${esc(n.title)}</h3>${n.text?`<p class="ntext${long?" clamp":""}">${rich(n.text)}</p>${long?`<button type="button" class="linkbtn nmore">Read more</button>`:""}`:""}${n.video&&!y?`<a class="btn line" style="margin-top:10px" href="${esc(n.video)}" target="_blank" rel="noopener">Watch the video</a>`:""}${ADMIN?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="admb" data-nedit="${esc(n.id)}">Edit this post</button><button type="button" class="admb ldel" data-ndel="${esc(n.id)}">Delete this post</button></div>`:""}</div></article>`}
+ return `<article class="card npost" id="post-${esc(n.id)}">${img?`<img class="nimg" src="${esc(img)}" alt="${esc(n.title)}" loading="lazy">`:gal}${y?`<div class="nvid"><iframe src="https://www.youtube-nocookie.com/embed/${y}" title="${esc(n.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`:""}<div class="nbody"><div class="nmeta"><span class="tag">${esc(n.type||"Story")}</span>${n.date?`<time>${esc(fmtDate(n.date))}</time>`:""}</div><h3>${esc(n.title)}</h3>${n.text?`<p class="ntext${long?" clamp":""}">${rich(n.text)}</p>${long?`<button type="button" class="linkbtn nmore">Read more</button>`:""}`:""}${n.video&&!y?`<a class="btn line" style="margin-top:10px" href="${esc(n.video)}" target="_blank" rel="noopener">Watch the video</a>`:""}${ADMIN?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="admb" data-nedit="${esc(n.id)}">Edit this post</button><button type="button" class="admb ldel" data-ndel="${esc(n.id)}">Delete this post</button></div>`:""}</div></article>`}
+const SITE="https://brightwayacademy.co.zw";const xe=t=>String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");const plain=t=>String(t||"").replace(/\*\*(.+?)\*\*/g,"$1").replace(/(^|[\s(])\*([^*\n]+?)\*/gm,"$1$2");
+const postUrl=n=>SITE+"/news/?post="+encodeURIComponent(n.id);
+function buildFeed(){const L=(NEWS||news).filter(n=>n.date).slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,30);
+ const it=L.map(n=>{const im=(n.imgs&&n.imgs[0])||n.img;const d=new Date((n.date||"")+"T08:00:00Z");return `<item><title>${xe(n.title)}</title><link>${xe(postUrl(n))}</link><guid isPermaLink="false">brightway-${xe(n.id)}</guid>${isNaN(d)?"":`<pubDate>${d.toUTCString()}</pubDate>`}<category>${xe(n.type||"News")}</category><description>${xe(plain(n.text))}</description>${im?`<enclosure url="${xe(SITE+"/"+im)}" type="image/jpeg" length="0"/>`:""}</item>`}).join("");
+ return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Brightway Academy News and Events</title><link>${SITE}/news/</link><description>Stories, notices and events from Brightway Academy, Binga.</description><language>en</language>${it}</channel></rss>`}
 function drawNews(){const L=(NEWS||news).slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));$("newsFull").innerHTML=L.length?L.map(newsCard).join(""):'<p class="note">No news yet. Check back soon.</p>'}
+(()=>{const q=new URLSearchParams(location.search).get("post");if(!q)return;const go=()=>{const el=document.getElementById("post-"+q);if(!el||!el.offsetParent)return false;const p=el.querySelector(".clamp");if(p){p.classList.remove("clamp");const m=el.querySelector(".nmore");if(m)m.textContent="Show less"}el.scrollIntoView({block:"start"});el.style.outline="3px solid var(--teal)";setTimeout(()=>el.style.outline="",2500);return true};let k=0;const t=setInterval(()=>{if(go()||++k>24)clearInterval(t)},250)})();
 $("newsFull").addEventListener("click",e=>{const b=e.target.closest(".nmore");if(!b)return;const p=b.previousElementSibling;p.classList.toggle("clamp");b.textContent=p.classList.contains("clamp")?"Read more":"Show less"});
 drawNews();
 let VACS=[];const VPREV={};
@@ -1154,7 +1161,7 @@ if(ADMIN){
   <label>Story or details<textarea id="nText" rows="5" placeholder="Write the story, event details or notice here"></textarea><small class="note" style="display:block;margin-top:4px">Tip: put two stars around words to make them <strong>bold</strong>, like **31 December**. One star on each side makes <em>italics</em>, like *Source*.</small></label>
   <div class="two"><label>Photos (optional, up to 6)<input id="nImg" type="file" accept="image/*" multiple></label><label>Video link (optional)<input id="nVid" placeholder="YouTube or Facebook link"></label></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn red" type="submit" id="nGo">Publish post</button><button class="btn ghost" type="button" id="nCancel" hidden>Cancel editing</button></div><p class="note fstat" role="status" aria-live="polite" style="margin:6px 0 0"></p></form>`;
- const saveNews=msg=>putFile("news.json",btoa(unescape(encodeURIComponent(JSON.stringify({posts:NEWS||news},null,1)))),msg);
+ const saveNews=async msg=>{await putFile("news.json",btoa(unescape(encodeURIComponent(JSON.stringify({posts:NEWS||news},null,1)))),msg);try{await putFile("feed.xml",btoa(unescape(encodeURIComponent(buildFeed()))),"Update news feed")}catch(e){}};
  $("nForm").addEventListener("submit",async e=>{e.preventDefault();$("nForm").querySelector(".fstat").dataset.live="1";if(!tok()){st("Unlock first: type the admin password at the top.");return}
   const title=$("nTitle").value.trim();if(!title){st("Add a title for the post.");$("nTitle").focus();return}
   const vid=$("nVid").value.trim();if(vid&&!/^https:\/\//.test(vid)){st("The video link must start with https://");return}
@@ -1371,7 +1378,7 @@ g.addEventListener("click",e=>{if(e.target===g)close()});
 document.addEventListener("keydown",e=>{if(g.hidden)return;if(e.key==="Escape"){close();return}if(e.key==="Tab"){const f=[...g.querySelectorAll("button,a[href]")].filter(x=>x.offsetParent);const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 const ob=document.getElementById("wOpen");if(ob)ob.addEventListener("click",open);
 let seen=false;try{seen=sessionStorage.getItem("bwWelcomed")==="1"}catch(e){}
-const home=(location.pathname==="/"||/\/(index\.html)?$/.test(location.pathname))&&["","#","#about","#about-glance"].includes(location.hash);
+const home=(/^\/(index\.html)?$/.test(location.pathname))&&["","#","#about","#about-glance"].includes(location.hash);
 if(!/[?&]admin\b/.test(location.search)&&!seen&&home)open();})();
 
 addEventListener("pagehide",()=>{try{if(window.BW_PM&&location.pathname!=="/")sessionStorage.setItem("bwLeft",location.pathname.replace(/\/?$/,"/")+"|"+Date.now())}catch(e){}});
