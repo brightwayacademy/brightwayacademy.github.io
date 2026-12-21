@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://formsubmit.co https://docs.google.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/ https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script>if(window.top!==window.self&&/(^|\.)brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname)){try{window.top.location.replace(location.href)}catch(e){document.documentElement.style.display="none"}}</script>
-<meta name="bw-build" content="b20261221164648">
+<meta name="bw-build" content="b20261221164753">
 <script>
 (function(){var PM=/^(www\.)?brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname);window.BW_PM=PM;if(!PM)return;
 document.write('<base href="/">');
@@ -189,7 +189,7 @@ html.wlock,html.wlock body{overflow:hidden}
 .wpic img{width:100%;height:100%;object-fit:cover}.wpic img[src^="data:"]{width:70%;height:auto;object-fit:contain}
 .wkick{display:block;color:var(--teal);font-weight:600;font-size:14px;letter-spacing:.02em;text-transform:uppercase}
 .wverse{margin:6px 0 14px;padding:12px 16px;border-left:4px solid var(--teal);background:#f4f2e8;border-radius:0 10px 10px 0}.wverse p{margin:0 0 4px!important;font-style:italic;font-size:16px;color:var(--navy)}.wverse cite{font-style:normal;font-size:13px;font-weight:600;color:var(--teal)}
-.wverse{max-width:88%;margin:8px auto 16px!important;text-align:center}.wverse p{text-align:justify!important;text-align-last:center;-webkit-hyphens:none;hyphens:none;text-wrap:pretty}.wverse cite{display:block;text-align:center}
+.wverse{max-width:88%;margin:8px auto 16px!important;text-align:center}.wverse p{text-align:justify!important;text-align-last:center;-webkit-hyphens:none;hyphens:none}@media(min-width:700px){.wverse p{text-wrap:pretty}}.wverse cite{display:block;text-align:center}
 .welcome h3{font-size:clamp(22px,3vw,28px);margin:4px 0 12px}.welcome p{margin:0 0 12px}
 .wsig{margin-top:16px!important;line-height:1.35}.wsig b{display:block;font-size:17px}.wsig span{color:var(--soft);font-size:14px}
 .wbtns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0!important}
@@ -1407,11 +1407,11 @@ html body .ft tfoot td,html body .ft th{background:color-mix(in srgb,var(--bg) 7
 .wm img{opacity:.09}
 </style>
 <script>
-(function(){var SKIP='.pcard,.vals2,.lbox,.lpick,.album,.fcontact,footer,nav,form,label,.wverse,.wbtns,.wreopen,.wsig,.fstat,.kf,.ph';
+(function(){var SKIP='.lpick,.album .cover,.fcontact,footer,nav,form,label,.wverse,.wbtns,.wreopen,.wsig,.fstat,.kf,.vals';
 function jz(){document.querySelectorAll('.page p,.page li,#wgate p').forEach(function(p){
  if(p.closest(SKIP)){if(p.classList.contains('jz'))p.classList.remove('jz');return}
  var w=p.clientWidth;if(!w)return;var box=p.closest('.wrap,.wcard,#wgate')||document.body;
- var ok=(p.textContent||'').trim().length>90&&(w>=480||w>=box.clientWidth*.7);if(p.classList.contains('jz')!==ok)p.classList.toggle('jz',ok)})}
+ var ok=(p.textContent||'').trim().length>40;if(p.classList.contains('jz')!==ok)p.classList.toggle('jz',ok)})}
 var t;function q(){clearTimeout(t);t=setTimeout(jz,80)}
 addEventListener('load',q);addEventListener('resize',q);addEventListener('hashchange',q);addEventListener('popstate',q);
 new MutationObserver(q).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','style','class']});q()})();
