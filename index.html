@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://formsubmit.co https://docs.google.com https://script.google.com https://script.googleusercontent.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/ https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script>if(window.top!==window.self&&/(^|\.)brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname)){try{window.top.location.replace(location.href)}catch(e){document.documentElement.style.display="none"}}</script>
-<meta name="bw-build" content="b20261222212515">
+<meta name="bw-build" content="b20261222213115">
 <script>
 (function(){var PM=/^(www\.)?brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname);window.BW_PM=PM;if(!PM)return;
 document.write('<base href="/">');
@@ -1417,7 +1417,7 @@ $("lUp").addEventListener("submit",async e=>{e.preventDefault();const f=e.curren
  catch(x){bad(x&&x.message==="setup"?setupMsg:fbErr(x&&x.code,role))}
  finally{btn.disabled=false}});
 if(ADMIN&&$("lnAdmin")){const P=$("lnAdmin");
- P.innerHTML='<div class="lnadm"><h2>Learner number list</h2><p class="note">Only students whose learner number is on this list can create a portal account. Update it at the start of each term.</p>'
+ P.innerHTML='<div class="lnadm"><h2>Learner number list</h2><p class="note">Only students whose learner number is on this list can create a portal account. Update it once a week, so newly admitted learners can sign up within days.</p>'
  +'<div id="lnSignin" class="two"><label>Office email<input id="lnEm" type="email" autocomplete="username"></label><label>Office portal password<span class="pwf"><input id="lnPw" type="password" autocomplete="current-password"><button type="button" class="pweye" aria-label="Show password">Show</button></span></label><button type="button" class="btn navy" id="lnGo">Sign in to manage the list</button></div>'
  +'<div id="lnTools" hidden><label>Learner numbers (one per line, or copy a column from Excel)<textarea id="lnList" rows="8" spellcheck="false" placeholder="BA2028-0001&#10;BA2028-0002"></textarea></label><div class="lnbtns"><button type="button" class="btn red" id="lnAdd">Add to list</button><button type="button" class="btn line" id="lnDel">Remove from list</button><button type="button" class="btn line" id="lnCount">How many are on the list?</button><button type="button" class="linkbtn" id="lnOut">Sign out</button></div></div>'
  +'<p class="note" id="lnMsg" role="status"></p></div>';
