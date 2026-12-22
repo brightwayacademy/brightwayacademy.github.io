@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://formsubmit.co https://docs.google.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/ https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script>if(window.top!==window.self&&/(^|\.)brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname)){try{window.top.location.replace(location.href)}catch(e){document.documentElement.style.display="none"}}</script>
-<meta name="bw-build" content="b20261222154149">
+<meta name="bw-build" content="b20261222154708">
 <script>
 (function(){var PM=/^(www\.)?brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname);window.BW_PM=PM;if(!PM)return;
 document.write('<base href="/">');
@@ -1495,7 +1495,7 @@ $("enqForm").addEventListener("submit",async e=>{e.preventDefault();const box=$(
  btn.disabled=true;btn.textContent="Sending…";box.className="ok on";box.textContent="Sending your message…";
  try{
   const fd=new FormData();Object.entries({_subject:"Website enquiry: "+subj,_template:"table",_replyto:val("eMail"),_captcha:"false",Name:val("eName"),Email:val("eMail"),Phone:val("ePhone"),Subject:subj,Message:val("eMsg")}).forEach(([k,v])=>fd.append(k,v));
-  const r=await fetch("https://formsubmit.co/ajax/brightwayacademy2026@gmail.com",{method:"POST",headers:{"Accept":"application/json"},body:fd});
+  const r=await fetch("https://formsubmit.co/ajax/075ce31d49dd38e76be1dc8959e82b84",{method:"POST",headers:{"Accept":"application/json"},body:fd});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||String(j.success)==="false")throw new Error(j.message||"failed");
   $("enqForm").reset();box.className="ok on";box.textContent="Thank you, your message has been sent to Brightway Academy. We will reply to "+(j&&j.email?j.email:"your email")+" as soon as possible.";
