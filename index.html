@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://formsubmit.co https://docs.google.com https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/ https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script>if(window.top!==window.self&&/(^|\.)brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname)){try{window.top.location.replace(location.href)}catch(e){document.documentElement.style.display="none"}}</script>
-<meta name="bw-build" content="b20261222181424">
+<meta name="bw-build" content="b20261222192220">
 <script>
 (function(){var PM=/^(www\.)?brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname);window.BW_PM=PM;if(!PM)return;
 document.write('<base href="/">');
@@ -191,6 +191,9 @@ html.wlock,html.wlock body{overflow:hidden}
 .wkick{display:block;color:var(--teal);font-weight:600;font-size:14px;letter-spacing:.02em;text-transform:uppercase}
 .wverse{margin:6px 0 14px;padding:12px 16px;border-left:4px solid var(--teal);background:#f4f2e8;border-radius:0 10px 10px 0}.wverse p{margin:0 0 4px!important;font-style:italic;font-size:16px;color:var(--navy)}.wverse cite{font-style:normal;font-size:13px;font-weight:600;color:var(--teal)}
 .wverse{max-width:88%;margin:8px auto 16px!important;text-align:center}.wverse p{text-align:justify!important;text-align-last:center;-webkit-hyphens:none;hyphens:none}@media(min-width:700px){.wverse p{text-wrap:pretty}}.wverse cite{display:block;text-align:center}
+.f[data-pf=up] select{background:var(--bg);font-weight:400;color:var(--ink);border:1px solid var(--line)}
+.ptabs{display:none!important}.pwrap .f{border-radius:16px}.lcreate{margin:6px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--soft);display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lcreate .linkbtn{min-height:0;padding:0;font-weight:700}
+.lhelp{position:relative;display:flex;justify-content:flex-end;margin:-6px -4px 2px}.lhelp .linkbtn{font-weight:600}.lhelpbox{position:absolute;right:0;top:100%;z-index:5;display:grid;gap:6px;min-width:250px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 24px rgba(31,53,80,.15);font-size:14px;text-align:left}.lhelpbox[hidden]{display:none}.lhelpbox a{color:var(--teal);font-weight:600;overflow-wrap:anywhere}
 .wsigbox{position:relative;display:block;width:300px;max-width:78%;height:40px;border-bottom:2.5px solid var(--maroon);margin:20px 0 6px;z-index:0}.wsigbox::after{content:"";position:absolute;left:0;right:0;bottom:-6px;border-bottom:1px solid var(--navy);opacity:.55}.wsig>b,.wsig>span{position:relative;z-index:1;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff}.wsigimg{position:absolute;left:-2.6px;top:-6.6px;height:96px;width:auto;overflow:visible;opacity:.92}
 .wci{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:10px;margin-top:8px}.wcl{min-width:0}.wcl a{white-space:nowrap}@media(max-width:480px){.wcontact{font-size:14px;padding:12px}.wcl a[href^="mailto"]{white-space:normal;word-break:break-all}}.wicb{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff}.wicb.wicw{background:#25d366}.wic{width:17px;height:17px}.wcontact .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wcontact{list-style:none;margin:0 0 16px;padding:12px 16px;border-left:4px solid var(--teal);background:#f4f2e8;border-radius:0 10px 10px 0;font-size:15px;line-height:1.7}.wcontact li{text-align:left!important;hyphens:manual!important}.wcontact a{color:var(--teal);font-weight:600;overflow-wrap:anywhere}
@@ -875,9 +878,10 @@ header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
 
 <!-- E-LEARNING -->
 <section class="page" id="e-learning" aria-label="Students E-Learning Portal">
-  <div class="ph"><div class="wrap"><h1>E-learning portal</h1><p>Notes, assignments and marks for every subject, at school and at home.</p></div></div>
+  <div class="ph"><div class="wrap"><h1>E-learning portal</h1></div></div>
   <div class="band"><div class="wrap">
     <div class="pwrap lbox lone" id="lGate">
+      <div class="lhelp"><button type="button" class="linkbtn" id="lHelpBtn" aria-expanded="false" aria-controls="lHelpBox">Need help?</button><div class="lhelpbox" id="lHelpBox" hidden><b>Contact the Administrator</b><a href="https://wa.me/263713664159" target="_blank" rel="noopener">WhatsApp +263 713 664 159</a><a href="mailto:brightwayacademy2026@gmail.com">brightwayacademy2026@gmail.com</a><a href="tel:+263775048650">Call +263 775 048 650</a></div></div>
       <h2>Are you a Student or a Facilitator?</h2>
       <div class="lrole" role="radiogroup" aria-label="I am a"><button type="button" role="radio" aria-checked="false" data-role="student">Student</button><button type="button" role="radio" aria-checked="false" data-role="fac">Facilitator</button></div>
       <p class="note lpick" id="lPick">Choose one to sign in or sign up.</p>
@@ -885,10 +889,11 @@ header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
       <div class="ptabs" role="tablist"><button type="button" class="on" data-ptab="in">Sign in</button><button type="button" data-ptab="up">Sign up</button></div>
       <form class="f" data-pf="in" onsubmit="return false">
         <div id="authOut" style="display:grid;gap:12px">
-          <p class="note" style="margin:0">Sign in with the <b>Google account the school approved for you</b>. New to the portal? Tap <b>Sign up</b> above.</p>
+          <h3 style="margin:0">Sign in</h3>
+          <p class="note" style="margin:0">Sign in with the <b>Google account the school approved for you</b>.</p>
           <div id="gsiBtn" class="gsibox"></div>
           <p class="note lerr" id="authMsg" style="margin:0" role="status"></p>
-          <button type="button" class="linkbtn" data-reset>Forgot email or password?</button>
+          <p class="lcreate">New to the portal? <button type="button" class="linkbtn" data-ptab="up">Create an account</button></p>
         </div>
         <div id="authIn" hidden style="display:grid;gap:12px">
           <div class="lwho"><div><b id="whoName"></b><small id="whoMail"></small></div><button type="button" class="linkbtn" id="signOut">Sign out</button></div>
@@ -903,16 +908,19 @@ header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
         </div>
       </form>
       <form class="f" data-pf="up" hidden novalidate data-req="Student account request">
-        <p class="note" style="margin:0" data-for="student">New learners: request your account. The school office emails your sign-in details and class codes.</p>
+        <h3 style="margin:0">Create an account</h3>
         <p class="note" style="margin:0" data-for="fac">New facilitators: request your account. The office sets up your classes and adds them to the portal.</p>
-        <div class="two" data-for="student"><label>Learner number<input name="Learner number"></label><label>Grade or form<input name="Grade or form" placeholder="e.g. Form 3" required></label></div>
-        <label data-for="fac">Subjects you teach<input name="Subjects" placeholder="e.g. Biology, Chemistry" required></label>
+        <div class="two" data-for="student"><label>First name *<input name="First name" required autocomplete="given-name" autocapitalize="words"></label><label>Surname (family name) *<input name="Surname" required autocomplete="family-name" autocapitalize="words"></label></div>
+        <div class="two" data-for="student"><label>Sex *<select name="Sex" required><option value="">Choose…</option><option>Female</option><option>Male</option></select></label><label>Grade/Form *<select name="Grade or form" required><option value="">Choose…</option><option>ECD A</option><option>ECD B</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option><option>Form 5</option><option>Form 6</option></select></label></div>
+        <label data-for="student">Learner number *<input name="Learner number" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="As given by the school office"></label>
+        <label data-for="fac">Subjects you teach *<input name="Subjects" placeholder="e.g. Biology, Chemistry" required></label>
         <label data-for="fac">Levels you teach<input name="Levels" placeholder="e.g. Form 3, Form 4"></label>
-        <label>Phone number<input name="Phone" inputmode="tel" autocomplete="tel"></label>
-        <p class="note" style="margin:0">Your name and email address come from your Google account in the next step.</p>
-        <button class="btn red" type="submit">Continue</button>
-        <div class="gstep" hidden style="display:grid;gap:8px;justify-items:start"><p class="note" style="margin:0"><b>Last step:</b> confirm your name and email with Google.</p><div class="gsibox gsiUp"></div><button type="button" class="linkbtn gback">Change my details</button></div>
-        <div class="ok" role="status"></div></form>
+        <label data-for="fac">Phone number<input name="Phone" inputmode="tel" autocomplete="tel"></label>
+        <p class="note" style="margin:0" data-for="fac">Your name and email address come from your Google account in the next step.</p>
+        <button class="btn red" type="submit"><span data-for="student">Create my account</span><span data-for="fac">Continue</span></button>
+        <div class="gstep" hidden style="display:grid;gap:8px;justify-items:start"><p class="note" style="margin:0"><b>Last step:</b> confirm your email address with Google.</p><div class="gsibox gsiUp"></div><button type="button" class="linkbtn gback">Change my details</button></div>
+        <div class="ok" role="status"></div>
+        <p class="lcreate">Already have an account? <button type="button" class="linkbtn" data-ptab="in">Sign in</button></p></form>
       <form class="f" data-pf="reset" hidden onsubmit="return false"><h3 style="margin:0">Forgot your email or password?</h3>
         <p class="note" style="margin:0">Your portal password is your Google account password. Google sends a reset code to your own email address or phone, so you can set a new password yourself, at any time.</p>
         <ol class="lsteps" style="margin:0"><li>Tap <b>Send me a reset code</b>.</li><li>Enter your email address.</li><li>Type in the code sent to your email or phone.</li><li>Choose a new password, then come back and sign in.</li></ol>
@@ -922,7 +930,6 @@ header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
         <button type="button" class="linkbtn" data-back>Back to sign in</button></form>
       </div>
     </div>
-    <p class="note" style="margin-top:16px;text-align:center">Still need help? Contact the Administrator on <a href="mailto:brightwayacademy2026@gmail.com">email</a> or <a href="https://wa.me/263713664159">WhatsApp</a>.</p>
     <div id="portalAdmin"></div>
     <div id="classes"></div>
   </div></div>
@@ -1075,13 +1082,13 @@ header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
   <div class="ph"><div class="wrap"><h1>Parent portal</h1><p>Your child's attendance, results, fee balance and school notices in one place.</p></div></div>
   <div class="band"><div class="wrap split">
     <div><h2>What parents can see</h2><ul class="ticks"><li><b>Results and reports</b>Test marks and term reports for each child.</li><li><b>Attendance</b>Daily attendance and punctuality records.</li><li><b>Fees</b>Fee statements, balances and payment history.</li><li><b>Notices</b>Letters, meeting dates and AGM notices.</li></ul></div>
-    <div class="pwrap"><div class="ptabs" role="tablist"><button type="button" class="on" data-ptab="in">Sign in</button><button type="button" data-ptab="up">Sign up</button></div><form class="f" data-portal data-pf="in"><h3>Parent sign in</h3><label for="pPh">Phone number or email<input id="pPh" autocomplete="username"></label><label for="pPw">Password<input id="pPw" type="password" autocomplete="current-password"></label><button class="btn navy" type="submit">Sign in</button><p class="note" style="margin:0">New here? Choose <b>Sign up</b> at the top to request your account.</p><div class="ok" role="status"></div><button type="button" class="linkbtn" data-reset="pReset">Forgot your password?</button></form>
+    <div class="pwrap"><div class="ptabs" role="tablist"><button type="button" class="on" data-ptab="in">Sign in</button><button type="button" data-ptab="up">Sign up</button></div><form class="f" data-portal data-pf="in"><h3>Parent sign in</h3><label for="pPh">Phone number or email<input id="pPh" autocomplete="username"></label><label for="pPw">Password<input id="pPw" type="password" autocomplete="current-password"></label><button class="btn navy" type="submit">Sign in</button><p class="lcreate">New here? <button type="button" class="linkbtn" data-ptab="up">Create an account</button></p><div class="ok" role="status"></div><button type="button" class="linkbtn" data-reset="pReset">Forgot your password?</button></form>
     <form class="f signup" data-pf="up" hidden novalidate><h3>Parent sign up</h3><p class="note" style="margin:0">Parents and guardians: request your portal account here. The school office confirms you are the registered parent or guardian and emails your sign-in details, usually within one working day.</p>
       <label for="ppU1">Parent or guardian's full name<input id="ppU1" autocomplete="name"></label>
       <div class="two"><label for="ppU2">Child's full name<input id="ppU2"></label><label for="ppU3">Child's learner number<input id="ppU3"></label></div>
       <label for="ppU4">Email address<input id="ppU4" type="email" autocomplete="email"></label>
       <label for="ppU5">Phone number<input id="ppU5" inputmode="tel" autocomplete="tel"></label>
-      <button class="btn red" type="submit">Request my account</button><p class="note" style="margin:0">Already have an account? <button type="button" class="linkbtn" data-ptab="in" style="min-height:0;padding:0">Sign in</button></p><div class="ok" role="status"></div></form>
+      <button class="btn red" type="submit">Request my account</button><p class="lcreate">Already have an account? <button type="button" class="linkbtn" data-ptab="in">Sign in</button></p><div class="ok" role="status"></div></form>
     <form class="f reset" id="pReset" data-pf="reset" hidden novalidate><h3>Reset your password</h3><p class="note" style="margin:0">Request a new password at any time, day or night. The school office emails you a new password, usually within one working day.</p>
       <label for="pRId">Phone number used to log in<input id="pRId" inputmode="tel"></label>
       <label for="pRName">Parent's full name and learner's name<input id="pRName"></label>
@@ -1095,8 +1102,7 @@ header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
   <div class="ph"><div class="wrap"><h1>Contact us</h1></div></div>
   <div class="band"><div class="wrap" style="max-width:760px">
     <form class="f" id="enqForm" novalidate>
-      <h3>Send us an email</h3>
-      <p class="note" style="margin:0">Write to the Academy directly from this page. You don't need an email app.</p>
+      <h3>Send us an Inquiry</h3>
       <label for="eName">Your name *<input id="eName" required autocomplete="name"></label>
       <div class="two"><label for="eMail">Your email *<input id="eMail" type="email" required autocomplete="email"></label><label for="ePhone">Phone or WhatsApp<input id="ePhone" inputmode="tel" autocomplete="tel"></label></div>
       <label for="eSubj">Subject<input id="eSubj" placeholder="For example: Form 1 places for 2027"></label>
@@ -1339,7 +1345,7 @@ function setRole(r){const g=$("lGate"),b=g.querySelector(`[data-role="${r}"]`);i
 function showAuth(){const g=$("lGate");if(AUTH){setRole(AUTH.role);$("authOut").hidden=true;$("authIn").hidden=false;$("whoName").textContent=AUTH.name||"Signed in";$("whoMail").textContent=AUTH.email+" · "+(AUTH.role==="fac"?"Facilitator":"Student");g.classList.add("authed");g.querySelector("h2").textContent="Welcome back";g.querySelectorAll(".lrole,#lPick,.ptabs").forEach(e=>e.hidden=true);g.querySelectorAll("[data-pf]").forEach(f=>f.hidden=f.dataset.pf!=="in")}
  else{$("authOut").hidden=false;$("authIn").hidden=true;g.classList.remove("authed");g.querySelector("h2").textContent="Are you a Student or a Facilitator?";g.querySelectorAll(".lrole,.ptabs").forEach(e=>e.hidden=false)}}
 async function onCred(resp){const msg=$("authMsg");try{const p=JSON.parse(decodeURIComponent(escape(atob(resp.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")))));
- if(SIGNUP&&!SIGNUP.f.hidden){const S=SIGNUP;SIGNUP=null;if(!p.email_verified){const b=S.f.querySelector(".ok");b.className="ok on err";b.textContent="This Google account's email is not verified. Please use another account.";return}const d=S.data.slice();const at=/^Role$/.test((d[0]||[])[0])?1:0;d.splice(at,0,["Name",p.name||""]);d.push(["Email",String(p.email||"").toLowerCase()]);sendReq(S.f,d);return}
+ if(SIGNUP&&!SIGNUP.f.hidden){const S=SIGNUP;SIGNUP=null;if(!p.email_verified){const b=S.f.querySelector(".ok");b.className="ok on err";b.textContent="This Google account's email is not verified. Please use another account.";return}const d=S.data.slice();const at=/^Role$/.test((d[0]||[])[0])?1:0;const fn=(d.find(x=>x[0]==="First name")||[])[1],sn=(d.find(x=>x[0]==="Surname")||[])[1];d.splice(at,0,["Name",fn||sn?[fn,sn].filter(Boolean).join(" "):(p.name||"")]);d.push(["Email",String(p.email||"").toLowerCase()]);sendReq(S.f,d);return}
  const email=String(p.email||"").toLowerCase();if(!p.email_verified){msg.textContent="This Google account's email is not verified.";return}
  const h=await sha(email),entry=PORTAL.allow.find(a=>a.h===h),dom=(PORTAL.domain||"").toLowerCase();
  const ok=entry||(dom&&email.endsWith("@"+dom));
@@ -1354,19 +1360,21 @@ fetch("portal.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null
 function drawClasses(){fillPicker();if(!ADMIN)return;const seen=new Set();$("classes").innerHTML='<h2 style="margin-top:34px">Manage subject classrooms</h2><p class="note">Only visible in admin mode.</p>'+depts.filter(d=>d.id!=="dept-stem").map(d=>{const subs=d.s.filter(x=>!seen.has(x)&&seen.add(x));return `<h3 class="lgrp">${esc(d.h)}</h3><div class="lgrid">${subs.map(x=>{const k=slug(x),L=clsList(k);return `<div class="card lcls"><b>${esc(x)}</b>${L.length?`<div class="llist">${L.map(c=>`<div class="lrow">${c.url?`<a class="btn navy lbtn" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.level||"Open classroom")}</a>`:`<span class="lbtn lnolink">${esc(c.level||"Class")}</span>`}${c.code?`<small>Code: <b>${esc(c.code)}</b></small>`:""}</div>`).join("")}</div>`:`<span class="lsoon">Classroom coming soon</span>`}${ADMIN?`<div class="adm" data-k="${k}">${L.map(c=>`<div class="ledit"><input class="admn llev" list="lvls" placeholder="Level, e.g. Form 3" value="${esc(c.level||"")}"><input class="admn lurl" placeholder="Google Classroom link" value="${esc(c.url||"")}"><input class="admn lcode" placeholder="Class code (optional)" value="${esc(c.code||"")}"><button type="button" class="admb ldel" data-del>Remove this class</button></div>`).join("")}<button type="button" class="admb ladd" data-add>+ Add a class</button><button type="button" class="admb" data-cls="${k}">Save classes</button></div>`:""}</div>`}).join("")}</div>`}).join("")+(ADMIN?`<datalist id="lvls">${["ECD A","ECD B","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7","Form 1","Form 2","Form 3","Form 4","Form 5","Form 6"].map(v=>`<option value="${v}">`).join("")}</datalist>`:"")}
 drawClasses();
 document.querySelectorAll("#lGate [data-role]").forEach(b=>b.addEventListener("click",()=>{const r=b.dataset.role,g=$("lGate");g.dataset.role=r;g.querySelectorAll("[data-role]").forEach(x=>x.setAttribute("aria-checked",String(x===b)));
- g.querySelectorAll("[data-for]").forEach(el=>{el.hidden=el.dataset.for!==r;el.querySelectorAll("input").forEach(i=>i.disabled=el.hidden)});
+ g.querySelectorAll("[data-for]").forEach(el=>{el.hidden=el.dataset.for!==r;el.querySelectorAll("input,select").forEach(i=>i.disabled=el.hidden)});
  g.querySelector("form[data-req]").dataset.req=r==="student"?"Student account request":"Facilitator account request";$("lForms").hidden=false;$("lPick").hidden=true}));
+{const hb=$("lHelpBtn"),hx=$("lHelpBox");hb.addEventListener("click",e=>{e.stopPropagation();hx.hidden=!hx.hidden;hb.setAttribute("aria-expanded",String(!hx.hidden))});document.addEventListener("click",e=>{if(!hx.hidden&&!hx.contains(e.target)){hx.hidden=true;hb.setAttribute("aria-expanded","false")}});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!hx.hidden){hx.hidden=true;hb.setAttribute("aria-expanded","false");hb.focus()}})}
 let SIGNUP=null;
 const sendReq=async(f,data)=>{const box=f.querySelector(".ok");box.className="ok on";box.textContent="Sending…";
  try{const GF="https://docs.google.com/forms/d/e/1FAIpQLScIEofngKo3DrWnOpZCHK-ESfo4a83jFfskbRn6I4_bgfJyzQ/formResponse",E={"Role":"entry.1630961725","Name":"entry.1723606858","Learner number":"entry.1144816362","Grade or form":"entry.1546327504","Subjects":"entry.600093439","Levels":"entry.1573332390","Email":"entry.2124908915","Phone":"entry.1741497366"};const fd=new URLSearchParams();data.forEach(([k,v])=>{if(E[k]&&v)fd.append(E[k],v)});
   await fetch(GF,{method:"POST",mode:"no-cors",body:fd});
+  try{const g=k=>(data.find(d=>d[0]===k)||[])[1]||"",role=g("Role")||"Student",q=new URLSearchParams({name:g("Name")||"Portal user",email:g("Email"),phone:g("Phone"),subject:"Portal account request: "+role,message:data.filter(d=>d[1]).map(d=>d[0]+": "+d[1]).join("\n")+"\n\nPlease create this "+role.toLowerCase()+"'s portal account and email the sign-in details."});navigator.sendBeacon&&navigator.sendBeacon("https://script.google.com/macros/s/AKfycbxsyaPFdbUjUKLjfxC-JGRIM3v1dp4puKsMjs_-g5bvZWF6J0YXCHJNZH1YsjbpZ5LW/exec",q)}catch(_){}
   const em=(data.find(d=>d[0]==="Email")||[])[1]||"";f.reset();f.querySelector(".gstep").hidden=true;f.querySelector("button[type=submit]").hidden=false;box.innerHTML="Thank you. Your request has been sent for <b>"+esc(em)+"</b>. The school office will email your sign-in details, usually within one working day."}
  catch(x){box.className="ok on err";box.textContent="Sorry, your request could not be sent just now. Please check your internet connection and try again in a few minutes."}};
 document.querySelectorAll("form[data-req]").forEach(f=>{f.addEventListener("submit",e=>{e.preventDefault();const box=f.querySelector(".ok");
- const miss=[...f.querySelectorAll("[required]:not(:disabled)")].find(i=>!i.value.trim());if(miss){box.className="ok on err";box.textContent="Please fill in "+miss.parentElement.firstChild.textContent.trim()+".";miss.focus();return}
- const data=[...f.querySelectorAll("input:not(:disabled)")].map(i=>[i.name,i.value.trim()]).filter(d=>d[0]);if(!/^Student/.test(f.dataset.req))data.unshift(["Role",f.dataset.req.split(" ")[0]]);
+ const miss=[...f.querySelectorAll("[required]:not(:disabled)")].find(i=>!i.value.trim());if(miss){box.className="ok on err";box.textContent="Please fill in your "+miss.parentElement.firstChild.textContent.replace(/\*/g,"").trim().toLowerCase()+".";miss.focus();return}
+ const data=[...f.querySelectorAll("input:not(:disabled),select:not(:disabled)")].map(i=>[i.name,i.value.trim()]).filter(d=>d[0]);if(!/^Student/.test(f.dataset.req))data.unshift(["Role",f.dataset.req.split(" ")[0]]);
  SIGNUP={f,data};box.className="ok";box.textContent="";f.querySelector("button[type=submit]").hidden=true;const st=f.querySelector(".gstep");st.hidden=false;
- const gb=f.querySelector(".gsiUp");if(window.google&&google.accounts&&PORTAL.clientId){gb.innerHTML="";google.accounts.id.renderButton(gb,{theme:"filled_blue",size:"large",shape:"pill",text:"signup_with",width:280})}else gb.innerHTML='<p class="note" style="margin:0">Google sign-in is still loading. Wait a moment and tap Continue again.</p>'});
+ const gb=f.querySelector(".gsiUp");let tries=0;const draw=()=>{if(window.google&&google.accounts&&PORTAL.clientId){gb.innerHTML="";google.accounts.id.renderButton(gb,{theme:"filled_blue",size:"large",shape:"pill",text:"signup_with",width:280})}else if(++tries<20){gb.innerHTML='<p class="note" style="margin:0">Loading Google sign-in…</p>';setTimeout(draw,500)}else gb.innerHTML='<p class="note" style="margin:0">Google sign-in could not load. Check your internet connection, then tap Change my details and try again.</p>'};draw()});
  f.querySelector(".gback").addEventListener("click",()=>{SIGNUP=null;f.querySelector(".gstep").hidden=true;f.querySelector("button[type=submit]").hidden=false})});
 fetch("staff.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){Object.assign(SD.names,d.names||{});Object.assign(SD.v,d.v||{});Object.assign(SD.bios,d.bios||{});Object.assign(SD.cls,d.cls||{});drawStaff();drawClasses()}}).catch(()=>{});
 if(ADMIN){
