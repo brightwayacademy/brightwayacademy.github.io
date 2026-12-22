@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://formsubmit.co https://docs.google.com https://script.google.com https://script.googleusercontent.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/ https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script>if(window.top!==window.self&&/(^|\.)brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname)){try{window.top.location.replace(location.href)}catch(e){document.documentElement.style.display="none"}}</script>
-<meta name="bw-build" content="b20261223003341">
+<meta name="bw-build" content="b20261223010501">
 <script>
 (function(){var PM=/^(www\.)?brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname);window.BW_PM=PM;if(!PM)return;
 document.write('<base href="/">');
@@ -1368,6 +1368,9 @@ drawClasses();
 document.querySelectorAll("#lGate [data-role]").forEach(b=>b.addEventListener("click",()=>{const r=b.dataset.role,g=$("lGate");g.dataset.role=r;g.querySelectorAll("[data-role]").forEach(x=>x.setAttribute("aria-checked",String(x===b)));
  g.querySelectorAll("[data-for]").forEach(el=>{el.hidden=el.dataset.for!==r;el.querySelectorAll("input,select").forEach(i=>i.disabled=el.hidden)});
  $("lForms").hidden=false;$("lPick").hidden=true}));
+{const g=$("lGate");const collapse=()=>{if(AUTH||$("lForms").hidden)return;const up=$("lUp"),li=$("lIn");if(up)up.reset();if(li)li.reset();g.querySelectorAll(".ok.on,#authMsg").forEach(m=>{if(m.id==="authMsg"){m.textContent="";m.classList.remove("okmsg")}else{m.className="ok";m.textContent=""}});const sd=$("subSel");if(sd)sd.open=false;pshow(g,"in");g.querySelectorAll("[data-role]").forEach(x=>x.setAttribute("aria-checked","false"));delete g.dataset.role;$("lForms").hidden=true;$("lPick").hidden=false;if(document.activeElement&&g.contains(document.activeElement))document.activeElement.blur()};
+ document.addEventListener("pointerdown",e=>{if(!g.offsetParent||g.contains(e.target))return;const t=e.target;if(t.closest&&t.closest("#actBox,#lnAdmin,dialog,.wafloat,.wa-float"))return;collapse()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&g.offsetParent&&!(($("subSel")||{}).open))collapse()})}
 {const hb=$("lHelpBtn"),hx=$("lHelpBox");hb.addEventListener("click",e=>{e.stopPropagation();hx.hidden=!hx.hidden;hb.setAttribute("aria-expanded",String(!hx.hidden))});document.addEventListener("click",e=>{if(!hx.hidden&&!hx.contains(e.target)){hx.hidden=true;hb.setAttribute("aria-expanded","false")}});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!hx.hidden){hx.hidden=true;hb.setAttribute("aria-expanded","false");hb.focus()}})}
 let SIGNUP=null;
 const sendReq=async(f,data)=>{const box=f.querySelector(".ok");box.className="ok on";box.textContent="Sending…";
