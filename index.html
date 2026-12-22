@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://formsubmit.co https://docs.google.com https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/ https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://formsubmit.co https://docs.google.com https://script.google.com https://script.googleusercontent.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/ https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script>if(window.top!==window.self&&/(^|\.)brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname)){try{window.top.location.replace(location.href)}catch(e){document.documentElement.style.display="none"}}</script>
-<meta name="bw-build" content="b20261222194210">
+<meta name="bw-build" content="b20261222205255">
 <script>
 (function(){var PM=/^(www\.)?brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname);window.BW_PM=PM;if(!PM)return;
 document.write('<base href="/">');
@@ -193,6 +193,7 @@ html.wlock,html.wlock body{overflow:hidden}
 .wverse{max-width:88%;margin:8px auto 16px!important;text-align:center}.wverse p{text-align:justify!important;text-align-last:center;-webkit-hyphens:none;hyphens:none}@media(min-width:700px){.wverse p{text-wrap:pretty}}.wverse cite{display:block;text-align:center}
 .f[data-pf=up] select{background:var(--bg);font-weight:400;color:var(--ink);border:1px solid var(--line)}
 .ptabs{display:none!important}.pwrap .f{border-radius:16px}.lcreate{margin:6px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--soft);display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lcreate .linkbtn{min-height:0;padding:0;font-weight:700}
+.pwf{position:relative;display:block}.pwf input{width:100%;padding-right:72px}.pweye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--teal);font:600 14px Poppins,sans-serif;min-height:40px;padding:0 10px;cursor:pointer}.pwrules{list-style:none;margin:-4px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:13px;color:var(--soft)}.pwrules li{position:relative;padding-left:20px}.pwrules li::before{content:"";position:absolute;left:2px;top:.45em;width:9px;height:9px;border-radius:50%;border:1.5px solid #a9a397}.pwrules li.met{color:var(--teal);font-weight:600}.pwrules li.met::before{background:var(--teal);border-color:var(--teal)}#lGate .f select{background:var(--bg);font-weight:400;color:var(--ink);border:1px solid var(--line)}
 .lhelp{position:relative;display:flex;justify-content:flex-end;margin:-6px -4px 2px}.lhelp .linkbtn{font-weight:600}.lhelpbox{position:absolute;right:0;top:100%;z-index:5;display:grid;gap:6px;min-width:250px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 24px rgba(31,53,80,.15);font-size:14px;text-align:left}.lhelpbox[hidden]{display:none}.lhelpbox a{color:var(--teal);font-weight:600;overflow-wrap:anywhere}
 .wsigbox{position:relative;display:block;width:300px;max-width:78%;height:40px;border-bottom:2.5px solid var(--maroon);margin:20px 0 6px;z-index:0}.wsigbox::after{content:"";position:absolute;left:0;right:0;bottom:-6px;border-bottom:1px solid var(--navy);opacity:.55}.wsig>b,.wsig>span{position:relative;z-index:1;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff}.wsigimg{position:absolute;left:-2.6px;top:-6.6px;height:96px;width:auto;overflow:visible;opacity:.92}
 .wci{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:10px;margin-top:8px}.wcl{min-width:0}.wcl a{white-space:nowrap}@media(max-width:480px){.wcontact{font-size:14px;padding:12px}.wcl a[href^="mailto"]{white-space:normal;word-break:break-all}}.wicb{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff}.wicb.wicw{background:#25d366}.wic{width:17px;height:17px}.wcontact .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -237,7 +238,7 @@ html.wlock,html.wlock body{overflow:hidden}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .steps li{counter-increment:s;padding:16px 18px 16px 64px;position:relative;background:var(--paper);border:1px solid var(--line);border-radius:14px}
 .steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:grid;place-items:center}
-form.f{display:grid;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px}
+form.f,div.f{display:grid;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px}div.f[hidden]{display:none!important}
 .f label{display:grid;gap:6px;font-weight:600;font-size:14.5px}
 .f input,.f select,.f textarea{font:16px Poppins,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
 .f .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
@@ -887,10 +888,15 @@ header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
       <p class="note lpick" id="lPick">Choose one to sign in or sign up.</p>
       <div id="lForms" hidden>
       <div class="ptabs" role="tablist"><button type="button" class="on" data-ptab="in">Sign in</button><button type="button" data-ptab="up">Sign up</button></div>
-      <form class="f" data-pf="in" onsubmit="return false">
+      <div class="f" data-pf="in">
         <div id="authOut" style="display:grid;gap:12px">
-          <div id="gsiBtn" class="gsibox"></div>
+          <form id="lIn" novalidate style="display:grid;gap:12px">
+          <label data-for="student">Learner number<input id="liNum" autocomplete="username" autocapitalize="characters" spellcheck="false"></label>
+          <label data-for="fac">Email address<input id="liMail" type="email" autocomplete="username" spellcheck="false"></label>
+          <label>Password<span class="pwf"><input id="liPw" type="password" autocomplete="current-password" spellcheck="false"><button type="button" class="pweye" aria-label="Show password">Show</button></span></label>
+          <button class="btn red" type="submit" id="liGo">Sign in</button>
           <p class="note lerr" id="authMsg" style="margin:0" role="status"></p>
+          </form>
           <p class="lcreate">New to the portal? <button type="button" class="linkbtn" data-ptab="up">Create an account</button></p>
         </div>
         <div id="authIn" hidden style="display:grid;gap:12px">
@@ -904,19 +910,18 @@ header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
           <div data-for="fac" style="display:grid;gap:12px;justify-items:start"><p class="note" style="margin:0">Post notes and assignments, receive learners' work, mark it and return feedback.</p>
             <a class="btn red" href="https://classroom.google.com" target="_blank" rel="noopener">Open my classes</a></div>
         </div>
-      </form>
-      <form class="f" data-pf="up" hidden novalidate data-req="Student account request">
+      </div>
+      <form class="f" data-pf="up" hidden novalidate id="lUp">
         <h3 style="margin:0">Create an account</h3>
-        <p class="note" style="margin:0" data-for="fac">New facilitators: request your account. The office sets up your classes and adds them to the portal.</p>
-        <div class="two" data-for="student"><label>First name *<input name="First name" required autocomplete="given-name" autocapitalize="words"></label><label>Surname (family name) *<input name="Surname" required autocomplete="family-name" autocapitalize="words"></label></div>
-        <div class="two" data-for="student"><label>Sex *<select name="Sex" required><option value="">Choose…</option><option>Female</option><option>Male</option></select></label><label>Grade/Form *<select name="Grade or form" required><option value="">Choose…</option><option>ECD A</option><option>ECD B</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option><option>Form 5</option><option>Form 6</option></select></label></div>
-        <label data-for="student">Learner number *<input name="Learner number" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="As given by the school office"></label>
-        <label data-for="fac">Subjects you teach *<input name="Subjects" placeholder="e.g. Biology, Chemistry" required></label>
-        <label data-for="fac">Levels you teach<input name="Levels" placeholder="e.g. Form 3, Form 4"></label>
-        <label data-for="fac">Phone number<input name="Phone" inputmode="tel" autocomplete="tel"></label>
-        <p class="note" style="margin:0" data-for="fac">Your name and email address come from your Google account in the next step.</p>
-        <button class="btn red" type="submit"><span data-for="student">Create my account</span><span data-for="fac">Continue</span></button>
-        <div class="gstep" hidden style="display:grid;gap:8px;justify-items:start"><p class="note" style="margin:0"><b>Last step:</b> confirm your email address with Google.</p><div class="gsibox gsiUp"></div><button type="button" class="linkbtn gback">Change my details</button></div>
+        <div class="two"><label>First name *<input name="First name" required autocomplete="given-name" autocapitalize="words"></label><label>Surname (family name) *<input name="Surname" required autocomplete="family-name" autocapitalize="words"></label></div>
+        <div class="two"><label>Sex *<select name="Sex" required><option value="">Choose…</option><option>Female</option><option>Male</option></select></label><label><span data-for="student">Grade/Form *</span><span data-for="fac">Grade/Form taught *</span><select name="Grade or form" required data-for-student><option value="">Choose…</option><option>ECD A</option><option>ECD B</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Form 1</option><option>Form 2</option><option>Form 3</option><option>Form 4</option><option>Form 5</option><option>Form 6</option></select></label></div>
+        <label data-for="student">Learner number *<input name="Learner number" required autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="As given by the school office"></label>
+        <label data-for="fac">Subject taught *<input name="Subjects" required placeholder="e.g. Mathematics"></label>
+        <label data-for="fac">Email address *<input name="Email" type="email" required autocomplete="email" spellcheck="false"></label>
+        <label>Create password *<span class="pwf"><input name="pw1" type="password" required autocomplete="new-password" spellcheck="false"><button type="button" class="pweye" aria-label="Show password">Show</button></span></label>
+        <ul class="pwrules" aria-live="polite"><li data-r="len">At least 6 characters</li><li data-r="up">A capital letter</li><li data-r="lo">A small letter</li><li data-r="num">2 numbers</li><li data-r="sym">A symbol such as @ or !</li><li data-r="sp">No spaces</li></ul>
+        <label>Confirm password *<span class="pwf"><input name="pw2" type="password" required autocomplete="new-password" spellcheck="false"><button type="button" class="pweye" aria-label="Show password">Show</button></span></label>
+        <button class="btn red" type="submit">Create my account</button>
         <div class="ok" role="status"></div>
         <p class="lcreate">Already have an account? <button type="button" class="linkbtn" data-ptab="in">Sign in</button></p></form>
       <form class="f" data-pf="reset" hidden onsubmit="return false"><h3 style="margin:0">Forgot your email or password?</h3>
@@ -1349,31 +1354,74 @@ async function onCred(resp){const msg=$("authMsg");try{const p=JSON.parse(decode
  const ok=entry||(dom&&email.endsWith("@"+dom));
  if(!ok){msg.innerHTML=`<b>${esc(email)}</b> doesn't have portal access yet. New here? Tap <b>Sign up</b> above to request an account. If you've already applied, the office will email you when it's approved.`;try{google.accounts.id.disableAutoSelect()}catch(e){}return}
  const chosen=$("lGate").dataset.role||"student";AUTH={name:p.name||"",email,role:entry?entry.role:chosen};try{sessionStorage.setItem("bwAuth",JSON.stringify(AUTH))}catch(e){}msg.textContent="";showAuth()}catch(e){msg.textContent="Sign-in failed. Please try again."}}
-function initGSI(){const box=$("gsiBtn");const onEl=()=>$("e-learning").classList.contains("on");if(!onEl()){if(!initGSI.w){initGSI.w=1;addEventListener("hashchange",function f(){setTimeout(()=>{if(onEl()){removeEventListener("hashchange",f);initGSI.w=0;initGSI()}},0)})}return}if(!PORTAL.clientId){box.innerHTML='<p class="note" style="margin:0"><b>Online sign-in is being set up.</b> Please check back soon or contact the Administrator.</p>';return}
+function initGSI(){return;const box=$("gsiBtn");const onEl=()=>$("e-learning").classList.contains("on");if(!onEl()){if(!initGSI.w){initGSI.w=1;addEventListener("hashchange",function f(){setTimeout(()=>{if(onEl()){removeEventListener("hashchange",f);initGSI.w=0;initGSI()}},0)})}return}if(!PORTAL.clientId){box.innerHTML='<p class="note" style="margin:0"><b>Online sign-in is being set up.</b> Please check back soon or contact the Administrator.</p>';return}
  const go=()=>{try{google.accounts.id.initialize({client_id:PORTAL.clientId,callback:onCred,auto_select:false,ux_mode:"popup"});box.innerHTML="";google.accounts.id.renderButton(box,{theme:"filled_blue",size:"large",shape:"pill",text:"signin_with",width:280})}catch(e){box.textContent="Sign-in could not load. Refresh the page and try again."}};
  if(window.google&&google.accounts)go();else{const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;s.onload=go;s.onerror=()=>{box.textContent="Sign-in could not load. Check your internet connection."};document.head.appendChild(s)}}
-$("signOut").addEventListener("click",()=>{AUTH=null;try{sessionStorage.removeItem("bwAuth");google.accounts.id.disableAutoSelect()}catch(e){}showAuth()});
+$("signOut").addEventListener("click",()=>{AUTH=null;try{sessionStorage.removeItem("bwAuth")}catch(e){}if(FB)FB.AU.signOut(FB.auth).catch(()=>{});showAuth()});
 fetch("portal.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(d){const c=PORTAL.clientId;Object.assign(PORTAL,d);if(!PORTAL.clientId)PORTAL.clientId=c}initGSI();if(AUTH){$("lForms").hidden=false;$("lPick").hidden=true;showAuth()}});
 
 function drawClasses(){fillPicker();if(!ADMIN)return;const seen=new Set();$("classes").innerHTML='<h2 style="margin-top:34px">Manage subject classrooms</h2><p class="note">Only visible in admin mode.</p>'+depts.filter(d=>d.id!=="dept-stem").map(d=>{const subs=d.s.filter(x=>!seen.has(x)&&seen.add(x));return `<h3 class="lgrp">${esc(d.h)}</h3><div class="lgrid">${subs.map(x=>{const k=slug(x),L=clsList(k);return `<div class="card lcls"><b>${esc(x)}</b>${L.length?`<div class="llist">${L.map(c=>`<div class="lrow">${c.url?`<a class="btn navy lbtn" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.level||"Open classroom")}</a>`:`<span class="lbtn lnolink">${esc(c.level||"Class")}</span>`}${c.code?`<small>Code: <b>${esc(c.code)}</b></small>`:""}</div>`).join("")}</div>`:`<span class="lsoon">Classroom coming soon</span>`}${ADMIN?`<div class="adm" data-k="${k}">${L.map(c=>`<div class="ledit"><input class="admn llev" list="lvls" placeholder="Level, e.g. Form 3" value="${esc(c.level||"")}"><input class="admn lurl" placeholder="Google Classroom link" value="${esc(c.url||"")}"><input class="admn lcode" placeholder="Class code (optional)" value="${esc(c.code||"")}"><button type="button" class="admb ldel" data-del>Remove this class</button></div>`).join("")}<button type="button" class="admb ladd" data-add>+ Add a class</button><button type="button" class="admb" data-cls="${k}">Save classes</button></div>`:""}</div>`}).join("")}</div>`}).join("")+(ADMIN?`<datalist id="lvls">${["ECD A","ECD B","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7","Form 1","Form 2","Form 3","Form 4","Form 5","Form 6"].map(v=>`<option value="${v}">`).join("")}</datalist>`:"")}
 drawClasses();
 document.querySelectorAll("#lGate [data-role]").forEach(b=>b.addEventListener("click",()=>{const r=b.dataset.role,g=$("lGate");g.dataset.role=r;g.querySelectorAll("[data-role]").forEach(x=>x.setAttribute("aria-checked",String(x===b)));
  g.querySelectorAll("[data-for]").forEach(el=>{el.hidden=el.dataset.for!==r;el.querySelectorAll("input,select").forEach(i=>i.disabled=el.hidden)});
- g.querySelector("form[data-req]").dataset.req=r==="student"?"Student account request":"Facilitator account request";$("lForms").hidden=false;$("lPick").hidden=true}));
+ $("lForms").hidden=false;$("lPick").hidden=true}));
 {const hb=$("lHelpBtn"),hx=$("lHelpBox");hb.addEventListener("click",e=>{e.stopPropagation();hx.hidden=!hx.hidden;hb.setAttribute("aria-expanded",String(!hx.hidden))});document.addEventListener("click",e=>{if(!hx.hidden&&!hx.contains(e.target)){hx.hidden=true;hb.setAttribute("aria-expanded","false")}});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!hx.hidden){hx.hidden=true;hb.setAttribute("aria-expanded","false");hb.focus()}})}
 let SIGNUP=null;
 const sendReq=async(f,data)=>{const box=f.querySelector(".ok");box.className="ok on";box.textContent="Sending…";
  try{const GF="https://docs.google.com/forms/d/e/1FAIpQLScIEofngKo3DrWnOpZCHK-ESfo4a83jFfskbRn6I4_bgfJyzQ/formResponse",E={"Role":"entry.1630961725","Name":"entry.1723606858","Learner number":"entry.1144816362","Grade or form":"entry.1546327504","Subjects":"entry.600093439","Levels":"entry.1573332390","Email":"entry.2124908915","Phone":"entry.1741497366"};const fd=new URLSearchParams();data.forEach(([k,v])=>{if(E[k]&&v)fd.append(E[k],v)});
   await fetch(GF,{method:"POST",mode:"no-cors",body:fd});
   try{const g=k=>(data.find(d=>d[0]===k)||[])[1]||"",role=g("Role")||"Student",q=new URLSearchParams({name:g("Name")||"Portal user",email:g("Email"),phone:g("Phone"),subject:"Portal account request: "+role,message:data.filter(d=>d[1]).map(d=>d[0]+": "+d[1]).join("\n")+"\n\nPlease create this "+role.toLowerCase()+"'s portal account and email the sign-in details."});navigator.sendBeacon&&navigator.sendBeacon("https://script.google.com/macros/s/AKfycbxsyaPFdbUjUKLjfxC-JGRIM3v1dp4puKsMjs_-g5bvZWF6J0YXCHJNZH1YsjbpZ5LW/exec",q)}catch(_){}
-  const em=(data.find(d=>d[0]==="Email")||[])[1]||"";f.reset();f.querySelector(".gstep").hidden=true;f.querySelector("button[type=submit]").hidden=false;box.innerHTML="Thank you. Your request has been sent for <b>"+esc(em)+"</b>. The school office will email your sign-in details, usually within one working day."}
+  const em=(data.find(d=>d[0]==="Email")||[])[1]||"";f.reset();box.innerHTML="Thank you. Your request has been sent for <b>"+esc(em)+"</b>. The school office will email your sign-in details, usually within one working day."}
  catch(x){box.className="ok on err";box.textContent="Sorry, your request could not be sent just now. Please check your internet connection and try again in a few minutes."}};
-document.querySelectorAll("form[data-req]").forEach(f=>{f.addEventListener("submit",e=>{e.preventDefault();const box=f.querySelector(".ok");
- const miss=[...f.querySelectorAll("[required]:not(:disabled)")].find(i=>!i.value.trim());if(miss){box.className="ok on err";box.textContent="Please fill in your "+miss.parentElement.firstChild.textContent.replace(/\*/g,"").trim().toLowerCase()+".";miss.focus();return}
- const data=[...f.querySelectorAll("input:not(:disabled),select:not(:disabled)")].map(i=>[i.name,i.value.trim()]).filter(d=>d[0]);if(!/^Student/.test(f.dataset.req))data.unshift(["Role",f.dataset.req.split(" ")[0]]);
- SIGNUP={f,data};box.className="ok";box.textContent="";f.querySelector("button[type=submit]").hidden=true;const st=f.querySelector(".gstep");st.hidden=false;
- const gb=f.querySelector(".gsiUp");let tries=0;const draw=()=>{if(window.google&&google.accounts&&PORTAL.clientId){gb.innerHTML="";google.accounts.id.renderButton(gb,{theme:"filled_blue",size:"large",shape:"pill",text:"signup_with",width:280})}else if(++tries<20){gb.innerHTML='<p class="note" style="margin:0">Loading Google sign-in…</p>';setTimeout(draw,500)}else gb.innerHTML='<p class="note" style="margin:0">Google sign-in could not load. Check your internet connection, then tap Change my details and try again.</p>'};draw()});
- f.querySelector(".gback").addEventListener("click",()=>{SIGNUP=null;f.querySelector(".gstep").hidden=true;f.querySelector("button[type=submit]").hidden=false})});
+/* ---- Password accounts (Firebase Authentication + Firestore) ---- */
+const FB_CONFIG={apiKey:"AIzaSyDKpkQrJmObuC_O0AQeIXXMHH-kyhDqSRE",authDomain:"brightway-academy.firebaseapp.com",projectId:"brightway-academy",storageBucket:"brightway-academy.firebasestorage.app",messagingSenderId:"868013705347",appId:"1:868013705347:web:80cc8926b51fad3e47b3b6"};
+let FB=null;
+async function fb(){if(FB)return FB;if(!FB_CONFIG)throw new Error("setup");const v="10.12.2",u=m=>`https://www.gstatic.com/firebasejs/${v}/firebase-${m}.js`;
+ const [A,AU,FS]=await Promise.all([import(u("app")),import(u("auth")),import(u("firestore"))]);const app=A.initializeApp(FB_CONFIG);
+ FB={auth:AU.getAuth(app),db:FS.getFirestore(app),AU,FS};return FB}
+const lnMail=n=>String(n).toLowerCase().replace(/[^a-z0-9]/g,"")+"@learners.brightwayacademy.co.zw";
+const PWR={len:p=>p.length>=6,up:p=>/[A-Z]/.test(p),lo:p=>/[a-z]/.test(p),num:p=>(p.match(/\d/g)||[]).length>=2,sym:p=>/[^A-Za-z0-9\s]/.test(p),sp:p=>p.length>0&&!/\s/.test(p)};
+const pwOk=p=>Object.values(PWR).every(f=>f(p));
+const curRole=()=>$("lGate").dataset.role||"student";
+const fbErr=(c,role)=>({"auth/email-already-in-use":role==="student"?"An account already exists for this learner number. Tap Sign in instead.":"An account already exists for this email address. Tap Sign in instead.","auth/invalid-credential":role==="student"?"Learner number or password is incorrect.":"Email address or password is incorrect.","auth/wrong-password":"The password is incorrect.","auth/user-not-found":"No account was found. Tap Create an account.","auth/invalid-email":"Please check the email address.","auth/too-many-requests":"Too many attempts. Please wait a few minutes and try again.","auth/network-request-failed":"No internet connection. Please try again."}[c]||"Something went wrong. Please try again in a few minutes.");
+const setupMsg="Online accounts are being set up. Please check back soon, or tap Need help? at the top.";
+document.querySelectorAll("#lGate .pweye").forEach(b=>b.addEventListener("click",()=>{const i=b.previousElementSibling,show=i.type==="password";i.type=show?"text":"password";b.textContent=show?"Hide":"Show";b.setAttribute("aria-label",show?"Hide password":"Show password")}));
+{const up=$("lUp"),p1=up.querySelector("[name=pw1]"),rules=up.querySelectorAll(".pwrules li");p1.addEventListener("input",()=>rules.forEach(li=>li.classList.toggle("met",PWR[li.dataset.r](p1.value))))}
+$("lUp").addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget,box=f.querySelector(".ok"),role=curRole(),btn=f.querySelector("button[type=submit]");
+ const bad=m=>{box.className="ok on err";box.textContent=m};
+ const miss=[...f.querySelectorAll("[required]:not(:disabled)")].find(i=>!i.value.trim());
+ if(miss){miss.focus();return bad("Please fill in your "+(miss.closest("label").querySelector("span:not([hidden])")||miss.closest("label").firstChild).textContent.replace(/\*/g,"").trim().toLowerCase()+".")}
+ const g=n=>{const el=f.querySelector(`[name="${n}"]`);return el&&!el.disabled?el.value.trim():""};
+ const p1=f.querySelector("[name=pw1]").value,p2=f.querySelector("[name=pw2]").value;
+ if(role==="fac"&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g("Email")))return bad("Please check your email address.");
+ if(!pwOk(p1))return bad("Your password needs at least 6 characters, with a capital letter, a small letter, 2 numbers and a symbol such as @ or !, and no spaces.");
+ if(p1!==p2)return bad("The two passwords are not the same. Please type them again.");
+ if(!FB_CONFIG)return bad(setupMsg);
+ const login=role==="student"?lnMail(g("Learner number")):g("Email").toLowerCase();
+ btn.disabled=true;box.className="ok on";box.textContent="Creating your account…";
+ try{const {auth,db,AU,FS}=await fb();const cred=await AU.createUserWithEmailAndPassword(auth,login,p1);
+  const prof={role,firstName:g("First name"),surname:g("Surname"),sex:g("Sex"),grade:g("Grade or form"),status:"pending",createdAt:FS.serverTimestamp()};
+  if(role==="student")prof.learnerNumber=g("Learner number").toUpperCase();else{prof.subject=g("Subjects");prof.email=login}
+  await FS.setDoc(FS.doc(db,"users",cred.user.uid),prof);await AU.signOut(auth);
+  const rec=[["Role",role==="fac"?"Facilitator":"Student"],["Name",prof.firstName+" "+prof.surname],["Sex",prof.sex],["Grade or form",prof.grade]];
+  if(role==="student")rec.push(["Learner number",prof.learnerNumber]);else rec.push(["Subjects",prof.subject],["Email",login]);
+  await sendReq(f,rec);f.reset();f.querySelectorAll(".pwrules li").forEach(li=>li.classList.remove("met"));
+  box.className="ok on";box.textContent="Your account has been created. The school office will approve it, usually within one working day. You can then sign in with your "+(role==="student"?"learner number":"email address")+" and password."}
+ catch(x){bad(x&&x.message==="setup"?setupMsg:fbErr(x&&x.code,role))}
+ finally{btn.disabled=false}});
+$("lIn").addEventListener("submit",async e=>{e.preventDefault();const msg=$("authMsg"),role=curRole(),btn=$("liGo");
+ const id=role==="student"?$("liNum").value.trim():$("liMail").value.trim(),pw=$("liPw").value;
+ if(!id||!pw){msg.textContent=role==="student"?"Please enter your learner number and password.":"Please enter your email address and password.";return}
+ if(!FB_CONFIG){msg.textContent=setupMsg;return}
+ btn.disabled=true;msg.textContent="Signing in…";
+ try{const {auth,db,AU,FS}=await fb();const cred=await AU.signInWithEmailAndPassword(auth,role==="student"?lnMail(id):id.toLowerCase(),pw);
+  const snap=await FS.getDoc(FS.doc(db,"users",cred.user.uid));const d=snap.exists()?snap.data():null;
+  if(!d||d.status!=="approved"){await AU.signOut(auth);msg.textContent=d&&d.status==="rejected"?"This account was not approved. Please contact the school office.":"Your account is waiting for approval by the school office. Please try again later.";return}
+  if(d.role!==role){await AU.signOut(auth);msg.textContent=d.role==="fac"?"This is a facilitator account. Choose Facilitator above.":"This is a student account. Choose Student above.";return}
+  AUTH={name:(d.firstName+" "+d.surname).trim(),email:role==="student"?d.learnerNumber:d.email,role};try{sessionStorage.setItem("bwAuth",JSON.stringify(AUTH))}catch(_){}
+  $("liPw").value="";msg.textContent="";showAuth()}
+ catch(x){msg.textContent=x&&x.message==="setup"?setupMsg:fbErr(x&&x.code,role)}
+ finally{btn.disabled=false}});
 fetch("staff.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d){Object.assign(SD.names,d.names||{});Object.assign(SD.v,d.v||{});Object.assign(SD.bios,d.bios||{});Object.assign(SD.cls,d.cls||{});drawStaff();drawClasses()}}).catch(()=>{});
 if(ADMIN){
  const bar=document.createElement("div");bar.className="admbar";
@@ -1658,7 +1706,7 @@ addEventListener("pagehide",()=>{try{if(window.BW_PM&&location.pathname!=="/")se
  if(d.updated)document.getElementById("wnUpd").textContent="Updated automatically · last refreshed "+d.updated+".";box.style.display=""}).catch(()=>{})})();
 </script>
 <style>
-html body .slide,html body .card,html body form.f,html body .fee,html body .pcard,html body details{background:color-mix(in srgb,var(--paper) 78%,transparent)}
+html body .slide,html body .card,html body form.f,html body div.f,html body .fee,html body .pcard,html body details{background:color-mix(in srgb,var(--paper) 78%,transparent)}
 html body .slide .card,html body .alt .card{background:color-mix(in srgb,var(--bg) 70%,transparent)}
 html body .alt{background:color-mix(in srgb,var(--paper) 55%,transparent)}
 html body .ft tfoot td,html body .ft th{background:color-mix(in srgb,var(--bg) 70%,transparent)}
