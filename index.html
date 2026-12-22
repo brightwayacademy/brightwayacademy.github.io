@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://formsubmit.co https://docs.google.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/ https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script>if(window.top!==window.self&&/(^|\.)brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname)){try{window.top.location.replace(location.href)}catch(e){document.documentElement.style.display="none"}}</script>
-<meta name="bw-build" content="b20261222170603">
+<meta name="bw-build" content="b20261222173106">
 <script>
 (function(){var PM=/^(www\.)?brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname);window.BW_PM=PM;if(!PM)return;
 document.write('<base href="/">');
@@ -1092,7 +1092,7 @@ header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
 
 <!-- CONTACT -->
 <section class="page" id="contact" aria-label="Contact Us">
-  <div class="ph"><div class="wrap"><h1>Contact us</h1><p>Call, WhatsApp, email or visit the school office in Binga.</p><p style="margin-top:12px"><a class="btn red" href="https://www.facebook.com/profile.php?id=61589731526953" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Follow us on Facebook</a></p></div></div>
+  <div class="ph"><div class="wrap"><h1>Contact us</h1><p>Call, WhatsApp, email or visit the school office in Binga.</p></div></div>
   <div class="band"><div class="wrap" style="max-width:760px">
     <form class="f" id="enqForm" novalidate>
       <h3>Send us an email</h3>
@@ -1497,10 +1497,25 @@ $("enqForm").addEventListener("submit",async e=>{e.preventDefault();const box=$(
  btn.disabled=true;btn.textContent="Sending…";box.className="ok on";box.textContent="Sending your message…";
  try{
   const fd=new FormData();Object.entries({_subject:"Website enquiry: "+subj,_template:"table",_replyto:val("eMail"),_captcha:"false",Name:val("eName"),Email:val("eMail"),Phone:val("ePhone"),Subject:subj,Message:val("eMsg")}).forEach(([k,v])=>fd.append(k,v));
-  const r=await fetch("https://formsubmit.co/ajax/075ce31d49dd38e76be1dc8959e82b84",{method:"POST",headers:{"Accept":"application/json"},body:fd});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok||String(j.success)==="false")throw new Error(j.message||"failed");
-  $("enqForm").reset();box.className="ok on";box.textContent="Thank you, your message has been sent to Brightway Academy. We will reply to "+(j&&j.email?j.email:"your email")+" as soon as possible.";
+  const ends=["https://formsubmit.co/ajax/075ce31d49dd38e76be1dc8959e82b84","https://formsubmit.co/ajax/brightwayacademy2026@gmail.com"];
+  let j=null,last=null;
+  for(let i=0;i<ends.length*2&&!j;i++){
+   const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),25000);
+   try{const r=await fetch(ends[i%ends.length],{method:"POST",headers:{"Accept":"application/json"},body:fd,signal:ctl.signal});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok&&String(d.success)!=="false")j=d;else last=new Error(d.message||("HTTP "+r.status));}
+   catch(x){last=x}
+   finally{clearTimeout(tm)}
+   if(!j&&i<ends.length*2-1){box.textContent="Still sending… please wait.";await new Promise(z=>setTimeout(z,1500))}
+  }
+  if(!j)throw last||new Error("failed");
+  const wt=`Website enquiry: ${subj}\nFrom: ${val("eName")}\nEmail: ${val("eMail")}${val("ePhone")?"\nPhone: "+val("ePhone"):""}\n\n${val("eMsg")}`;
+  $("enqForm").reset();box.className="ok on";box.innerHTML="";
+  const p1=document.createElement("p");p1.textContent="Thank you, your message has been sent to the Brightway Academy email. For a faster reply, also send it to our WhatsApp with one tap:";
+  const wb=document.createElement("a");wb.className="btn";wb.style.cssText="background:#25d366;border-color:#25d366;color:#fff;display:inline-flex;align-items:center;gap:8px;margin-top:6px";wb.href=wa(wt);wb.target="_blank";wb.rel="noopener";
+  wb.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.25-.12-1.46-.72-1.69-.8s-.39-.12-.55.12-.63.8-.78.96-.29.18-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.33a.45.45 0 0 0-.02-.43c-.06-.12-.55-1.33-.76-1.82s-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.73 2.73 0 0 0-.85 2.03 4.74 4.74 0 0 0 1 2.52 10.8 10.8 0 0 0 4.15 3.67c1.54.66 2.15.72 2.92.6a2.5 2.5 0 0 0 1.64-1.16 2 2 0 0 0 .14-1.16c-.06-.1-.22-.16-.47-.28z"/></svg>';
+  wb.append("Also send on WhatsApp");
+  box.append(p1,wb);
  }catch(x){
   box.className="ok on err";box.innerHTML="";const p=document.createElement("p");p.textContent=(/activat/i.test(x&&x.message||"")?"Note for the school office: the email service is waiting for activation. Check brightwayacademy2026@gmail.com for the activation email. ":"")+"We couldn't send your message from this page just now. Please send it another way:";
   const t=`From: ${val("eName")} (${val("eMail")}, ${val("ePhone")})\n\n${val("eMsg")}`;
