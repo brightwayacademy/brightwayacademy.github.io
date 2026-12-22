@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://formsubmit.co https://docs.google.com https://script.google.com https://script.googleusercontent.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/ https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script>if(window.top!==window.self&&/(^|\.)brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname)){try{window.top.location.replace(location.href)}catch(e){document.documentElement.style.display="none"}}</script>
-<meta name="bw-build" content="b20261222211912">
+<meta name="bw-build" content="b20261222212515">
 <script>
 (function(){var PM=/^(www\.)?brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname);window.BW_PM=PM;if(!PM)return;
 document.write('<base href="/">');
@@ -194,6 +194,7 @@ html.wlock,html.wlock body{overflow:hidden}
 .f[data-pf=up] select{background:var(--bg);font-weight:400;color:var(--ink);border:1px solid var(--line)}
 .ptabs{display:none!important}.pwrap .f{border-radius:16px}.lcreate{margin:6px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--soft);display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lcreate .linkbtn{min-height:0;padding:0;font-weight:700}
 .pwf{position:relative;display:block}.pwf input{width:100%;padding-right:72px}.pweye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--teal);font:600 14px Poppins,sans-serif;min-height:40px;padding:0 10px;cursor:pointer}.pwrules{list-style:none;margin:-4px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:13px;color:var(--soft)}.pwrules li{position:relative;padding-left:20px}.pwrules li::before{content:"";position:absolute;left:2px;top:.45em;width:9px;height:9px;border-radius:50%;border:1.5px solid #a9a397}.pwrules li.met{color:var(--teal);font-weight:600}.pwrules li.met::before{background:var(--teal);border-color:var(--teal)}#lGate .f select{background:var(--bg);font-weight:400;color:var(--ink);border:1px solid var(--line)}
+.lnadm{margin-top:28px;padding:20px;border:2px dashed var(--maroon);border-radius:16px;display:grid;gap:12px}.lnadm h2{margin:0}.lnadm textarea{width:100%;font:15px/1.5 ui-monospace,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.lnbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}#lnSignin{align-items:end}
 .lhelp{position:relative;display:flex;justify-content:flex-end;margin:-6px -4px 2px}.lhelp .linkbtn{font-weight:600}.lhelpbox{position:absolute;right:0;top:100%;z-index:5;display:grid;gap:6px;min-width:250px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 24px rgba(31,53,80,.15);font-size:14px;text-align:left}.lhelpbox[hidden]{display:none}.lhelpbox a{color:var(--teal);font-weight:600;overflow-wrap:anywhere}
 .wsigbox{position:relative;display:block;width:300px;max-width:78%;height:40px;border-bottom:2.5px solid var(--maroon);margin:20px 0 6px;z-index:0}.wsigbox::after{content:"";position:absolute;left:0;right:0;bottom:-6px;border-bottom:1px solid var(--navy);opacity:.55}.wsig>b,.wsig>span{position:relative;z-index:1;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff}.wsigimg{position:absolute;left:-2.6px;top:-6.6px;height:96px;width:auto;overflow:visible;opacity:.92}
 .wci{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:10px;margin-top:8px}.wcl{min-width:0}.wcl a{white-space:nowrap}@media(max-width:480px){.wcontact{font-size:14px;padding:12px}.wcl a[href^="mailto"]{white-space:normal;word-break:break-all}}.wicb{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff}.wicb.wicw{background:#25d366}.wic{width:17px;height:17px}.wcontact .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -934,6 +935,7 @@ header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
       </div>
     </div>
     <div id="portalAdmin"></div>
+    <div id="lnAdmin"></div>
     <div id="classes"></div>
   </div></div>
 </section>
@@ -1379,11 +1381,11 @@ let FB=null;
 async function fb(){if(FB)return FB;if(!FB_CONFIG)throw new Error("setup");const v="10.12.2",u=m=>`https://www.gstatic.com/firebasejs/${v}/firebase-${m}.js`;
  const [A,AU,FS]=await Promise.all([import(u("app")),import(u("auth")),import(u("firestore"))]);const app=A.initializeApp(FB_CONFIG);
  FB={auth:AU.getAuth(app),db:FS.getFirestore(app),AU,FS};return FB}
-const lnMail=n=>String(n).toLowerCase().replace(/[^a-z0-9]/g,"")+"@learners.brightwayacademy.co.zw";
+const lnKey=n=>String(n).toLowerCase().replace(/[^a-z0-9]/g,""),lnMail=n=>lnKey(n)+"@learners.brightwayacademy.co.zw",OFFICE_EMAIL="brightwayacademy2026@gmail.com";
 const PWR={len:p=>p.length>=6,up:p=>/[A-Z]/.test(p),lo:p=>/[a-z]/.test(p),num:p=>(p.match(/\d/g)||[]).length>=2,sym:p=>/[^A-Za-z0-9\s]/.test(p),sp:p=>p.length>0&&!/\s/.test(p)};
 const pwOk=p=>Object.values(PWR).every(f=>f(p));
 const curRole=()=>$("lGate").dataset.role||"student";
-const fbErr=(c,role)=>({"auth/email-already-in-use":role==="student"?"An account already exists for this learner number. Tap Sign in instead.":"An account already exists for this email address. Tap Sign in instead.","auth/invalid-credential":role==="student"?"Learner number or password is incorrect.":"Email address or password is incorrect.","auth/wrong-password":"The password is incorrect.","auth/user-not-found":"No account was found. Tap Create an account.","auth/invalid-email":"Please check the email address.","auth/too-many-requests":"Too many attempts. Please wait a few minutes and try again.","auth/network-request-failed":"No internet connection. Please try again."}[c]||"Something went wrong. Please try again in a few minutes.");
+const fbErr=(c,role)=>({"auth/email-already-in-use":role==="student"?"An account already exists for this learner number. Tap Sign in instead.":"An account already exists for this email address. Tap Sign in instead.","auth/invalid-credential":role==="student"?"Learner number or password is incorrect.":"Email address or password is incorrect.","auth/wrong-password":"The password is incorrect.","auth/user-not-found":"No account was found. Tap Create an account.","auth/invalid-email":"Please check the email address.","auth/too-many-requests":"Too many attempts. Please wait a few minutes and try again.","auth/network-request-failed":"No internet connection. Please try again.","permission-denied":"Your account could not be set up. Please check your details, or tap Need help? at the top."}[c]||"Something went wrong. Please try again in a few minutes.");
 const setupMsg="Online accounts are being set up. Please check back soon, or tap Need help? at the top.";
 document.querySelectorAll("#lGate .pweye").forEach(b=>b.addEventListener("click",()=>{const i=b.previousElementSibling,show=i.type==="password";i.type=show?"text":"password";b.textContent=show?"Hide":"Show";b.setAttribute("aria-label",show?"Hide password":"Show password")}));
 {const up=$("lUp"),p1=up.querySelector("[name=pw1]"),rules=up.querySelectorAll(".pwrules li");p1.addEventListener("input",()=>rules.forEach(li=>li.classList.toggle("met",PWR[li.dataset.r](p1.value))))}
@@ -1399,10 +1401,13 @@ $("lUp").addEventListener("submit",async e=>{e.preventDefault();const f=e.curren
  if(!FB_CONFIG)return bad(setupMsg);
  const login=role==="student"?lnMail(g("Learner number")):g("Email").toLowerCase();
  btn.disabled=true;box.className="ok on";box.textContent="Creating your account…";
- try{const {auth,db,AU,FS}=await fb();const cred=await AU.createUserWithEmailAndPassword(auth,login,p1);
+ try{const {auth,db,AU,FS}=await fb();
+  if(role==="student"){const k=lnKey(g("Learner number"));if(!k)return bad("Please check your learner number.");
+   const ls=await FS.getDoc(FS.doc(db,"learners",k));if(!ls.exists())return bad("This learner number is not on the Academy's list. Please check it, or tap Need help? at the top to contact the school office.")}
+  const cred=await AU.createUserWithEmailAndPassword(auth,login,p1);
   const prof={role,firstName:g("First name"),surname:g("Surname"),sex:g("Sex"),grade:g("Grade or form"),status:"approved",createdAt:FS.serverTimestamp()};
-  if(role==="student")prof.learnerNumber=g("Learner number").toUpperCase();else{prof.subject=g("Subjects");prof.email=login}
-  await FS.setDoc(FS.doc(db,"users",cred.user.uid),prof);
+  if(role==="student"){prof.learnerNumber=g("Learner number").toUpperCase();prof.learnerKey=lnKey(prof.learnerNumber)}else{prof.subject=g("Subjects");prof.email=login}
+  try{await FS.setDoc(FS.doc(db,"users",cred.user.uid),prof)}catch(err){try{await cred.user.delete()}catch(_){}throw err}
   if(role==="fac"){try{await AU.sendEmailVerification(cred.user)}catch(_){}await AU.signOut(auth)}
   const rec=[["Role",role==="fac"?"Facilitator":"Student"],["Name",prof.firstName+" "+prof.surname],["Sex",prof.sex],["Grade or form",prof.grade]];
   if(role==="student")rec.push(["Learner number",prof.learnerNumber]);else rec.push(["Subjects",prof.subject],["Email",login]);
@@ -1411,6 +1416,22 @@ $("lUp").addEventListener("submit",async e=>{e.preventDefault();const f=e.curren
   else{box.className="ok on";box.textContent="Your account has been created. We have sent a link to "+login+". Open it to confirm your email address, then come back and sign in."}}
  catch(x){bad(x&&x.message==="setup"?setupMsg:fbErr(x&&x.code,role))}
  finally{btn.disabled=false}});
+if(ADMIN&&$("lnAdmin")){const P=$("lnAdmin");
+ P.innerHTML='<div class="lnadm"><h2>Learner number list</h2><p class="note">Only students whose learner number is on this list can create a portal account. Update it at the start of each term.</p>'
+ +'<div id="lnSignin" class="two"><label>Office email<input id="lnEm" type="email" autocomplete="username"></label><label>Office portal password<span class="pwf"><input id="lnPw" type="password" autocomplete="current-password"><button type="button" class="pweye" aria-label="Show password">Show</button></span></label><button type="button" class="btn navy" id="lnGo">Sign in to manage the list</button></div>'
+ +'<div id="lnTools" hidden><label>Learner numbers (one per line, or copy a column from Excel)<textarea id="lnList" rows="8" spellcheck="false" placeholder="BA2028-0001&#10;BA2028-0002"></textarea></label><div class="lnbtns"><button type="button" class="btn red" id="lnAdd">Add to list</button><button type="button" class="btn line" id="lnDel">Remove from list</button><button type="button" class="btn line" id="lnCount">How many are on the list?</button><button type="button" class="linkbtn" id="lnOut">Sign out</button></div></div>'
+ +'<p class="note" id="lnMsg" role="status"></p></div>';
+ $("lnEm").value=OFFICE_EMAIL;
+ P.querySelectorAll(".pweye").forEach(b=>b.addEventListener("click",()=>{const i=b.previousElementSibling,sh=i.type==="password";i.type=sh?"text":"password";b.textContent=sh?"Hide":"Show"}));
+ const say=t=>{$("lnMsg").textContent=t};
+ const nums=()=>[...new Set($("lnList").value.split(/[\n,;\t]+/).map(x=>x.trim()).filter(Boolean))];
+ $("lnGo").addEventListener("click",async()=>{if(!FB_CONFIG)return say(setupMsg);say("Signing in…");try{const {auth,AU}=await fb();await AU.signInWithEmailAndPassword(auth,$("lnEm").value.trim(),$("lnPw").value);$("lnPw").value="";$("lnSignin").hidden=true;$("lnTools").hidden=false;say("Signed in. Paste the learner numbers below.")}catch(x){say(fbErr(x&&x.code,"fac"))}});
+ const batchRun=async(list,del)=>{const {db,FS}=await fb();let n=0;for(let i=0;i<list.length;i+=400){const b=FS.writeBatch(db);list.slice(i,i+400).forEach(v=>{const r=FS.doc(db,"learners",lnKey(v));if(del)b.delete(r);else b.set(r,{number:v.toUpperCase(),added:FS.serverTimestamp()})});await b.commit();n+=Math.min(400,list.length-i)}return n};
+ $("lnAdd").addEventListener("click",async()=>{const L=nums().filter(v=>lnKey(v));if(!L.length)return say("Paste at least one learner number.");say("Saving "+L.length+" numbers…");try{say(await batchRun(L,false)+" learner numbers added. Those learners can now create their accounts.");$("lnList").value=""}catch(x){say("Could not save: "+(x.code==="permission-denied"?"this account is not allowed to change the list.":"please try again."))}});
+ $("lnDel").addEventListener("click",async()=>{const L=nums().filter(v=>lnKey(v));if(!L.length)return say("Paste the learner numbers to remove.");say("Removing "+L.length+" numbers…");try{say(await batchRun(L,true)+" learner numbers removed. Accounts already created stay active; block them in Firebase if needed.");$("lnList").value=""}catch(x){say("Could not remove: please try again.")}});
+ $("lnCount").addEventListener("click",async()=>{try{const {db,FS}=await fb();const c=await FS.getCountFromServer(FS.collection(db,"learners"));say(c.data().count+" learner numbers are on the list.")}catch(x){say("Could not count: please try again.")}});
+ $("lnOut").addEventListener("click",async()=>{try{const {auth,AU}=await fb();await AU.signOut(auth)}catch(_){}$("lnTools").hidden=true;$("lnSignin").hidden=false;say("Signed out.")});
+}
 $("lIn").addEventListener("submit",async e=>{e.preventDefault();const msg=$("authMsg"),role=curRole(),btn=$("liGo");
  const id=role==="student"?$("liNum").value.trim():$("liMail").value.trim(),pw=$("liPw").value;
  if(!id||!pw){msg.textContent=role==="student"?"Please enter your learner number and password.":"Please enter your email address and password.";return}

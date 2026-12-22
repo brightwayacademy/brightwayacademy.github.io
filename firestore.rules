@@ -1,21 +1,41 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Each portal user's profile, created automatically at sign-up as "approved".
-    // Users can read only their own profile and can never change it.
-    // The school office can switch an account off in the Firebase console
-    // by changing its status to "blocked".
+
+    // The school office's own Firebase login (created under Authentication > Users).
+    function isOffice() {
+      return request.auth != null
+          && request.auth.token.email == 'brightwayacademy2026@gmail.com';
+    }
+
+    // Learner numbers issued by the Academy, one document per number.
+    // Anyone may check a single number at sign-up; only the office can see
+    // the full list or change it.
+    match /learners/{key} {
+      allow get: if true;
+      allow list, create, update, delete: if isOffice();
+    }
+
+    // Portal profiles, created automatically at sign-up as "approved".
+    // A student account is accepted only if its learner number is on the list
+    // and matches the login. Users can read only their own profile and never
+    // change it; the office can read all and block an account.
     match /users/{uid} {
-      allow read: if request.auth != null && request.auth.uid == uid;
+      allow read: if (request.auth != null && request.auth.uid == uid) || isOffice();
       allow create: if request.auth != null
                     && request.auth.uid == uid
                     && request.resource.data.status == 'approved'
-                    && request.resource.data.role in ['student', 'fac']
                     && request.resource.data.firstName is string
                     && request.resource.data.surname is string
-                    && (request.resource.data.role == 'student'
-                        || request.resource.data.email == request.auth.token.email);
-      allow update, delete: if false;
+                    && (
+                         (request.resource.data.role == 'student'
+                          && exists(/databases/$(database)/documents/learners/$(request.resource.data.learnerKey))
+                          && request.auth.token.email == request.resource.data.learnerKey + '@learners.brightwayacademy.co.zw')
+                      || (request.resource.data.role == 'fac'
+                          && request.resource.data.email == request.auth.token.email)
+                       );
+      allow update: if isOffice();
+      allow delete: if false;
     }
   }
 }
