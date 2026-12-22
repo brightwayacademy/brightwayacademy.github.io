@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://formsubmit.co https://docs.google.com https://script.google.com https://script.googleusercontent.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/ https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script>if(window.top!==window.self&&/(^|\.)brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname)){try{window.top.location.replace(location.href)}catch(e){document.documentElement.style.display="none"}}</script>
-<meta name="bw-build" content="b20261222205255">
+<meta name="bw-build" content="b20261222211912">
 <script>
 (function(){var PM=/^(www\.)?brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname);window.BW_PM=PM;if(!PM)return;
 document.write('<base href="/">');
@@ -1370,7 +1370,7 @@ let SIGNUP=null;
 const sendReq=async(f,data)=>{const box=f.querySelector(".ok");box.className="ok on";box.textContent="Sending…";
  try{const GF="https://docs.google.com/forms/d/e/1FAIpQLScIEofngKo3DrWnOpZCHK-ESfo4a83jFfskbRn6I4_bgfJyzQ/formResponse",E={"Role":"entry.1630961725","Name":"entry.1723606858","Learner number":"entry.1144816362","Grade or form":"entry.1546327504","Subjects":"entry.600093439","Levels":"entry.1573332390","Email":"entry.2124908915","Phone":"entry.1741497366"};const fd=new URLSearchParams();data.forEach(([k,v])=>{if(E[k]&&v)fd.append(E[k],v)});
   await fetch(GF,{method:"POST",mode:"no-cors",body:fd});
-  try{const g=k=>(data.find(d=>d[0]===k)||[])[1]||"",role=g("Role")||"Student",q=new URLSearchParams({name:g("Name")||"Portal user",email:g("Email"),phone:g("Phone"),subject:"Portal account request: "+role,message:data.filter(d=>d[1]).map(d=>d[0]+": "+d[1]).join("\n")+"\n\nPlease create this "+role.toLowerCase()+"'s portal account and email the sign-in details."});navigator.sendBeacon&&navigator.sendBeacon("https://script.google.com/macros/s/AKfycbxsyaPFdbUjUKLjfxC-JGRIM3v1dp4puKsMjs_-g5bvZWF6J0YXCHJNZH1YsjbpZ5LW/exec",q)}catch(_){}
+  try{const g=k=>(data.find(d=>d[0]===k)||[])[1]||"",role=g("Role")||"Student",q=new URLSearchParams({name:g("Name")||"Portal user",email:g("Email"),phone:g("Phone"),subject:"New portal account: "+role,message:data.filter(d=>d[1]).map(d=>d[0]+": "+d[1]).join("\n")+"\n\nThis account was created and activated automatically. If it should not have access, set its status to blocked in Firebase (Firestore > users)."});navigator.sendBeacon&&navigator.sendBeacon("https://script.google.com/macros/s/AKfycbxsyaPFdbUjUKLjfxC-JGRIM3v1dp4puKsMjs_-g5bvZWF6J0YXCHJNZH1YsjbpZ5LW/exec",q)}catch(_){}
   const em=(data.find(d=>d[0]==="Email")||[])[1]||"";f.reset();box.innerHTML="Thank you. Your request has been sent for <b>"+esc(em)+"</b>. The school office will email your sign-in details, usually within one working day."}
  catch(x){box.className="ok on err";box.textContent="Sorry, your request could not be sent just now. Please check your internet connection and try again in a few minutes."}};
 /* ---- Password accounts (Firebase Authentication + Firestore) ---- */
@@ -1400,13 +1400,15 @@ $("lUp").addEventListener("submit",async e=>{e.preventDefault();const f=e.curren
  const login=role==="student"?lnMail(g("Learner number")):g("Email").toLowerCase();
  btn.disabled=true;box.className="ok on";box.textContent="Creating your account…";
  try{const {auth,db,AU,FS}=await fb();const cred=await AU.createUserWithEmailAndPassword(auth,login,p1);
-  const prof={role,firstName:g("First name"),surname:g("Surname"),sex:g("Sex"),grade:g("Grade or form"),status:"pending",createdAt:FS.serverTimestamp()};
+  const prof={role,firstName:g("First name"),surname:g("Surname"),sex:g("Sex"),grade:g("Grade or form"),status:"approved",createdAt:FS.serverTimestamp()};
   if(role==="student")prof.learnerNumber=g("Learner number").toUpperCase();else{prof.subject=g("Subjects");prof.email=login}
-  await FS.setDoc(FS.doc(db,"users",cred.user.uid),prof);await AU.signOut(auth);
+  await FS.setDoc(FS.doc(db,"users",cred.user.uid),prof);
+  if(role==="fac"){try{await AU.sendEmailVerification(cred.user)}catch(_){}await AU.signOut(auth)}
   const rec=[["Role",role==="fac"?"Facilitator":"Student"],["Name",prof.firstName+" "+prof.surname],["Sex",prof.sex],["Grade or form",prof.grade]];
   if(role==="student")rec.push(["Learner number",prof.learnerNumber]);else rec.push(["Subjects",prof.subject],["Email",login]);
   await sendReq(f,rec);f.reset();f.querySelectorAll(".pwrules li").forEach(li=>li.classList.remove("met"));
-  box.className="ok on";box.textContent="Your account has been created. The school office will approve it, usually within one working day. You can then sign in with your "+(role==="student"?"learner number":"email address")+" and password."}
+  if(role==="student"){AUTH={name:(prof.firstName+" "+prof.surname).trim(),email:prof.learnerNumber,role};try{sessionStorage.setItem("bwAuth",JSON.stringify(AUTH))}catch(_){}box.className="ok";box.textContent="";pshow($("lGate"),"in");showAuth()}
+  else{box.className="ok on";box.textContent="Your account has been created. We have sent a link to "+login+". Open it to confirm your email address, then come back and sign in."}}
  catch(x){bad(x&&x.message==="setup"?setupMsg:fbErr(x&&x.code,role))}
  finally{btn.disabled=false}});
 $("lIn").addEventListener("submit",async e=>{e.preventDefault();const msg=$("authMsg"),role=curRole(),btn=$("liGo");
@@ -1416,7 +1418,8 @@ $("lIn").addEventListener("submit",async e=>{e.preventDefault();const msg=$("aut
  btn.disabled=true;msg.textContent="Signing in…";
  try{const {auth,db,AU,FS}=await fb();const cred=await AU.signInWithEmailAndPassword(auth,role==="student"?lnMail(id):id.toLowerCase(),pw);
   const snap=await FS.getDoc(FS.doc(db,"users",cred.user.uid));const d=snap.exists()?snap.data():null;
-  if(!d||d.status!=="approved"){await AU.signOut(auth);msg.textContent=d&&d.status==="rejected"?"This account was not approved. Please contact the school office.":"Your account is waiting for approval by the school office. Please try again later.";return}
+  if(!d||d.status!=="approved"){await AU.signOut(auth);msg.textContent=d&&d.status==="blocked"?"This account has been switched off. Please contact the school office.":"Your account could not be found. Tap Create an account.";return}
+  if(role==="fac"&&!cred.user.emailVerified){try{await AU.sendEmailVerification(cred.user)}catch(_){}await AU.signOut(auth);msg.textContent="Please confirm your email address first. We have sent a new link to "+cred.user.email+". Open it, then sign in again.";return}
   if(d.role!==role){await AU.signOut(auth);msg.textContent=d.role==="fac"?"This is a facilitator account. Choose Facilitator above.":"This is a student account. Choose Student above.";return}
   AUTH={name:(d.firstName+" "+d.surname).trim(),email:role==="student"?d.learnerNumber:d.email,role};try{sessionStorage.setItem("bwAuth",JSON.stringify(AUTH))}catch(_){}
   $("liPw").value="";msg.textContent="";showAuth()}

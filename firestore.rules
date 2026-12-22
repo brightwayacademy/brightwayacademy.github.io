@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each portal user's profile, created automatically at sign-up as "approved".
+    // Users can read only their own profile and can never change it.
+    // The school office can switch an account off in the Firebase console
+    // by changing its status to "blocked".
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null
+                    && request.auth.uid == uid
+                    && request.resource.data.status == 'approved'
+                    && request.resource.data.role in ['student', 'fac']
+                    && request.resource.data.firstName is string
+                    && request.resource.data.surname is string
+                    && (request.resource.data.role == 'student'
+                        || request.resource.data.email == request.auth.token.email);
+      allow update, delete: if false;
+    }
+  }
+}
