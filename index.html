@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://formsubmit.co https://docs.google.com https://script.google.com https://script.googleusercontent.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/ https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <script>if(window.top!==window.self&&/(^|\.)brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname)){try{window.top.location.replace(location.href)}catch(e){document.documentElement.style.display="none"}}</script>
-<meta name="bw-build" content="b20261222222125">
+<meta name="bw-build" content="b20261222233908">
 <script>
 (function(){var PM=/^(www\.)?brightwayacademy\.(co\.zw|github\.io)$/.test(location.hostname);window.BW_PM=PM;if(!PM)return;
 document.write('<base href="/">');
-try{var r=sessionStorage.getItem("bwRoute"),lf=sessionStorage.getItem("bwLeft"),kp=sessionStorage.getItem("bwKeep");sessionStorage.removeItem("bwLeft");sessionStorage.removeItem("bwKeep");if(r){sessionStorage.removeItem("bwRoute");var lp=lf?lf.split("|"):null,same=lp&&lp[0]===r.split(/[?#]/)[0]&&Date.now()-(+lp[1])<20000;if(kp||!same)history.replaceState(null,"",r)}}catch(e){}
+try{var r=sessionStorage.getItem("bwRoute"),lf=sessionStorage.getItem("bwLeft"),kp=sessionStorage.getItem("bwKeep");sessionStorage.removeItem("bwLeft");sessionStorage.removeItem("bwKeep");if(r){sessionStorage.removeItem("bwRoute");var lp=lf?lf.split("|"):null,same=lp&&lp[0]===r.split(/[?#]/)[0]&&Date.now()-(+lp[1])<20000,el=/^\/e-learning\//.test(r)&&Date.now()-(+sessionStorage.getItem("bwAct")||0)<900000;if(kp||!same||el)history.replaceState(null,"",r)}}catch(e){}
 if(location.hash.length>1&&/^#[\w-]+$/.test(location.hash)){history.replaceState(null,"","/"+location.hash.slice(1)+"/"+location.search)}})();
 </script>
 
@@ -139,7 +139,7 @@ header .msub.open2>.msubbtn::after{transform:rotate(180deg)}
     <li><a href="#education-5" aria-haspopup="true">Education 5.0</a><ul><li><a href="#education-5">Education 5.0 at a glance</a></li><li><a href="#research-innovation">Research and Innovation</a></li><li><a href="#community-service">Community Service</a></li><li><a href="#production-unit">Industrialisation / Production Unit</a></li><li><a href="#technovation-hub">Technovation Hub</a></li></ul></li>
     <li><a href="#news">News and Events</a></li>
     <li class="libdd"><a href="#library">Library</a><ul><li class="msub"><button type="button" class="msubbtn" data-sub aria-expanded="false">Library Website</button><ul><li><a href="#library-rules">Rules &amp; Regulations</a></li><li><a href="#library-access">Access &amp; Membership</a></li><li><a href="#library-papers">Past Examination Papers</a></li></ul></li></ul></li>
-    <li><a href="#staff">Staff / Leadership</a></li>
+    <li><a href="#staff">Leadership / Staff</a></li>
     <li><a href="#contact">Contact Us</a></li>
   </ul></div></nav>
   <nav class="subnav" id="subnav" aria-label="In this section" hidden><div class="wrap" id="subnavIn"></div></nav>
@@ -196,6 +196,7 @@ html.wlock,html.wlock body{overflow:hidden}
 .pwf{position:relative;display:block}.pwf input{width:100%;padding-right:52px}.pweye{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--soft);width:44px;height:44px;display:grid;place-items:center;cursor:pointer;border-radius:10px}.pweye:hover,.pweye[aria-pressed=true]{color:var(--teal)}.pweye:focus-visible{outline:3px solid var(--teal);outline-offset:-2px}.pwrules{list-style:none;margin:-4px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-size:13px;color:var(--soft)}.pwrules li{position:relative;padding-left:20px}.pwrules li::before{content:"";position:absolute;left:2px;top:.45em;width:9px;height:9px;border-radius:50%;border:1.5px solid #a9a397}.pwrules li.met{color:var(--teal);font-weight:600}.pwrules li.met::before{background:var(--teal);border-color:var(--teal)}#lGate .f select{background:var(--bg);font-weight:400;color:var(--ink);border:1px solid var(--line)}
 .lnadm{margin-top:28px;padding:20px;border:2px dashed var(--maroon);border-radius:16px;display:grid;gap:12px}.lnadm h2{margin:0}.lnadm textarea{width:100%;font:15px/1.5 ui-monospace,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.lnbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}#lnSignin{align-items:end}
 .mselw{display:grid;gap:6px}.mlab{font-weight:600;font-size:14.5px}.msel{position:relative}.msel summary{list-style:none;cursor:pointer;min-height:46px;padding:11px 40px 11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:15px;position:relative}.msel summary::-webkit-details-marker{display:none}.msel summary::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg)}.msel[open] summary::after{transform:translateY(-20%) rotate(-135deg)}.mopts{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:8;max-height:280px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 28px rgba(31,53,80,.18);padding:8px 10px}#lUp .mopt{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;padding:9px 4px;margin:0;font-size:15px;font-weight:400;line-height:1.3;border-bottom:1px solid #f0eee4;cursor:pointer}.mopt:last-child{border-bottom:0}#lUp .mopt input{flex:none;width:20px;height:20px;min-height:0;padding:0;margin:0;accent-color:var(--maroon)}#lUp details.msel{border:0!important;padding:0!important;background:none!important;box-shadow:none!important;margin:0}.pwrules[hidden]{display:none}.pwf2 .pwok{position:absolute;right:52px;top:50%;transform:translateY(-50%);color:#fff;background:var(--teal);width:24px;height:24px;border-radius:50%;display:none;place-items:center;font-size:14px;font-weight:700;z-index:1}.pwf2.good .pwok{display:grid}.pwf2.good input{border-color:var(--teal)}
+#authMsg.okmsg{color:var(--teal);font-weight:600}
 .lhelp{position:relative;display:flex;justify-content:flex-end;margin:-6px -4px 2px}.lhelp .linkbtn{font-weight:600}.lhelpbox{position:absolute;right:0;top:100%;z-index:5;display:grid;gap:6px;min-width:250px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 24px rgba(31,53,80,.15);font-size:14px;text-align:left}.lhelpbox[hidden]{display:none}.lhelpbox a{color:var(--teal);font-weight:600;overflow-wrap:anywhere}
 .wsigbox{position:relative;display:block;width:300px;max-width:78%;height:40px;border-bottom:2.5px solid var(--maroon);margin:20px 0 6px;z-index:0}.wsigbox::after{content:"";position:absolute;left:0;right:0;bottom:-6px;border-bottom:1px solid var(--navy);opacity:.55}.wsig>b,.wsig>span{position:relative;z-index:1;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff,0 0 6px #fff}.wsigimg{position:absolute;left:-2.6px;top:-6.6px;height:96px;width:auto;overflow:visible;opacity:.92}
 .wci{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:10px;margin-top:8px}.wcl{min-width:0}.wcl a{white-space:nowrap}@media(max-width:480px){.wcontact{font-size:14px;padding:12px}.wcl a[href^="mailto"]{white-space:normal;word-break:break-all}}.wicb{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff}.wicb.wicw{background:#25d366}.wic{width:17px;height:17px}.wcontact .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -1030,8 +1031,8 @@ header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
 </section>
 
 <!-- STAFF -->
-<section class="page" id="staff" aria-label="Staff and Leadership">
-  <div class="ph"><div class="wrap"><h1>Staff and leadership</h1><p>A dedicated school management team and qualified educators committed to every learner's success.</p></div></div>
+<section class="page" id="staff" aria-label="Leadership / Staff">
+  <div class="ph"><div class="wrap"><h1>Leadership / Staff</h1><p>The Academy prides itself on teamwork through disciplined, dedicated and passionate school management and qualified educators committed to achieving academic excellence and success.</p></div></div>
     <div class="band alt"><div class="wrap">
     <h2>School management</h2>
     <div class="pgrid" id="mgmt"></div>
@@ -1177,7 +1178,7 @@ footer .base{border-top:1px solid rgba(255,255,255,.14);padding-block:16px;font-
       <b>Office hours</b><span>Weekdays 07:30–17:00</span>
       <a href="#contact" class="fenq">Send an enquiry</a></div>
     <div><h3>Quick links</h3><a href="#admissions">Admissions</a><a href="#fees-payment">Fees and payment methods</a><a href="#parent-portal">Parent portal</a><a href="#student-login">Student login</a><a href="#vacancies">Vacancies</a></div>
-    <div><h3>Explore</h3><a href="#academics">Academic departments</a><a href="#student-life">Student life and clubs</a><a href="#education-5">Education 5.0</a><a href="#staff">Staff and leadership</a><a href="#policies">Policies and reports</a><h3 style="margin-top:18px">Follow us</h3><a class="fsoc" href="https://www.facebook.com/profile.php?id=61589731526953" target="_blank" rel="noopener" aria-label="Brightway Academy on Facebook" title="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a></div>
+    <div><h3>Explore</h3><a href="#academics">Academic departments</a><a href="#student-life">Student life and clubs</a><a href="#education-5">Education 5.0</a><a href="#staff">Leadership / Staff</a><a href="#policies">Policies and reports</a><h3 style="margin-top:18px">Follow us</h3><a class="fsoc" href="https://www.facebook.com/profile.php?id=61589731526953" target="_blank" rel="noopener" aria-label="Brightway Academy on Facebook" title="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></a></div>
   </div>
   <div class="wrap base"><span>© Copyright <span id="yr">2026</span> by Brightway Academy. All rights reserved.</span><span>Integrity · Imagination · Purpose</span></div>
 </footer>
@@ -1428,7 +1429,7 @@ $("lUp").addEventListener("submit",async e=>{e.preventDefault();const f=e.curren
   if(role==="student")rec.push(["Learner number",prof.learnerNumber]);else rec.push(["Subjects",prof.subject],["Email",login]);
   await sendReq(f,rec);f.reset();f.querySelectorAll(".pwrules li").forEach(li=>li.classList.remove("met"));
   if(role==="student"){AUTH={name:(prof.firstName+" "+prof.surname).trim(),email:prof.learnerNumber,role};try{sessionStorage.setItem("bwAuth",JSON.stringify(AUTH))}catch(_){}box.className="ok";box.textContent="";pshow($("lGate"),"in");showAuth()}
-  else{box.className="ok on";box.textContent="Account has been created. Click the link sent to "+login+" and confirm."}}
+  else{box.className="ok";box.textContent="";pshow($("lGate"),"in");$("liMail").value=login;const am=$("authMsg");am.textContent="Account has been created. Click the link sent to "+login+" and confirm. Then sign in here. If you cannot find the email, check your Spam or Junk folder.";am.classList.add("okmsg");$("liPw").focus()}}
  catch(x){bad(x&&x.message==="setup"?setupMsg:fbErr(x&&x.code,role))}
  finally{btn.disabled=false}});
 if(ADMIN&&$("lnAdmin")){const P=$("lnAdmin");
@@ -1447,7 +1448,7 @@ if(ADMIN&&$("lnAdmin")){const P=$("lnAdmin");
  $("lnCount").addEventListener("click",async()=>{try{const {db,FS}=await fb();const c=await FS.getCountFromServer(FS.collection(db,"learners"));say(c.data().count+" learner numbers are on the list.")}catch(x){say("Could not count: please try again.")}});
  $("lnOut").addEventListener("click",async()=>{try{const {auth,AU}=await fb();await AU.signOut(auth)}catch(_){}$("lnTools").hidden=true;$("lnSignin").hidden=false;say("Signed out.")});
 }
-$("lIn").addEventListener("submit",async e=>{e.preventDefault();const msg=$("authMsg"),role=curRole(),btn=$("liGo");
+$("lIn").addEventListener("submit",async e=>{e.preventDefault();const msg=$("authMsg");msg.classList.remove("okmsg");const role=curRole(),btn=$("liGo");
  const id=role==="student"?$("liNum").value.trim():$("liMail").value.trim(),pw=$("liPw").value;
  if(!id||!pw){msg.textContent=role==="student"?"Please enter your learner number and password.":"Please enter your email address and password.";return}
  if(!FB_CONFIG){msg.textContent=setupMsg;return}
@@ -1473,7 +1474,7 @@ if(ADMIN){
  async function kdf(pw,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
  let LOCK=null;
  const view=m=>{$("admin-unlock").hidden=m!=="unlock";$("admin-setup").hidden=m!=="setup";$("admout").hidden=m!=="ready";$("admchg").hidden=m==="setup"};
- const ready=()=>{view("ready");st("Unlocked. Go to Staff / Leadership, About → Governance, E-Learning Portal (classrooms and sign-in settings), News and Events, Vacancies or Library → Past Examination Papers. Tap Change photo on any card, or type a name and profile and tap Save.")};
+ const ready=()=>{view("ready");st("Unlocked. Go to Leadership / Staff, About → Governance, E-Learning Portal (classrooms and sign-in settings), News and Events, Vacancies or Library → Past Examination Papers. Tap Change photo on any card, or type a name and profile and tap Save.")};
  fetch("admin.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{LOCK=d;if(TOK)ready();else if(LOCK){view("unlock");st("Type the admin password to start.")}else{view("setup");st("First-time setup: paste the GitHub key and choose an admin password.")}});
  $("admgo").onclick=async()=>{try{st("Checking password...");const k=await kdf($("admpw").value,ub(LOCK.salt));const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(LOCK.iv)},k,ub(LOCK.data)));TOK=t;try{sessionStorage.setItem("bwTok",t)}catch(e){}$("admpw").value="";ready()}catch(e){st("Wrong password. Try again.")}};
  $("admpw").addEventListener("keydown",e=>{if(e.key==="Enter")$("admgo").click()});
@@ -1693,7 +1694,7 @@ closeDrops();
  if(h1){if(!h1.dataset.t)h1.dataset.t=h1.textContent;const lk=menu.querySelector(`ul a[href="#${sub}"]`);h1.textContent=asTab&&lk?lk.textContent:h1.dataset.t;if(pp)pp.hidden=!!(asTab&&lk);if(asTab&&lk)page.querySelectorAll(".band:not([hidden]) h2").forEach(x=>{if(x.textContent.trim().toLowerCase()===lk.textContent.trim().toLowerCase())x.hidden=true})}
  const go=()=>{const t=sub&&!asTab?$(sub):null;if(t)t.scrollIntoView();else window.scrollTo(0,0)};go();setTimeout(go,60)};
 window.addEventListener("load",()=>setTimeout(show,0));
-try{const nav=(performance.getEntriesByType("navigation")||[])[0];if(nav&&nav.type==="reload"&&!ADMIN&&routeId()){history.replaceState(null,"",(window.BW_PM?"/":location.pathname)+location.search);scrollTo(0,0)}}catch(e){}
+try{const nav=(performance.getEntriesByType("navigation")||[])[0];let keepEL=false;try{keepEL=routeId()==="e-learning"&&Date.now()-(+sessionStorage.getItem("bwAct")||0)<900000}catch(_){}if(nav&&nav.type==="reload"&&!ADMIN&&routeId()&&!keepEL){history.replaceState(null,"",(window.BW_PM?"/":location.pathname)+location.search);scrollTo(0,0)}}catch(e){}
 window.addEventListener("hashchange",show);show();
 (()=>{if(ADMIN)return;const LIMIT=15*60*1000;let last=Date.now();
  ["pointerdown","keydown","scroll","touchstart","wheel"].forEach(ev=>addEventListener(ev,()=>{last=Date.now()},{passive:true}));
@@ -1736,6 +1737,7 @@ let seen=false;try{seen=sessionStorage.getItem("bwWelcomed")==="1"}catch(e){}
 const home=(/^\/(index\.html)?$/.test(location.pathname))&&["","#","#about","#about-glance"].includes(location.hash);
 if(!/[?&]admin\b/.test(location.search)&&!seen&&home)open();})();
 
+{let t0=0;const act=()=>{const n=Date.now();if(n-t0<15000)return;t0=n;try{if(/^\/e-learning\//.test(location.pathname)||location.hash==="#e-learning")sessionStorage.setItem("bwAct",String(n))}catch(e){}};["pointerdown","keydown","input"].forEach(x=>addEventListener(x,act,true));addEventListener("hashchange",act);addEventListener("popstate",act);act()}
 addEventListener("pagehide",()=>{try{if(window.BW_PM&&location.pathname!=="/")sessionStorage.setItem("bwLeft",location.pathname.replace(/\/?$/,"/")+"|"+Date.now())}catch(e){}});
 
 (()=>{if(!/[?&]admin\b/.test(location.search))return;const st=document.getElementById("staff");if(!st)return;const d=document.createElement("div");d.className="band alt";d.innerHTML='<div class="wrap"><div class="card" style="border-left:6px solid var(--maroon)"><h2 style="margin-top:0">Draft pages (admin only)</h2><p>These pages are hidden from visitors until they have real content. Only you can see this box and open these pages.</p><p><a class="btn navy" href="#gallery">Gallery</a></p><p class="note" style="margin:0">Gallery: the album covers are placeholders. Add real photos, with consent for any learners shown, before asking for it to be published.</p></div></div>';st.append(d)})();
