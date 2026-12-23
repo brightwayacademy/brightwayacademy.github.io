@@ -18,7 +18,8 @@ service cloud.firestore {
 
     // Portal profiles, created automatically at sign-up as "approved".
     // A student account is accepted only if its learner number is on the list
-    // and matches the login. Users can read only their own profile and never
+    // and matches the login. A parent account needs its own email, the
+    // declaration, and a child's learner number that is on the list. Users can read only their own profile and never
     // change it; the office can read all and block an account.
     match /users/{uid} {
       allow read: if (request.auth != null && request.auth.uid == uid) || isOffice();
@@ -33,6 +34,10 @@ service cloud.firestore {
                           && request.auth.token.email == request.resource.data.learnerKey + '@learners.brightwayacademy.co.zw')
                       || (request.resource.data.role == 'fac'
                           && request.resource.data.email == request.auth.token.email)
+                      || (request.resource.data.role == 'parent'
+                          && request.resource.data.email == request.auth.token.email
+                          && request.resource.data.declaration == 'agreed'
+                          && exists(/databases/$(database)/documents/learners/$(request.resource.data.learnerKey)))
                        );
       allow update: if isOffice();
       allow delete: if false;
