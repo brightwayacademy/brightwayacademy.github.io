@@ -327,23 +327,8 @@ header{z-index:20}
 .vm div{padding:18px 20px;border-left:5px solid var(--maroon);background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:0 12px 12px 0}
 .vm span,.phases span,.motto span{display:block;font-size:13px;font-weight:600;color:var(--teal);margin-bottom:4px}
 .vm p{margin:0;color:var(--ink);font-size:15.5px}
-.why4{display:grid;grid-template-columns:1fr;gap:16px}@media(min-width:640px){.why4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.why4 .wc{--c:var(--teal);position:relative;overflow:hidden;padding:22px 20px 20px;border-radius:16px;border:1px solid var(--line);background:var(--paper,#fff);box-shadow:0 1px 2px rgba(20,30,60,.05);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
-.why4 .wc::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c);transform:scaleX(.25);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.why4 .wc::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:var(--c);opacity:.07;transition:transform .6s,opacity .4s}
-.why4 .wc:hover,.why4 .wc:focus-within{transform:translateY(-6px);box-shadow:0 14px 30px -12px rgba(20,30,60,.28);border-color:color-mix(in srgb,var(--c) 40%,var(--line))}
-.why4 .wc:hover::before,.why4 .wc:focus-within::before,.why4 .wc.in::before{transform:scaleX(1)}
-.why4 .wc:hover::after{transform:scale(1.5);opacity:.11}
-.wc-teal{--c:var(--teal)!important}.wc-maroon{--c:var(--maroon)!important}.wc-navy{--c:var(--navy)!important}.wc-gold{--c:#c9962b!important}
-.wic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);margin-bottom:12px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
-.wic svg{width:26px;height:26px}
-.why4 .wc:hover .wic{transform:rotate(-6deg) scale(1.08)}
-.wchip{position:absolute;top:22px;right:18px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);padding:3px 9px;border-radius:999px;white-space:nowrap}
-.why4 .wc b{color:var(--navy)}
-.why4 .wc p{text-align:left!important;hyphens:none}
-.why4 .wc a{font-weight:600;color:var(--c);white-space:nowrap}
-.why4.rv .wc{opacity:0;transform:translateY(18px)}.why4.rv .wc.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}.why4.rv .wc.in:hover{transform:translateY(-6px)}
-@media(prefers-reduced-motion:reduce){.why4 .wc,.why4 .wc::before,.wic{transition:none!important}.why4.rv .wc{opacity:1!important;transform:none!important}}
+.why4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.why4 div{padding:18px 20px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent)}
 .why4 b,.phases b{display:block;font-size:16px;margin-bottom:4px}
 .why4 p,.phases p{margin:0;color:var(--soft);font-size:14.5px}
 .phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -493,8 +478,10 @@ header{transition:transform .28s ease}header.hdhide{transform:translateY(-105%)}
         <div class="gsec">
           <h3>Why Choose Us?</h3>
           <div class="why4">
-<div class="wc wc-teal"><span class="wic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm7 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M15 14.2c3.5-.4 6.5 1.7 6.5 5.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="wchip">1 : 20</span><b>Small classes</b><p>One facilitator for every twenty learners, never more than twenty-five, so every child is known by name, heard and supported.</p></div><div class="wc wc-maroon"><span class="wic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.2 9a2 2 0 0 0 1.7 3h11a2 2 0 0 0 1.7-3L14 9V3M7.5 15h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wchip">ECL to A Level</span><b>STEM at the heart</b><p>Hands-on science, technology, engineering and mathematics at every level, with science laboratories, a computer lab and robotics. <a href="#stem">Explore STEM Education</a></p></div><div class="wc wc-navy"><span class="wic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM17 9h3a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3a2 2 0 0 1-1.7-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="wchip">5 languages</span><b>Many languages, one community</b><p>Learning in English, Tonga, Ndebele, Shona and Sign Language, with French, German, Swahili or Mandarin added as demand grows.</p></div><div class="wc wc-gold"><span class="wic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8 4.5 5.6v5.9c0 4.8 3.2 8.4 7.5 9.7 4.3-1.3 7.5-4.9 7.5-9.7V5.6zM12 8v6M9 11h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="wchip">Safe and valued</span><b>Christian values, safe Academy</b><p>Zero tolerance of abuse, safeguarding-trained staff and respect for every learner's dignity, rooted in Christian values.</p></div>
-</div>
+            <div><b>Small classes</b><p>One facilitator to twenty learners, so every child is known and supported.</p></div>
+            <div><b>STEM Focus</b><p>Science, technology, engineering and mathematics at every level, with science laboratories, a computer lab and robotics. <a href="#stem">Explore STEM Education</a></p></div>
+            <div><b>Many languages, one community</b><p>English, Tonga, Ndebele, Shona and Sign Language, with French, German, Swahili or Mandarin as demand allows.</p></div>
+            <div><b>Christian values, safe Academy</b><p>Zero tolerance of abuse, trained staff and respect for every learner's dignity.</p></div>
           </div>
         </div>
 
@@ -1328,7 +1315,6 @@ $("clubs").innerHTML=activities.map(c=>`<div class="card"><h3>${esc(c)}</h3></di
 
 (function(){const g=$("gov"),c=()=>{if(g.clientWidth&&g.scrollWidth>g.clientWidth&&!g.dataset.c){g.scrollLeft=(g.scrollWidth-g.clientWidth)/2;g.dataset.c=1}};new ResizeObserver(c).observe(g)})();
 if(!$("gov").querySelector("svg"))$("gov").innerHTML=gov.map((o,i)=>`${i?`<div class="orgarrow${i==3?" orggap":""}" aria-hidden="true">${i==3?"":"→"}</div>`:""}<div class="card org${i==3?" orgside":""}">${i==3?`<small class="orgtag">Advises the Board</small>`:""}<h3>${esc(o[0])}</h3><p>${esc(o[1])}</p></div>`).join("");
-(()=>{const w=document.querySelector(".why4");if(!w||!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;w.classList.add("rv");const cs=[...w.querySelectorAll(".wc")];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=cs.indexOf(e.target);setTimeout(()=>e.target.classList.add("in"),i*120);io.unobserve(e.target)}}),{threshold:.2});cs.forEach(c=>io.observe(c))})();
 $("policyList").innerHTML=policies.map(f=>`<div class="pritem"><div><span class="prcode">${esc(f[0])}</span><h3>${esc(f[1])}</h3><p>${esc(f[2])}</p></div></div>`).join("");
 document.querySelectorAll("[data-prt]").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.prt;document.querySelectorAll("[data-prt]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",String(x===b))});document.querySelectorAll("[data-prp]").forEach(p=>p.hidden=p.dataset.prp!==k)}));
 $("faqs").innerHTML=faqs.map(f=>`<details><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join("");
